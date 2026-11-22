@@ -11,6 +11,11 @@ export function getDeployment() {
   return deployment;
 }
 
+/** First block to scan for events (the deployment block). */
+export function deployBlock() {
+  return deployment?.deployBlock ?? 0;
+}
+
 export function assertDeployed() {
   if (!deployment) {
     throw new Error("Contract not deployed. Run `npm run deploy` (or `npm run dev`).");
@@ -20,10 +25,17 @@ export function assertDeployed() {
   }
 }
 
+export function getReadProvider() {
+  if (!readProvider) {
+    readProvider = new JsonRpcProvider(RPC_URL, CHAIN_ID, { staticNetwork: true });
+    readProvider.pollingInterval = 1500;
+  }
+  return readProvider;
+}
+
 export function readContract() {
   assertDeployed();
-  readProvider ??= new JsonRpcProvider(RPC_URL, CHAIN_ID, { staticNetwork: true });
-  return new Contract(deployment.address, deployment.abi, readProvider);
+  return new Contract(deployment.address, deployment.abi, getReadProvider());
 }
 
 function findRevertData(err, depth = 0) {
@@ -54,4 +66,17 @@ export async function writeContract() {
   await ensureLocalNetwork();
   const signer = await getSigner();
   return new Contract(deployment.address, deployment.abi, signer);
+}
+
+/** Finds a named event in a transaction receipt. */
+export function findEvent(contract, receipt, name) {
+  for (const log of receipt.logs) {
+    try {
+      const parsed = contract.interface.parseLog(log);
+      if (parsed?.name === name) return parsed;
+    } catch {
+      // log from another contract
+    }
+  }
+  return null;
 }

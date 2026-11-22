@@ -1,13 +1,16 @@
 import { useParams } from "react-router-dom";
 import Details from "../components/Details";
+import EvidenceActions from "../components/EvidenceActions";
 import StatusBadge from "../components/StatusBadge";
+import Timeline from "../components/Timeline";
 import { useAsync } from "../hooks/useAsync";
-import { getEvidence, getMetadata } from "../services/evidence";
-import { userNames } from "../services/users";
+import { useChainRefresh } from "../hooks/useChainRefresh";
+import { getEvidence, getMetadata, getTimeline } from "../services/evidence";
+import { listUsers } from "../services/users";
 import { formatBytes, formatTime, shortHex } from "../utils/format";
 
 async function load(id) {
-  const [record, names] = await Promise.all([getEvidence(id), userNames()]);
+  const [record, users, timeline] = await Promise.all([getEvidence(id), listUsers(), getTimeline(id)]);
   let metadata = null;
   let metadataError = null;
   try {
@@ -15,17 +18,19 @@ async function load(id) {
   } catch (err) {
     metadataError = err.message;
   }
-  return { record, names, metadata, metadataError };
+  const names = Object.fromEntries(users.map((u) => [u.address.toLowerCase(), u.name]));
+  return { record, users, names, timeline, metadata, metadataError };
 }
 
 export default function EvidenceDetail() {
   const { id } = useParams();
-  const { data, error, loading } = useAsync(() => load(BigInt(id)), [id]);
+  const { data, error, loading, refresh } = useAsync(() => load(BigInt(id)), [id]);
+  useChainRefresh(refresh);
 
-  if (error) return <div className="banner fail">{error}</div>;
+  if (error && !data) return <div className="banner fail">{error}</div>;
   if (loading || !data) return <p className="muted">Loading…</p>;
 
-  const { record: r, names, metadata: m, metadataError } = data;
+  const { record: r, users, names, timeline, metadata: m, metadataError } = data;
   const person = (addr) => `${names[addr.toLowerCase()] ?? "Unknown"} (${shortHex(addr, 4)})`;
 
   return (
@@ -37,37 +42,49 @@ export default function EvidenceDetail() {
         <StatusBadge status={r.status} />
       </div>
 
-      <div className="card">
-        <h2>On-chain record</h2>
-        <Details
-          rows={[
-            ["Case reference", r.caseRef],
-            ["Submitter", person(r.submitter)],
-            ["Current custodian", person(r.custodian)],
-            ["Registered", formatTime(r.registeredAt)],
-            ["SHA-256", r.fileHash, { mono: true }],
-            ["File CID", r.cid, { mono: true }],
-            ["Metadata CID", r.metadataCid, { mono: true }],
-          ]}
-        />
-      </div>
+      <div className="split">
+        <div>
+          <div className="card">
+            <h2>On-chain record</h2>
+            <Details
+              rows={[
+                ["Case reference", r.caseRef],
+                ["Submitter", person(r.submitter)],
+                ["Current custodian", person(r.custodian)],
+                ["Registered", formatTime(r.registeredAt)],
+                ["SHA-256", r.fileHash, { mono: true }],
+                ["File CID", r.cid, { mono: true }],
+                ["Metadata CID", r.metadataCid || "—", { mono: true }],
+              ]}
+            />
+          </div>
 
-      <div className="card">
-        <h2>Metadata (IPFS)</h2>
-        {metadataError && <div className="banner fail">{metadataError}</div>}
-        {m && (
-          <Details
-            rows={[
-              ["Title", m.title],
-              ["Type", m.evidenceType],
-              ["Description", m.description || "—"],
-              ["Collected by", m.collection?.collectedBy || "—"],
-              ["Collected at", m.collection?.collectedAt || "—"],
-              ["Location", m.collection?.location || "—"],
-              ["File", `${m.file?.name} · ${m.file?.mime} · ${formatBytes(m.file?.size ?? 0)}`],
-            ]}
-          />
-        )}
+          <div className="card">
+            <h2>Metadata (IPFS)</h2>
+            {metadataError && <div className="banner fail">{metadataError}</div>}
+            {!m && !metadataError && <p className="muted">No metadata stored.</p>}
+            {m && (
+              <Details
+                rows={[
+                  ["Title", m.title],
+                  ["Type", m.evidenceType],
+                  ["Description", m.description || "—"],
+                  ["Collected by", m.collection?.collectedBy || "—"],
+                  ["Collected at", m.collection?.collectedAt || "—"],
+                  ["Location", m.collection?.location || "—"],
+                  ["File", `${m.file?.name} · ${m.file?.mime} · ${formatBytes(m.file?.size ?? 0)}`],
+                ]}
+              />
+            )}
+          </div>
+
+          <EvidenceActions record={r} users={users} fileName={m?.file?.name} onDone={refresh} />
+        </div>
+
+        <div className="card">
+          <h2>Chain of custody</h2>
+          <Timeline entries={timeline} names={names} />
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,11 @@
 import { buildMetadata } from "../utils/metadata.js";
 import { validateSubmission } from "../utils/validation.js";
-import { readContract, writeContract } from "./contract.js";
+import { deployBlock, findEvent, readContract, writeContract } from "./contract.js";
 import { hashesEqual, sha256Hex } from "./hash.js";
 import { addFile, addJson, cat } from "./ipfs.js";
+import { fetchTimeline, fetchVerifications } from "./timeline.js";
+
+export { validateSubmission };
 
 export const SUBMIT_STEPS = [
   ["hash", "Computing SHA-256 fingerprint"],
@@ -12,8 +15,6 @@ export const SUBMIT_STEPS = [
   ["sign", "Waiting for MetaMask signature"],
   ["confirm", "Waiting for block confirmation"],
 ];
-
-export { validateSubmission };
 
 function toRecord(id, e) {
   return {
@@ -56,15 +57,7 @@ export async function submitEvidence(form, onStep = () => {}) {
 
   onStep("confirm");
   const receipt = await tx.wait();
-  const event = receipt.logs
-    .map((log) => {
-      try {
-        return registry.interface.parseLog(log);
-      } catch {
-        return null;
-      }
-    })
-    .find((log) => log?.name === "EvidenceRegistered");
+  const event = findEvent(registry, receipt, "EvidenceRegistered");
 
   return {
     id: event.args.id,
@@ -105,4 +98,54 @@ export async function checkIntegrity(id, file) {
   const source = file ?? (await cat(record.cid));
   const computedHash = await sha256Hex(source);
   return { record, computedHash, matched: hashesEqual(computedHash, record.fileHash) };
+}
+
+export async function getTimeline(id) {
+  return fetchTimeline(readContract(), id, deployBlock());
+}
+
+export async function recentVerifications(limit = 10) {
+  return fetchVerifications(readContract(), deployBlock(), limit);
+}
+
+// --- custody actions (all signed with MetaMask) ---
+
+export async function transferCustody(id, to, remark) {
+  const c = await writeContract();
+  return (await c.transferCustody(id, to, remark.trim())).wait();
+}
+
+export async function beginAnalysis(id) {
+  const c = await writeContract();
+  return (await c.beginAnalysis(id)).wait();
+}
+
+/** Records a verification on-chain; returns the contract's own match result. */
+export async function recordVerification(id, presentedHash) {
+  const c = await writeContract();
+  const receipt = await (await c.recordVerification(id, presentedHash)).wait();
+  return { matched: findEvent(c, receipt, "VerificationRecorded").args.matched, txHash: receipt.hash };
+}
+
+export async function archiveEvidence(id, remark) {
+  const c = await writeContract();
+  return (await c.archiveEvidence(id, remark.trim())).wait();
+}
+
+/**
+ * Logs the access on-chain first, then downloads the file from IPFS.
+ * The file is only released after the access event is confirmed.
+ */
+export async function openEvidenceFile(record, remark, fileName) {
+  const c = await writeContract();
+  await (await c.logAccess(record.id, remark.trim() || "File downloaded")).wait();
+  const blob = await cat(record.cid);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName || `evidence-${record.id}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

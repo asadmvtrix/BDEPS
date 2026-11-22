@@ -8,6 +8,7 @@ import { Contract, JsonRpcProvider } from "ethers";
 import { hashesEqual, sha256Hex } from "../../web/src/services/hash.js";
 import { addFile, addJson, cat } from "../../web/src/services/ipfs.js";
 import { buildMetadata } from "../../web/src/utils/metadata.js";
+import { fetchTimeline } from "../../web/src/services/timeline.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const deployment = JSON.parse(
@@ -92,12 +93,29 @@ async function main() {
     (await revertName(asSubmitter, asSubmitter.registerEvidence(fileHash, cid, metadataCid, "DUP"))) ===
       "DuplicateHash");
 
-  // Timeline
-  const names = ["EvidenceRegistered", "EvidenceAccessed", "CustodyTransferred", "StatusChanged", "VerificationRecorded"];
-  const logs = [];
-  for (const n of names) logs.push(...(await asSubmitter.queryFilter(asSubmitter.filters[n](id), deployment.deployBlock ?? 0)));
-  check("SC3 timeline has registration, access, transfer, status and verification events", logs.length === 8,
-    `${logs.length} events`);
+  // Timeline (same builder the web app uses)
+  const timeline = await fetchTimeline(asSubmitter, id, deployment.deployBlock ?? 0);
+  const expected = [
+    "EvidenceRegistered",
+    "EvidenceAccessed",
+    "CustodyTransferred",
+    "StatusChanged",
+    "VerificationRecorded",
+    "StatusChanged",
+    "VerificationRecorded",
+    "StatusChanged",
+  ];
+  check(
+    "SC3 timeline lists registration, access, transfer, status and verification in chain order",
+    JSON.stringify(timeline.map((e) => e.type)) === JSON.stringify(expected),
+    `${timeline.length} events`,
+  );
+  check(
+    "SC3 every timeline entry has an actor and a timestamp",
+    timeline.every((e) => /^0x[0-9a-fA-F]{40}$/.test(e.actor) && e.timestamp > 0),
+  );
+  const verifs = timeline.filter((e) => e.type === "VerificationRecorded").map((e) => e.matched);
+  check("Timeline keeps both verification results (tampered, then original)", JSON.stringify(verifs) === "[false,true]");
 
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} checks passed`);

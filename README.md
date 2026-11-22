@@ -14,7 +14,8 @@ A web-based decentralized application that preserves the integrity and chain of 
 | P1 Prototype vertical slice (M2, 03-12-2026) | done (`v0.1-prototype`) — `npm run test:e2e` 6/6 |
 | P2 On-chain core | done (`v0.2-onchain-core`) — 50 contract tests, 100 % coverage, ABI v1 frozen |
 | P3 Application integration (M3, 31-01-2027) | done (`v0.3-integrated`) — role-guarded UI, user management, evidence list/detail, 50 MB test |
-| P4–P5 | not started |
+| P4 Custody, verification, audit | done (`v0.9-feature-complete`) — timeline, custody/access/archive actions, on-chain verification, case search, role dashboards, live updates |
+| P5 Hardening and evaluation | not started |
 | P6 Continuous improvement | not started |
 
 Full plan: [`docs/plan/DEVELOPMENT_PLAN.md`](docs/plan/DEVELOPMENT_PLAN.md) · Traceability to the proposal: [`docs/plan/TRACEABILITY_MATRIX.md`](docs/plan/TRACEABILITY_MATRIX.md)

@@ -3,10 +3,14 @@ import { useWallet } from "../hooks/useWallet";
 import { shortHex } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 
+const ANY = ["admin", "submitter", "verifier"];
+
 const NAV = [
-  { to: "/evidence", label: "Evidence", roles: ["admin", "submitter", "verifier"] },
+  { to: "/", label: "Dashboard", roles: ANY, end: true },
+  { to: "/evidence", label: "Evidence", roles: ANY },
+  { to: "/cases", label: "Cases", roles: ANY },
   { to: "/submit", label: "Submit", roles: ["submitter"] },
-  { to: "/verify", label: "Verify", roles: ["admin", "submitter", "verifier"] },
+  { to: "/verify", label: "Verify", roles: ANY },
   { to: "/users", label: "Users", roles: ["admin"] },
 ];
 
@@ -19,14 +23,12 @@ export default function Layout() {
           BDEPS <span>Digital Evidence Preservation</span>
         </div>
         <nav>
-          <NavLink to="/" end>
-            Status
-          </NavLink>
           {NAV.filter((n) => role && n.roles.includes(role)).map((n) => (
-            <NavLink key={n.to} to={n.to}>
+            <NavLink key={n.to} to={n.to} end={n.end}>
               {n.label}
             </NavLink>
           ))}
+          <NavLink to="/status">System</NavLink>
           {account ? (
             <span className="account" title={account}>
               {profile ? `${profile.name} · ${ROLE_LABELS[role]}` : role === undefined ? "…" : "No role"}
