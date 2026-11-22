@@ -1,5 +1,5 @@
 import { BrowserProvider } from "ethers";
-import { CHAIN_ID, RPC_URL } from "../utils/config.js";
+import { CHAIN_ID, WALLET_RPC_URL } from "../utils/config.js";
 
 const CHAIN_HEX = "0x" + CHAIN_ID.toString(16);
 
@@ -30,7 +30,7 @@ export async function ensureLocalNetwork() {
         {
           chainId: CHAIN_HEX,
           chainName: "BDEPS Local (Hardhat)",
-          rpcUrls: [RPC_URL],
+          rpcUrls: [WALLET_RPC_URL],
           nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
         },
       ],

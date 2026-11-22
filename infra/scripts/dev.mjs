@@ -1,6 +1,9 @@
 // One command for the full local stack: Hardhat node -> deploy -> IPFS -> web.
 // Usage: npm run dev            (add -- --verbose to see every JSON-RPC call)
+//        npm run dev:lan        (reachable by other machines on the LAN; add -- --host=<ip> to pick the address)
 import { spawn, spawnSync } from "node:child_process";
+import dgram from "node:dgram";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { kuboAvailable } from "./ipfs.mjs";
@@ -9,6 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const RPC_URL = "http://127.0.0.1:8545";
 const IPFS_API = "http://127.0.0.1:5001";
 const VERBOSE = process.argv.includes("--verbose");
+const LAN = process.argv.includes("--lan");
 const RPC_NOISE = /^\s*(eth_|net_|web3_|evm_|hardhat_)\w*( \(\d+\))?\s*$|^\s{2,}\S|^\s*$/;
 const ANSI = /\x1b\[[0-9;]*m/g;
 
@@ -19,8 +23,40 @@ function log(tag, line) {
   console.log(`[${tag.padEnd(5)}] ${line}`);
 }
 
-function start(tag, command, filter) {
-  const child = spawn(command, { cwd: ROOT, shell: true, stdio: ["ignore", "pipe", "pipe"] });
+// The address of the default route; a UDP connect only selects a route, it sends nothing.
+function defaultRouteAddress() {
+  return new Promise((resolve) => {
+    const socket = dgram.createSocket("udp4");
+    socket.on("error", () => resolve(null));
+    socket.connect(53, "192.0.2.1", () => {
+      const { address } = socket.address();
+      socket.close();
+      resolve(address);
+    });
+  });
+}
+
+async function lanAddress() {
+  const flag = process.argv.find((a) => a.startsWith("--host="));
+  if (flag) return flag.slice("--host=".length);
+  const candidates = Object.values(os.networkInterfaces())
+    .flat()
+    .filter((i) => i.family === "IPv4" && !i.internal && !i.address.startsWith("169.254."))
+    .map((i) => i.address);
+  const routed = await defaultRouteAddress();
+  if (routed && candidates.includes(routed)) return routed;
+  if (!candidates.length) throw new Error("No LAN IPv4 address found. Pass -- --host=<ip>.");
+  log("lan", `No default route; using ${candidates[0]} (others: ${candidates.slice(1).join(", ") || "none"})`);
+  return candidates[0];
+}
+
+function start(tag, command, filter, extraEnv) {
+  const child = spawn(command, {
+    cwd: ROOT,
+    shell: true,
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, ...extraEnv },
+  });
   const pipe = (stream) =>
     stream.on("data", (buf) => {
       for (const line of buf.toString().replace(ANSI, "").split(/\r?\n/)) {
@@ -65,8 +101,9 @@ async function isUp(url, body) {
   }
 }
 
-const chainUp = () =>
-  isUp(RPC_URL, JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }));
+const chainUpAt = (url) =>
+  isUp(url, JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }));
+const chainUp = () => chainUpAt(RPC_URL);
 const ipfsUp = () => isUp(`${IPFS_API}/api/v0/id`);
 
 async function waitFor(check, label, timeoutMs = 60000) {
@@ -86,9 +123,17 @@ function runStep(tag, command) {
 
 async function main() {
   process.on("SIGINT", () => stop(0));
+  const host = LAN ? await lanAddress() : null;
+  const walletRpc = LAN ? `http://${host}:8545` : RPC_URL;
 
-  if (await chainUp()) log("chain", `reusing running node at ${RPC_URL}`);
-  else start("chain", "npm run chain", RPC_NOISE);
+  if (await chainUp()) {
+    if (LAN && !(await chainUpAt(walletRpc))) {
+      throw new Error(`A chain is already running on 127.0.0.1 only. Stop it before using LAN mode.`);
+    }
+    log("chain", `reusing running node at ${walletRpc}`);
+  } else {
+    start("chain", LAN ? "npm run chain -w contracts -- --hostname 0.0.0.0" : "npm run chain", RPC_NOISE);
+  }
   await waitFor(chainUp, "Hardhat node");
 
   runStep("setup", "npm run deploy");
@@ -100,8 +145,19 @@ async function main() {
   }
   await waitFor(ipfsUp, "IPFS daemon");
 
-  start("web", "npm run web");
-  log("ready", "Chain 127.0.0.1:8545 · IPFS 127.0.0.1:5001 · Web http://localhost:5173");
+  if (LAN) {
+    start("web", "npm run web", null, {
+      BDEPS_LAN: "1",
+      VITE_SAME_ORIGIN: "1",
+      VITE_WALLET_RPC_URL: walletRpc,
+    });
+    log("ready", `Web https://${host}:5173 (self-signed certificate; accept the browser warning once)`);
+    log("ready", `MetaMask network on every machine: RPC ${walletRpc}, chain ID 31337`);
+    log("ready", "IPFS stays bound to this machine; other machines reach it through the web server.");
+  } else {
+    start("web", "npm run web");
+    log("ready", "Chain 127.0.0.1:8545 · IPFS 127.0.0.1:5001 · Web http://localhost:5173");
+  }
   log("ready", "Press Ctrl+C to stop all services.");
 }
 
