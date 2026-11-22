@@ -15,10 +15,12 @@ A web-based decentralized application that preserves the integrity and chain of 
 | P2 On-chain core                             | done (`v0.2-onchain-core`) — 50 contract tests, 100 % coverage, ABI v1 frozen                                                                |
 | P3 Application integration (M3, 31-01-2027)  | done (`v0.3-integrated`) — role-guarded UI, user management, evidence list/detail, 50 MB test                                                |
 | P4 Custody, verification, audit              | done (`v0.9-feature-complete`) — timeline, custody/access/archive actions, on-chain verification, case search, role dashboards, live updates |
-| P5 Hardening and evaluation                  | not started                                                                                                                                  |
+| P5 Hardening and evaluation (M4, 04-03-2027) | done (`v1.0`) — tamper evaluation 80/80, security review, LAN mode, runbook, clean-room install in 3 min                                     |
 | P6 Continuous improvement                    | not started                                                                                                                                  |
 
 Full plan: [`docs/plan/DEVELOPMENT_PLAN.md`](docs/plan/DEVELOPMENT_PLAN.md) · Traceability to the proposal: [`docs/plan/TRACEABILITY_MATRIX.md`](docs/plan/TRACEABILITY_MATRIX.md)
+
+Results and operation: [runbook](docs/RUNBOOK.md) · [test report](docs/evaluation/TEST_REPORT.md) · [tamper-detection evaluation](docs/evaluation/TAMPER_EVALUATION.md) · [security review](docs/security/SECURITY_REVIEW.md) · [manual scenario checklist](tests/e2e/SCENARIOS.md)
 
 ## Repository layout
 
@@ -35,7 +37,7 @@ BDEPS/
 │  ├─ plan/           Development plan, traceability matrix
 │  ├─ architecture/   Architecture notes and diagrams
 │  └─ decisions/      Architecture Decision Records (ADRs)
-└─ .github/        Issue and PR templates (CI is added in P0)
+└─ .github/        CI workflow, issue and PR templates
 ```
 
 ## Technology (locked by the proposal, see ADR-0001)
@@ -60,7 +62,9 @@ Open http://localhost:5173. Stop everything with `Ctrl+C`.
 | IPFS API / gateway | `http://127.0.0.1:5001` / `http://127.0.0.1:8080` (private, offline node) |
 | Web app            | `http://localhost:5173`                                                   |
 
-Individual services: `npm run chain`, `npm run deploy`, `npm run ipfs`, `npm run web`. Checks: `npm test`, `npm run lint`, `npm run build`.
+Individual services: `npm run chain`, `npm run deploy`, `npm run ipfs`, `npm run web`. Checks: `npm test`, `npm run lint`, `npm run format:check`, `npm run build`; with the stack running: `npm run test:e2e` and `npm run evaluate` (after `npm run samples`).
+
+For a demo across several laptops on one Wi-Fi, use `npm run dev:lan` (HTTPS, chain reachable through a read-and-signed-transactions gateway). See the [runbook](docs/RUNBOOK.md) §3.
 
 ### MetaMask setup (local test network only)
 

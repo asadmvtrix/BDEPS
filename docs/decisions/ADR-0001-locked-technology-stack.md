@@ -23,6 +23,8 @@ Use exactly the proposal's stack:
 
 Support tooling that does not change the architecture (ESLint, Prettier, Solhint, GitHub Actions, solidity-coverage) is allowed without a new ADR.
 
+_Amended 22-11-2026:_ `@vitejs/plugin-basic-ssl` (HTTPS for the Vite dev server in LAN mode) is support tooling in this sense. It is an official Vite plugin and is loaded only by `npm run dev:lan`.
+
 ## Consequences
 
 - Any other framework, database, or test tool requires a new ADR and a Deviation Log entry.

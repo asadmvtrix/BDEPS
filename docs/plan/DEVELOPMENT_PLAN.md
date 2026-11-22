@@ -35,6 +35,8 @@
 
 > Dates in the milestone column are the official FYP calendar dates already used in the proposal. Phase dates are our internal plan. P0–P4 deliberately finish **earlier** than the proposal's Gantt chart, so there is buffer and the supervisor sees progress sooner.
 
+> **Progress, 22-11-2026:** P0–P5 are built and tagged (`v1.0`), far ahead of the dates above. The dates stay as the official plan; milestones are still presented on their calendar dates. Open P5 items that need people: the manual MetaMask checklist and a non-author install (see `docs/evaluation/TEST_REPORT.md`).
+
 ```
 Nov              Dec              Jan              Feb              Mar        Apr   May
 |P0|P1|----P2------|-----P3------|----P4----|P5|------------- P6 -------------------->
@@ -187,6 +189,8 @@ Purpose: make the system trustworthy, measure it, and cut v1.0.
 - A fresh clone + README gets the system running in under 15 minutes.
 - Tag `v1.0`.
 
+**Result (22-11-2026):** 50/50 contract tests, 100 % coverage; evaluation 80/80; scripted clean-room clone to tested build in 3.0 minutes; `v1.0` tagged. Outputs: `docs/evaluation/TAMPER_EVALUATION.md`, `docs/evaluation/TEST_REPORT.md`, `docs/security/SECURITY_REVIEW.md`, `docs/RUNBOOK.md`, `tests/e2e/SCENARIOS.md`. Still to do by people: the MetaMask checklist (P5.2) and the non-author install (P5.6).
+
 ---
 
 ### P6 — Continuous improvement (05-03 → release)
@@ -271,7 +275,7 @@ Sample evidence files must be **synthetic** (no real personal or case data).
 | Level            | What                                                            | Tool                                                                  |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Unit (contracts) | Every function, every role, every revert path                   | Hardhat + Mocha + Chai (from P1, grows with each function)            |
-| Unit (services)  | Hash service against known vectors; size guard; metadata schema | Node test runner or Mocha (kept inside the proposal's stack)          |
+| Unit (services)  | Hash service against known vectors; size guard; metadata schema | Mocha + Chai (`npm run test:unit`, the proposal's test stack)         |
 | Integration      | Submit → read-back; transfer → timeline; verify → recorded      | Script against a fresh Hardhat node                                   |
 | End-to-end       | The four demo scenarios, scripted checklist in `tests/e2e/`     | Manual checklist; automation only through a new ADR (e.g. Playwright) |
 | Regression       | Full contract tests + scenario run before every tag             | CI + checklist                                                        |
@@ -298,16 +302,19 @@ Sample evidence files must be **synthetic** (no real personal or case data).
 
 Anything that differs from, or refines, the submitted proposal is recorded here. Empty means "built exactly as proposed".
 
-| ID  | Date       | Type          | Description                                                                                                                                                                                               | Decision / status                                                              |
-| --- | ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| D-1 | 19-11-2026 | Schedule      | Formal SRS and UML are deferred to a later documentation window by the supervisor's instruction. The proposal's M2 text mentions "SRS done".                                                              | Deferred; **confirm with supervisor** that M2 is judged on the prototype alone |
-| D-2 | 19-11-2026 | Schedule      | Development phases P0–P4 finish earlier than the proposal's Gantt chart activities A5–A11.                                                                                                                | Intentional (progress first); milestone dates unchanged                        |
-| C-1 | 19-11-2026 | Clarification | The record stores a file CID **and** a metadata CID (metadata JSON on IPFS). The proposal says "the returned CID" for file + metadata.                                                                    | Refinement, not a scope change; to be confirmed in P2                          |
-| C-2 | 19-11-2026 | Clarification | Verification compares the presented hash on-chain inside `recordVerification`, so the match/mismatch result itself is tamper-evident.                                                                     | Implemented in P2                                                              |
-| C-3 | 22-11-2026 | Clarification | Each user holds exactly one role; direct `grantRole`/`revokeRole` are disabled so roles change only through the Administrator's user registry.                                                            | Implemented in P2 (matches "grants one of the three roles")                    |
-| C-4 | 22-11-2026 | Clarification | An Administrator may reassign custody (e.g. custodian's wallet lost, proposal "Issues"); the override is logged with the Administrator as actor.                                                          | Implemented in P2                                                              |
-| C-5 | 22-11-2026 | Clarification | Status shows the latest verification result (Verified or Flagged); every result stays in the event log. Any Verifier may verify; starting analysis needs custody. Archiving requires Verified or Flagged. | Implemented in P2                                                              |
-| C-6 | 22-11-2026 | Clarification | The last active Administrator cannot be removed or demoted (prevents lock-out).                                                                                                                           | Implemented in P2                                                              |
+| ID  | Date       | Type          | Description                                                                                                                                                                                                                                        | Decision / status                                                              |
+| --- | ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| D-1 | 19-11-2026 | Schedule      | Formal SRS and UML are deferred to a later documentation window by the supervisor's instruction. The proposal's M2 text mentions "SRS done".                                                                                                       | Deferred; **confirm with supervisor** that M2 is judged on the prototype alone |
+| D-2 | 19-11-2026 | Schedule      | Development phases P0–P4 finish earlier than the proposal's Gantt chart activities A5–A11.                                                                                                                                                         | Intentional (progress first); milestone dates unchanged                        |
+| C-1 | 19-11-2026 | Clarification | The record stores a file CID **and** a metadata CID (metadata JSON on IPFS). The proposal says "the returned CID" for file + metadata.                                                                                                             | Refinement, not a scope change; to be confirmed in P2                          |
+| C-2 | 19-11-2026 | Clarification | Verification compares the presented hash on-chain inside `recordVerification`, so the match/mismatch result itself is tamper-evident.                                                                                                              | Implemented in P2                                                              |
+| C-3 | 22-11-2026 | Clarification | Each user holds exactly one role; direct `grantRole`/`revokeRole` are disabled so roles change only through the Administrator's user registry.                                                                                                     | Implemented in P2 (matches "grants one of the three roles")                    |
+| C-4 | 22-11-2026 | Clarification | An Administrator may reassign custody (e.g. custodian's wallet lost, proposal "Issues"); the override is logged with the Administrator as actor.                                                                                                   | Implemented in P2                                                              |
+| C-5 | 22-11-2026 | Clarification | Status shows the latest verification result (Verified or Flagged); every result stays in the event log. Any Verifier may verify; starting analysis needs custody. Archiving requires Verified or Flagged.                                          | Implemented in P2                                                              |
+| C-6 | 22-11-2026 | Clarification | The last active Administrator cannot be removed or demoted (prevents lock-out).                                                                                                                                                                    | Implemented in P2                                                              |
+| C-7 | 22-11-2026 | Clarification | Proposal §1.9 expects users in different roles to reach the system over a LAN. `npm run dev:lan` serves the app over HTTPS (Web Crypto needs a secure page) and exposes the chain only through a JSON-RPC gateway (reads and signed transactions). | Implemented in P5; security review F1–F2                                       |
+| C-8 | 22-11-2026 | Clarification | Vite 5 (end-of-life) replaced by Vite 6.4.6 to close dev-server advisories. The proposal names Vite without a version.                                                                                                                             | Implemented in P5; security review F3                                          |
+| C-9 | 22-11-2026 | Clarification | Service unit tests moved from Node's built-in test runner to Mocha + Chai so all automated tests use the proposal's test stack (§1.9 "Testing").                                                                                                   | Implemented in P5                                                              |
 
 ---
 
