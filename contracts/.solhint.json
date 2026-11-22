@@ -4,8 +4,17 @@
     "compiler-version": ["error", "^0.8.24"],
     "func-visibility": ["warn", { "ignoreConstructors": true }],
     "not-rely-on-time": "off",
-    "gas-custom-errors": "off",
     "use-natspec": "off",
-    "import-path-check": "off"
+    "import-path-check": "off",
+    "max-line-length": "off",
+    "gas-custom-errors": "off",
+    "gas-indexed-events": "off",
+    "gas-increment-by-one": "off",
+    "gas-struct-packing": "off",
+    "gas-small-strings": "off",
+    "gas-strict-inequalities": "off",
+    "gas-calldata-parameters": "off",
+    "gas-length-in-loops": "off",
+    "gas-named-return-values": "off"
   }
 }

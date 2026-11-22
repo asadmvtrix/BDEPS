@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "node infra/scripts/dev.mjs",
     "chain": "npm run chain -w contracts",
-    "deploy": "npm run deploy:local -w contracts",
+    "deploy": "npm run deploy:local -w contracts && npm run seed:local -w contracts",
     "ipfs:install": "node infra/scripts/ipfs.mjs install",
     "ipfs:setup": "node infra/scripts/ipfs.mjs setup",
     "ipfs": "node infra/scripts/ipfs.mjs daemon",

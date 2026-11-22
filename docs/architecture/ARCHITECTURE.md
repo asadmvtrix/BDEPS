@@ -1,4 +1,4 @@
-# BDEPS — Architecture (working document)
+﻿# BDEPS — Architecture (working document)
 
 Derived from the submitted proposal. Updated whenever a design decision is made. Status of items marked **(proposed)** is "to be confirmed in the stated phase".
 
@@ -70,46 +70,47 @@ sequenceDiagram
   W-->>V: Integrity Confirmed / Tampering Detected
 ```
 
-## 4. Contract interface (proposed, frozen at end of P2)
+## 4. Contract interface (ABI v1, frozen at end of P2 on 22-11-2026)
+
+Source: `contracts/contracts/EvidenceRegistry.sol` (version `1.0.0-p2`). Changes after this point need an ADR.
 
 ```solidity
 enum Status { Registered, UnderAnalysis, Verified, Flagged, Archived }
+struct Evidence { bytes32 fileHash; string cid; string metadataCid; string caseRef;
+                  address submitter; address custodian; uint64 registeredAt; Status status; }
+struct User { string displayName; bytes32 role; bool active; uint64 registeredAt; }
 
-struct Evidence {
-    bytes32 fileHash;      // SHA-256
-    string  cid;           // file CID on IPFS
-    string  metadataCid;   // metadata JSON CID (clarification C-1)
-    string  caseRef;
-    address submitter;
-    address custodian;
-    uint64  registeredAt;
-    Status  status;
-}
+// Roles: DEFAULT_ADMIN_ROLE (0x00, Administrator), SUBMITTER_ROLE, VERIFIER_ROLE. One role per user.
+constructor(string adminName)                                                    // deployer = first Administrator
 
-// Roles (OpenZeppelin AccessControl): DEFAULT_ADMIN_ROLE (Administrator), SUBMITTER_ROLE, VERIFIER_ROLE
+registerUser(address account, string displayName, bytes32 role)                  // Administrator; also re-activates
+changeUserRole(address account, bytes32 newRole)                                 // Administrator
+deactivateUser(address account)                                                  // Administrator (lost wallet etc.)
+grantRole / revokeRole / renounceRole                                            // always revert UseUserRegistry
 
-function registerUser(address account, string calldata displayName, bytes32 role) external;       // Admin
-function registerEvidence(bytes32 fileHash, string calldata cid, string calldata metadataCid,
-                          string calldata caseRef) external returns (uint256 id);                   // Submitter
-function transferCustody(uint256 id, address to, string calldata remark) external;                  // current custodian
-function logAccess(uint256 id, string calldata remark) external;                                    // any role
-function beginAnalysis(uint256 id) external;                                                        // custodian (Verifier)
-function recordVerification(uint256 id, bytes32 presentedHash) external;                            // Verifier
-function archiveEvidence(uint256 id) external;                                                      // Admin or custodian
+registerEvidence(bytes32 fileHash, string cid, string metadataCid, string caseRef) -> id   // Submitter
+transferCustody(uint256 id, address to, string remark)                           // custodian, or Administrator override
+logAccess(uint256 id, string remark)                                             // any active user
+beginAnalysis(uint256 id)                                                        // Verifier who holds custody; Registered only
+recordVerification(uint256 id, bytes32 presentedHash) -> bool matched            // any Verifier; compares on-chain
+archiveEvidence(uint256 id, string remark)                                       // custodian or Administrator; Verified/Flagged only
 
-function getEvidence(uint256 id) external view returns (Evidence memory);
-function idByHash(bytes32 fileHash) external view returns (uint256);   // 0 = not registered
-function evidenceCount() external view returns (uint256);
+getEvidence(id) · evidenceCount() · idByHash(hash) · getUser(account) · roleOf(account) · userAddresses() · activeAdministrators()
 ```
 
-There are deliberately **no** update or delete functions (SC6).
+Rules enforced on-chain:
+- There are **no** update or delete functions (SC6). The fingerprint, CIDs, case and submitter never change.
+- Duplicate hashes are rejected (SC5). Every restricted call checks the caller's role (SC4).
+- `recordVerification` sets status to the latest result (Verified or Flagged); all earlier results stay in the event log. On archived evidence the result is recorded but the status stays Archived.
+- The last active Administrator cannot be removed or demoted.
+
+Custom errors: `EmptyHash`, `EmptyCid`, `EmptyName`, `DuplicateHash(id)`, `UnknownEvidence(id)`, `InvalidRole(role)`, `UserAlreadyActive`, `UserNotActive`, `LastAdministrator`, `UseUserRegistry`, `NotCustodian(id, caller)`, `InvalidRecipient`, `InvalidStatus(id, status)`, plus OpenZeppelin `AccessControlUnauthorizedAccount(account, role)`.
 
 ### Events (timeline source)
 
-`UserRegistered`, `EvidenceRegistered`, `CustodyTransferred`, `EvidenceAccessed`, `StatusChanged`, `VerificationRecorded`, `EvidenceArchived`.
-Each carries the evidence ID, the acting address and the block timestamp. The custody timeline in the UI is built from these events.
-
-## 4a. IPFS metadata JSON (proposed)
+`UserRegistered`, `UserRoleChanged`, `UserDeactivated`, `EvidenceRegistered`, `CustodyTransferred`, `EvidenceAccessed`, `StatusChanged`, `VerificationRecorded`, `EvidenceArchived`.
+Each carries the evidence ID (where applicable), the acting address and a `timestamp`. The custody timeline in the UI is built from these events.
+## 4a. IPFS metadata JSON (schema 1)
 
 ```json
 {

@@ -296,7 +296,11 @@ Anything that differs from, or refines, the submitted proposal is recorded here.
 | D-1 | 19-11-2026 | Schedule | Formal SRS and UML are deferred to a later documentation window by the supervisor's instruction. The proposal's M2 text mentions "SRS done". | Deferred; **confirm with supervisor** that M2 is judged on the prototype alone |
 | D-2 | 19-11-2026 | Schedule | Development phases P0–P4 finish earlier than the proposal's Gantt chart activities A5–A11. | Intentional (progress first); milestone dates unchanged |
 | C-1 | 19-11-2026 | Clarification | The record stores a file CID **and** a metadata CID (metadata JSON on IPFS). The proposal says "the returned CID" for file + metadata. | Refinement, not a scope change; to be confirmed in P2 |
-| C-2 | 19-11-2026 | Clarification | Verification compares the presented hash on-chain inside `recordVerification`, so the match/mismatch result itself is tamper-evident. | Consistent with the proposal; to be confirmed in P2 |
+| C-2 | 19-11-2026 | Clarification | Verification compares the presented hash on-chain inside `recordVerification`, so the match/mismatch result itself is tamper-evident. | Implemented in P2 |
+| C-3 | 22-11-2026 | Clarification | Each user holds exactly one role; direct `grantRole`/`revokeRole` are disabled so roles change only through the Administrator's user registry. | Implemented in P2 (matches "grants one of the three roles") |
+| C-4 | 22-11-2026 | Clarification | An Administrator may reassign custody (e.g. custodian's wallet lost, proposal "Issues"); the override is logged with the Administrator as actor. | Implemented in P2 |
+| C-5 | 22-11-2026 | Clarification | Status shows the latest verification result (Verified or Flagged); every result stays in the event log. Any Verifier may verify; starting analysis needs custody. Archiving requires Verified or Flagged. | Implemented in P2 |
+| C-6 | 22-11-2026 | Clarification | The last active Administrator cannot be removed or demoted (prevents lock-out). | Implemented in P2 |
 
 ---
 

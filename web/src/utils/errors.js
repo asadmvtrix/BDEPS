@@ -1,10 +1,25 @@
 import { decodeRevert } from "../services/contract.js";
 
+const ROLE_NAMES = {
+  "0x0000000000000000000000000000000000000000000000000000000000000000": "Administrator",
+};
+
 const REVERT_MESSAGES = {
   DuplicateHash: ([id]) => `This exact file is already registered as evidence #${id}.`,
   EmptyHash: () => "The file hash is empty.",
   EmptyCid: () => "The IPFS CID is empty.",
+  EmptyName: () => "A display name is required.",
   UnknownEvidence: ([id]) => `Evidence #${id} does not exist.`,
+  InvalidRole: () => "That role does not exist.",
+  UserAlreadyActive: () => "This account is already an active user.",
+  UserNotActive: () => "This account is not an active BDEPS user.",
+  LastAdministrator: () => "The last Administrator cannot be removed or demoted.",
+  UseUserRegistry: () => "Roles can only be changed through user management.",
+  NotCustodian: ([id]) => `Only the current custodian of evidence #${id} can do this.`,
+  InvalidRecipient: () => "The recipient must be a different, active user.",
+  InvalidStatus: ([id]) => `Evidence #${id} is not in a state that allows this action.`,
+  AccessControlUnauthorizedAccount: ([, role]) =>
+    `Your account does not have the ${ROLE_NAMES[role] ?? "required"} role for this action.`,
 };
 
 /** Turns wallet, contract and network errors into a readable sentence. */

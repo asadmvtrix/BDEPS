@@ -10,9 +10,10 @@ A web-based decentralized application that preserves the integrity and chain of 
 
 | Phase | State |
 |---|---|
-| P0 Foundation | not started |
-| P1 Prototype vertical slice (M2, 03-12-2026) | not started |
-| P2–P5 | not started |
+| P0 Foundation | done (`p0-foundation`) |
+| P1 Prototype vertical slice (M2, 03-12-2026) | done (`v0.1-prototype`) — `npm run test:e2e` 6/6 |
+| P2 On-chain core | done (`v0.2-onchain-core`) — 50 contract tests, 100 % coverage, ABI v1 frozen |
+| P3–P5 | not started |
 | P6 Continuous improvement | not started |
 
 Full plan: [`docs/plan/DEVELOPMENT_PLAN.md`](docs/plan/DEVELOPMENT_PLAN.md) · Traceability to the proposal: [`docs/plan/TRACEABILITY_MATRIX.md`](docs/plan/TRACEABILITY_MATRIX.md)
