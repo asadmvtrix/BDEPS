@@ -6,6 +6,7 @@ import { useWallet } from "../hooks/useWallet";
 import { changeUserRole, deactivateUser, listUsers, registerUser } from "../services/users";
 import { formatTime, shortHex } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
+import { LIMITS } from "../utils/validation";
 
 const ROLES = Object.keys(ROLE_LABELS);
 
@@ -47,7 +48,11 @@ export default function Users() {
           </label>
           <label>
             Display name
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            <input
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              maxLength={LIMITS.name}
+            />
           </label>
           <label>
             Role

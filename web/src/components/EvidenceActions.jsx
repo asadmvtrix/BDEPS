@@ -10,6 +10,7 @@ import {
 } from "../services/evidence";
 import { STATUS as Status } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
+import { LIMITS } from "../utils/validation";
 import TxStatus from "./TxStatus";
 
 /** Custody actions available to the connected user for one evidence item. */
@@ -52,6 +53,7 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
         <div className="row">
           <input
             placeholder="Purpose of access (e.g. court preparation)"
+            maxLength={LIMITS.remark}
             value={accessRemark}
             onChange={(e) => setAccessRemark(e.target.value)}
           />
@@ -94,6 +96,7 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
             </select>
             <input
               placeholder="Remark (reason for transfer)"
+              maxLength={LIMITS.remark}
               value={transferRemark}
               onChange={(e) => setTransferRemark(e.target.value)}
             />
@@ -134,6 +137,7 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
           <div className="row">
             <input
               placeholder="Remark (e.g. case closed)"
+              maxLength={LIMITS.remark}
               value={archiveRemark}
               onChange={(e) => setArchiveRemark(e.target.value)}
             />

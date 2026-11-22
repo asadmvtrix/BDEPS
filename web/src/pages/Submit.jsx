@@ -7,6 +7,7 @@ import { sha256Hex } from "../services/hash";
 import { gatewayUrl } from "../services/ipfs";
 import { describeError } from "../utils/errors";
 import { formatBytes } from "../utils/format";
+import { LIMITS } from "../utils/validation";
 import { EVIDENCE_TYPES } from "../utils/metadata";
 
 const EMPTY = {
@@ -72,11 +73,21 @@ export default function Submit() {
         <div className="grid2">
           <label>
             Case reference *
-            <input value={form.caseRef} onChange={set("caseRef")} placeholder="CASE-2026-001" />
+            <input
+              value={form.caseRef}
+              onChange={set("caseRef")}
+              placeholder="CASE-2026-001"
+              maxLength={LIMITS.caseRef}
+            />
           </label>
           <label>
             Evidence title *
-            <input value={form.title} onChange={set("title")} placeholder="CCTV export, gate 3" />
+            <input
+              value={form.title}
+              onChange={set("title")}
+              placeholder="CCTV export, gate 3"
+              maxLength={LIMITS.title}
+            />
           </label>
           <label>
             Evidence type
@@ -88,7 +99,7 @@ export default function Submit() {
           </label>
           <label>
             Collected by
-            <input value={form.collectedBy} onChange={set("collectedBy")} />
+            <input value={form.collectedBy} onChange={set("collectedBy")} maxLength={LIMITS.name} />
           </label>
           <label>
             Collected at
@@ -96,12 +107,17 @@ export default function Submit() {
           </label>
           <label>
             Location
-            <input value={form.location} onChange={set("location")} />
+            <input value={form.location} onChange={set("location")} maxLength={LIMITS.title} />
           </label>
         </div>
         <label>
           Description
-          <textarea rows={3} value={form.description} onChange={set("description")} />
+          <textarea
+            rows={3}
+            value={form.description}
+            onChange={set("description")}
+            maxLength={LIMITS.text}
+          />
         </label>
         <label>
           Evidence file * (max 50 MB)

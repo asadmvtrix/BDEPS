@@ -45,6 +45,16 @@ describe("validateSubmission [O2]", function () {
     expect(validateSubmission({ file: file(1), caseRef: "C", title: "T" })).to.equal(null);
   });
 
+  it("limits the length of text stored on-chain", function () {
+    expect(validateSubmission({ file: file(1), caseRef: "C".repeat(64), title: "T" })).to.equal(null);
+    expect(validateSubmission({ file: file(1), caseRef: "C".repeat(65), title: "T" })).to.equal(
+      "Case reference is limited to 64 characters.",
+    );
+    expect(validateSubmission({ file: file(1), caseRef: "C", title: "T".repeat(201) })).to.equal(
+      "Title is limited to 200 characters.",
+    );
+  });
+
   it("enforces the 50 MB limit", function () {
     const max = 50 * 1024 * 1024;
     expect(validateSubmission({ file: file(max), caseRef: "C", title: "T" })).to.equal(null);
