@@ -1,4 +1,4 @@
-import { IPFS_API, IPFS_GATEWAY } from "../utils/config";
+import { IPFS_API, IPFS_GATEWAY } from "../utils/config.js";
 
 async function rpc(path, init = {}) {
   let res;

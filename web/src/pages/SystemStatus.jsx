@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import { useWallet } from "../hooks/useWallet";
 import { getDeployment, readContract } from "../services/contract";
 import { nodeInfo } from "../services/ipfs";
-import { connectWallet, hasMetaMask } from "../services/wallet";
 
 function Check({ label, state }) {
   const cls = state.ok === undefined ? "pending" : state.ok ? "ok" : "fail";
@@ -14,9 +14,9 @@ function Check({ label, state }) {
 }
 
 export default function SystemStatus() {
+  const { account, connect, hasMetaMask } = useWallet();
   const [chain, setChain] = useState({});
   const [ipfs, setIpfs] = useState({});
-  const [wallet, setWallet] = useState({});
 
   useEffect(() => {
     (async () => {
@@ -39,21 +39,13 @@ export default function SystemStatus() {
         setIpfs({ ok: false, text: e.message });
       }
     })();
-    setWallet(
-      hasMetaMask()
-        ? { ok: undefined, text: "MetaMask detected — not connected" }
-        : { ok: false, text: "MetaMask not installed" },
-    );
   }, []);
 
-  async function onConnect() {
-    try {
-      const account = await connectWallet();
-      setWallet({ ok: true, text: `Connected: ${account}` });
-    } catch (e) {
-      setWallet({ ok: false, text: e.message });
-    }
-  }
+  const wallet = account
+    ? { ok: true, text: `Connected: ${account}` }
+    : hasMetaMask
+      ? { ok: undefined, text: "MetaMask detected — not connected" }
+      : { ok: false, text: "MetaMask not installed" };
 
   return (
     <section>
@@ -63,7 +55,7 @@ export default function SystemStatus() {
         <Check label="IPFS" state={ipfs} />
         <Check label="Wallet" state={wallet} />
       </ul>
-      {hasMetaMask() && !wallet.ok && <button onClick={onConnect}>Connect MetaMask</button>}
+      {hasMetaMask && !account && <button onClick={connect}>Connect MetaMask</button>}
     </section>
   );
 }

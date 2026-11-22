@@ -1,0 +1,161 @@
+import { useState } from "react";
+import Details from "../components/Details";
+import StepList from "../components/StepList";
+import { useWallet } from "../hooks/useWallet";
+import { SUBMIT_STEPS, submitEvidence, validateSubmission } from "../services/evidence";
+import { sha256Hex } from "../services/hash";
+import { gatewayUrl } from "../services/ipfs";
+import { describeError } from "../utils/errors";
+import { formatBytes } from "../utils/format";
+import { EVIDENCE_TYPES } from "../utils/metadata";
+
+const EMPTY = {
+  caseRef: "",
+  title: "",
+  evidenceType: "document",
+  description: "",
+  collectedBy: "",
+  collectedAt: "",
+  location: "",
+};
+
+export default function Submit() {
+  const { account, connect, hasMetaMask } = useWallet();
+  const [form, setForm] = useState(EMPTY);
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [step, setStep] = useState(null);
+  const [error, setError] = useState(null);
+  const [result, setResult] = useState(null);
+  const busy = step !== null && step !== "done" && !error;
+
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+  async function onFile(e) {
+    const picked = e.target.files[0] ?? null;
+    setFile(picked);
+    setPreview(null);
+    setResult(null);
+    setError(null);
+    setStep(null);
+    if (picked) setPreview(await sha256Hex(picked));
+  }
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setResult(null);
+    const payload = {
+      ...form,
+      file,
+      collection: {
+        collectedBy: form.collectedBy,
+        collectedAt: form.collectedAt,
+        location: form.location,
+      },
+    };
+    const problem = validateSubmission(payload);
+    if (problem) return setError(problem);
+    try {
+      setStep(SUBMIT_STEPS[0][0]);
+      const res = await submitEvidence(payload, setStep);
+      setStep("done");
+      setResult(res);
+    } catch (err) {
+      setError(describeError(err));
+    }
+  }
+
+  if (!account) {
+    return (
+      <section>
+        <h1>Submit evidence</h1>
+        <p className="muted">Connect your wallet to submit evidence.</p>
+        {hasMetaMask ? <button onClick={connect}>Connect MetaMask</button> : <p>Install MetaMask first.</p>}
+      </section>
+    );
+  }
+
+  return (
+    <section>
+      <h1>Submit evidence</h1>
+      <form className="card form" onSubmit={onSubmit}>
+        <div className="grid2">
+          <label>
+            Case reference *
+            <input value={form.caseRef} onChange={set("caseRef")} placeholder="CASE-2026-001" />
+          </label>
+          <label>
+            Evidence title *
+            <input value={form.title} onChange={set("title")} placeholder="CCTV export, gate 3" />
+          </label>
+          <label>
+            Evidence type
+            <select value={form.evidenceType} onChange={set("evidenceType")}>
+              {EVIDENCE_TYPES.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Collected by
+            <input value={form.collectedBy} onChange={set("collectedBy")} />
+          </label>
+          <label>
+            Collected at
+            <input type="datetime-local" value={form.collectedAt} onChange={set("collectedAt")} />
+          </label>
+          <label>
+            Location
+            <input value={form.location} onChange={set("location")} />
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea rows={3} value={form.description} onChange={set("description")} />
+        </label>
+        <label>
+          Evidence file * (max 50 MB)
+          <input type="file" onChange={onFile} />
+        </label>
+        {file && (
+          <Details
+            rows={[
+              ["File", `${file.name} · ${formatBytes(file.size)}`],
+              ["SHA-256", preview ?? "computing…", { mono: true }],
+            ]}
+          />
+        )}
+        <div>
+          <button type="submit" disabled={busy}>
+            {busy ? "Submitting…" : "Register evidence"}
+          </button>
+        </div>
+      </form>
+
+      {step && <StepList steps={SUBMIT_STEPS} current={step} failed={Boolean(error)} />}
+      {error && <div className="banner fail">{error}</div>}
+
+      {result && (
+        <div className="card">
+          <h2>Evidence #{result.id.toString()} registered</h2>
+          <Details
+            rows={[
+              ["SHA-256", result.fileHash, { mono: true }],
+              [
+                "File CID",
+                <a key="cid" href={gatewayUrl(result.cid)} target="_blank" rel="noreferrer">
+                  {result.cid}
+                </a>,
+                { mono: true },
+              ],
+              ["Metadata CID", result.metadataCid, { mono: true }],
+              ["Transaction", result.txHash, { mono: true }],
+              ["Block", String(result.blockNumber)],
+            ]}
+          />
+        </div>
+      )}
+    </section>
+  );
+}

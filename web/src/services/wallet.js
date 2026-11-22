@@ -1,5 +1,5 @@
 import { BrowserProvider } from "ethers";
-import { CHAIN_ID, RPC_URL } from "../utils/config";
+import { CHAIN_ID, RPC_URL } from "../utils/config.js";
 
 const CHAIN_HEX = "0x" + CHAIN_ID.toString(16);
 
