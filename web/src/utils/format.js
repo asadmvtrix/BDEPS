@@ -13,6 +13,8 @@ export function formatTime(unixSeconds) {
   return new Date(Number(unixSeconds) * 1000).toLocaleString();
 }
 
+/** Mirrors the contract's Status enum. */
+export const STATUS = Object.freeze({ Registered: 0, UnderAnalysis: 1, Verified: 2, Flagged: 3, Archived: 4 });
 export const STATUS_LABELS = ["Registered", "Under Analysis", "Verified", "Flagged", "Archived"];
 
 export const verdictLabel = (matched) => (matched ? "Integrity Confirmed" : "Tampering Detected");

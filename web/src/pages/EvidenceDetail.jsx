@@ -6,8 +6,9 @@ import Timeline from "../components/Timeline";
 import { useAsync } from "../hooks/useAsync";
 import { useChainRefresh } from "../hooks/useChainRefresh";
 import { getEvidence, getMetadata, getTimeline } from "../services/evidence";
+import { hashesEqual } from "../services/hash";
 import { listUsers } from "../services/users";
-import { formatBytes, formatTime, shortHex } from "../utils/format";
+import { formatBytes, formatTime, shortHex, STATUS } from "../utils/format";
 
 async function load(id) {
   const [record, users, timeline] = await Promise.all([getEvidence(id), listUsers(), getTimeline(id)]);
@@ -32,6 +33,10 @@ export default function EvidenceDetail() {
 
   const { record: r, users, names, timeline, metadata: m, metadataError } = data;
   const person = (addr) => `${names[addr.toLowerCase()] ?? "Unknown"} (${shortHex(addr, 4)})`;
+  const verifications = timeline.filter((e) => e.type === "VerificationRecorded");
+  const failed = verifications.filter((e) => !e.matched).length;
+  const metadataMismatch =
+    m && (!hashesEqual(m.file?.sha256, r.fileHash) || m.file?.cid !== r.cid);
 
   return (
     <section>
@@ -41,6 +46,21 @@ export default function EvidenceDetail() {
         </h1>
         <StatusBadge status={r.status} />
       </div>
+
+      {failed > 0 && r.status !== STATUS.Flagged && (
+        <div className="banner pending" role="alert">
+          <strong>
+            {failed} of {verifications.length} recorded verifications reported Tampering Detected
+          </strong>
+          <span>The status shows only the latest result. Review the verification entries in the custody timeline.</span>
+        </div>
+      )}
+      {metadataMismatch && (
+        <div className="banner fail" role="alert">
+          <strong>Metadata does not match the on-chain record</strong>
+          <span>The SHA-256 or CID inside the metadata JSON differs from the blockchain. The on-chain values are authoritative.</span>
+        </div>
+      )}
 
       <div className="split">
         <div>

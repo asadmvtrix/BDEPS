@@ -7,7 +7,7 @@ import { useWallet } from "../hooks/useWallet";
 import { listEvidence, recentVerifications } from "../services/evidence";
 import { listUsers } from "../services/users";
 import { countByStatus } from "../utils/filters";
-import { formatTime, shortHex, STATUS_LABELS, verdictLabel } from "../utils/format";
+import { formatTime, shortHex, STATUS, STATUS_LABELS, verdictLabel } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 
 async function load() {
@@ -87,15 +87,15 @@ function AdminView({ records, users, verifications, names }) {
 
 function SubmitterView({ me, records, names }) {
   const mine = records.filter((r) => r.submitter.toLowerCase() === me);
-  const custody = records.filter((r) => r.custodian.toLowerCase() === me && r.status !== 4);
+  const custody = records.filter((r) => r.custodian.toLowerCase() === me && r.status !== STATUS.Archived);
   return (
     <>
       <StatTiles
         tiles={[
           { label: "My submissions", value: mine.length },
           { label: "In my custody", value: custody.length },
-          { label: "Verified", value: mine.filter((r) => r.status === 2).length, tone: "ok" },
-          { label: "Flagged", value: mine.filter((r) => r.status === 3).length, tone: "fail" },
+          { label: "Verified", value: mine.filter((r) => r.status === STATUS.Verified).length, tone: "ok" },
+          { label: "Flagged", value: mine.filter((r) => r.status === STATUS.Flagged).length, tone: "fail" },
         ]}
       />
       <div className="card">
@@ -115,8 +115,8 @@ function SubmitterView({ me, records, names }) {
 
 function VerifierView({ me, records, verifications, names }) {
   const custody = records.filter((r) => r.custodian.toLowerCase() === me);
-  const awaiting = custody.filter((r) => r.status === 0);
-  const analysing = custody.filter((r) => r.status === 1);
+  const awaiting = custody.filter((r) => r.status === STATUS.Registered);
+  const analysing = custody.filter((r) => r.status === STATUS.UnderAnalysis);
   const mine = verifications.filter((v) => v.actor.toLowerCase() === me);
   return (
     <>
@@ -124,7 +124,7 @@ function VerifierView({ me, records, verifications, names }) {
         tiles={[
           { label: "Awaiting analysis", value: awaiting.length },
           { label: "Under analysis", value: analysing.length },
-          { label: "In my custody", value: custody.filter((r) => r.status !== 4).length },
+          { label: "In my custody", value: custody.filter((r) => r.status !== STATUS.Archived).length },
           { label: "My recent verifications", value: mine.length },
         ]}
       />

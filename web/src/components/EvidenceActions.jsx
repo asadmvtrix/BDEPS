@@ -3,10 +3,9 @@ import { Link } from "react-router-dom";
 import { useTx } from "../hooks/useTx";
 import { useWallet } from "../hooks/useWallet";
 import { archiveEvidence, beginAnalysis, openEvidenceFile, transferCustody } from "../services/evidence";
+import { STATUS as Status } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 import TxStatus from "./TxStatus";
-
-const Status = { Registered: 0, UnderAnalysis: 1, Verified: 2, Flagged: 3, Archived: 4 };
 
 /** Custody actions available to the connected user for one evidence item. */
 export default function EvidenceActions({ record, users, fileName, onDone }) {
