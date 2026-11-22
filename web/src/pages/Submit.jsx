@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Details from "../components/Details";
 import StepList from "../components/StepList";
-import { useWallet } from "../hooks/useWallet";
 import { SUBMIT_STEPS, submitEvidence, validateSubmission } from "../services/evidence";
 import { sha256Hex } from "../services/hash";
 import { gatewayUrl } from "../services/ipfs";
@@ -20,7 +20,6 @@ const EMPTY = {
 };
 
 export default function Submit() {
-  const { account, connect, hasMetaMask } = useWallet();
   const [form, setForm] = useState(EMPTY);
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -64,16 +63,6 @@ export default function Submit() {
     } catch (err) {
       setError(describeError(err));
     }
-  }
-
-  if (!account) {
-    return (
-      <section>
-        <h1>Submit evidence</h1>
-        <p className="muted">Connect your wallet to submit evidence.</p>
-        {hasMetaMask ? <button onClick={connect}>Connect MetaMask</button> : <p>Install MetaMask first.</p>}
-      </section>
-    );
   }
 
   return (
@@ -138,7 +127,9 @@ export default function Submit() {
 
       {result && (
         <div className="card">
-          <h2>Evidence #{result.id.toString()} registered</h2>
+          <h2>
+            Evidence <Link to={`/evidence/${result.id}`}>#{result.id.toString()}</Link> registered
+          </h2>
           <Details
             rows={[
               ["SHA-256", result.fileHash, { mono: true }],

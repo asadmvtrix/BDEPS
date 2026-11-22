@@ -19,8 +19,7 @@
     "ipfs": "node infra/scripts/ipfs.mjs daemon",
     "web": "npm run dev -w web",
     "test": "npm test -w contracts",
-    "test:e2e": "node tests/e2e/slice.mjs",
-    "test:e2e": "node tests/e2e/slice.mjs",
+    "test:e2e": "node tests/e2e/slice.mjs && node tests/e2e/large-file.mjs",
     "build": "npm run build -w web",
     "lint": "npm run lint -w contracts && npm run lint -w web",
     "format": "prettier --write \"**/*.{js,jsx,mjs,json,md,sol}\""

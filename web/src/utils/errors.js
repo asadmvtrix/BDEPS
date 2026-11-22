@@ -1,8 +1,5 @@
 import { decodeRevert } from "../services/contract.js";
-
-const ROLE_NAMES = {
-  "0x0000000000000000000000000000000000000000000000000000000000000000": "Administrator",
-};
+import { ROLE_LABELS, roleKey } from "./roles.js";
 
 const REVERT_MESSAGES = {
   DuplicateHash: ([id]) => `This exact file is already registered as evidence #${id}.`,
@@ -19,7 +16,7 @@ const REVERT_MESSAGES = {
   InvalidRecipient: () => "The recipient must be a different, active user.",
   InvalidStatus: ([id]) => `Evidence #${id} is not in a state that allows this action.`,
   AccessControlUnauthorizedAccount: ([, role]) =>
-    `Your account does not have the ${ROLE_NAMES[role] ?? "required"} role for this action.`,
+    `Your account does not have the ${ROLE_LABELS[roleKey(role)] ?? "required"} role for this action.`,
 };
 
 /** Turns wallet, contract and network errors into a readable sentence. */

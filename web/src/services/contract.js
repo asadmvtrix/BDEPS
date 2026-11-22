@@ -1,6 +1,6 @@
 import { Contract, Interface, JsonRpcProvider } from "ethers";
 import { CHAIN_ID, RPC_URL } from "../utils/config.js";
-import { getSigner } from "./wallet.js";
+import { ensureLocalNetwork, getSigner } from "./wallet.js";
 
 const deployments = import.meta.glob("../abi/EvidenceRegistry.json", { eager: true });
 const deployment = Object.values(deployments)[0]?.default ?? null;
@@ -51,6 +51,7 @@ export function decodeRevert(err) {
 
 export async function writeContract() {
   assertDeployed();
+  await ensureLocalNetwork();
   const signer = await getSigner();
   return new Contract(deployment.address, deployment.abi, signer);
 }

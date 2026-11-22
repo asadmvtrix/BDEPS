@@ -1,0 +1,142 @@
+import { useState } from "react";
+import TxStatus from "../components/TxStatus";
+import { useAsync } from "../hooks/useAsync";
+import { useTx } from "../hooks/useTx";
+import { useWallet } from "../hooks/useWallet";
+import { changeUserRole, deactivateUser, listUsers, registerUser } from "../services/users";
+import { formatTime, shortHex } from "../utils/format";
+import { ROLE_LABELS } from "../utils/roles";
+
+const ROLES = Object.keys(ROLE_LABELS);
+
+export default function Users() {
+  const { account, refreshRole } = useWallet();
+  const { data: users, error, loading, reload } = useAsync(listUsers, []);
+  const tx = useTx();
+  const [form, setForm] = useState({ address: "", name: "", role: "submitter" });
+
+  async function act(label, action) {
+    const ok = await tx.run(label, action);
+    if (ok !== undefined) {
+      await reload();
+      await refreshRole();
+    }
+    return ok;
+  }
+
+  async function onRegister(e) {
+    e.preventDefault();
+    const done = await act("Register user", () => registerUser(form.address, form.name, form.role));
+    if (done !== undefined) setForm({ address: "", name: "", role: "submitter" });
+  }
+
+  return (
+    <section>
+      <h1>User management</h1>
+
+      <form className="card form" onSubmit={onRegister}>
+        <h2>Register a user</h2>
+        <div className="grid3">
+          <label>
+            Wallet address
+            <input
+              value={form.address}
+              onChange={(e) => setForm({ ...form, address: e.target.value })}
+              placeholder="0x…"
+            />
+          </label>
+          <label>
+            Display name
+            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </label>
+          <label>
+            Role
+            <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {ROLE_LABELS[r]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div>
+          <button type="submit" disabled={tx.busy}>
+            Register user
+          </button>
+        </div>
+        <p className="muted small">
+          Re-registering a deactivated address re-activates it with the new name and role.
+        </p>
+      </form>
+
+      <TxStatus state={tx.state} />
+      {error && <div className="banner fail">{error}</div>}
+
+      <div className="card">
+        <h2>Registered users</h2>
+        {loading && !users ? (
+          <p className="muted">Loading…</p>
+        ) : (
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Since</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {users?.map((u) => (
+                <tr key={u.address} className={u.active ? undefined : "inactive"}>
+                  <td>
+                    {u.name}
+                    {u.address.toLowerCase() === account?.toLowerCase() && <span className="tag">you</span>}
+                  </td>
+                  <td className="mono" title={u.address}>
+                    {shortHex(u.address, 4)}
+                  </td>
+                  <td>
+                    {u.active ? (
+                      <select
+                        value={u.role}
+                        disabled={tx.busy}
+                        onChange={(e) =>
+                          act(`Change role of ${u.name}`, () => changeUserRole(u.address, e.target.value))
+                        }
+                      >
+                        {ROLES.map((r) => (
+                          <option key={r} value={r}>
+                            {ROLE_LABELS[r]}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
+                  </td>
+                  <td>{u.active ? "Active" : "Deactivated"}</td>
+                  <td>{formatTime(u.registeredAt)}</td>
+                  <td>
+                    {u.active && (
+                      <button
+                        className="secondary small"
+                        disabled={tx.busy}
+                        onClick={() => act(`Deactivate ${u.name}`, () => deactivateUser(u.address))}
+                      >
+                        Deactivate
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </section>
+  );
+}

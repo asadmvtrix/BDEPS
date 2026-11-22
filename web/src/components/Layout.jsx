@@ -1,9 +1,17 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useWallet } from "../hooks/useWallet";
 import { shortHex } from "../utils/format";
+import { ROLE_LABELS } from "../utils/roles";
+
+const NAV = [
+  { to: "/evidence", label: "Evidence", roles: ["admin", "submitter", "verifier"] },
+  { to: "/submit", label: "Submit", roles: ["submitter"] },
+  { to: "/verify", label: "Verify", roles: ["admin", "submitter", "verifier"] },
+  { to: "/users", label: "Users", roles: ["admin"] },
+];
 
 export default function Layout() {
-  const { account, connect, error, hasMetaMask } = useWallet();
+  const { account, role, profile, connect, error, hasMetaMask } = useWallet();
   return (
     <div className="app">
       <header className="topbar">
@@ -14,11 +22,15 @@ export default function Layout() {
           <NavLink to="/" end>
             Status
           </NavLink>
-          <NavLink to="/submit">Submit</NavLink>
-          <NavLink to="/verify">Verify</NavLink>
+          {NAV.filter((n) => role && n.roles.includes(role)).map((n) => (
+            <NavLink key={n.to} to={n.to}>
+              {n.label}
+            </NavLink>
+          ))}
           {account ? (
-            <span className="account mono" title={account}>
-              {shortHex(account, 4)}
+            <span className="account" title={account}>
+              {profile ? `${profile.name} · ${ROLE_LABELS[role]}` : role === undefined ? "…" : "No role"}
+              <span className="mono"> {shortHex(account, 4)}</span>
             </span>
           ) : (
             hasMetaMask && (

@@ -1,5 +1,5 @@
-import { MAX_FILE_BYTES } from "../utils/config.js";
 import { buildMetadata } from "../utils/metadata.js";
+import { validateSubmission } from "../utils/validation.js";
 import { readContract, writeContract } from "./contract.js";
 import { hashesEqual, sha256Hex } from "./hash.js";
 import { addFile, addJson, cat } from "./ipfs.js";
@@ -13,14 +13,7 @@ export const SUBMIT_STEPS = [
   ["confirm", "Waiting for block confirmation"],
 ];
 
-export function validateSubmission({ file, caseRef, title }) {
-  if (!file) return "Choose an evidence file.";
-  if (file.size === 0) return "The selected file is empty.";
-  if (file.size > MAX_FILE_BYTES) return "Files larger than 50 MB are not accepted.";
-  if (!caseRef?.trim()) return "Enter a case reference.";
-  if (!title?.trim()) return "Enter an evidence title.";
-  return null;
-}
+export { validateSubmission };
 
 function toRecord(id, e) {
   return {
@@ -89,6 +82,21 @@ export async function getEvidence(id) {
 
 export async function evidenceCount() {
   return Number(await readContract().evidenceCount());
+}
+
+/** All evidence records, newest first. */
+export async function listEvidence() {
+  const c = readContract();
+  const count = Number(await c.evidenceCount());
+  const ids = Array.from({ length: count }, (_, i) => count - i);
+  const records = await Promise.all(ids.map((id) => c.getEvidence(id)));
+  return records.map((e, i) => toRecord(ids[i], e));
+}
+
+/** Metadata JSON stored on IPFS for a record (null if unavailable). */
+export async function getMetadata(record) {
+  if (!record.metadataCid) return null;
+  return JSON.parse(await (await cat(record.metadataCid)).text());
 }
 
 /** Re-hashes a presented file (or the stored IPFS copy) and compares with the on-chain hash. */
