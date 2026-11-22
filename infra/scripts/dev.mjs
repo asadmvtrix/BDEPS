@@ -11,6 +11,7 @@ import { kuboAvailable } from "./ipfs.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const RPC_URL = "http://127.0.0.1:8545";
 const IPFS_API = "http://127.0.0.1:5001";
+const GATEWAY_PORT = 8546;
 const VERBOSE = process.argv.includes("--verbose");
 const LAN = process.argv.includes("--lan");
 const RPC_NOISE = /^\s*(eth_|net_|web3_|evm_|hardhat_)\w*( \(\d+\))?\s*$|^\s{2,}\S|^\s*$/;
@@ -124,17 +125,16 @@ function runStep(tag, command) {
 async function main() {
   process.on("SIGINT", () => stop(0));
   const host = LAN ? await lanAddress() : null;
-  const walletRpc = LAN ? `http://${host}:8545` : RPC_URL;
+  const walletRpc = LAN ? `http://${host}:${GATEWAY_PORT}` : RPC_URL;
 
-  if (await chainUp()) {
-    if (LAN && !(await chainUpAt(walletRpc))) {
-      throw new Error(`A chain is already running on 127.0.0.1 only. Stop it before using LAN mode.`);
-    }
-    log("chain", `reusing running node at ${walletRpc}`);
-  } else {
-    start("chain", LAN ? "npm run chain -w contracts -- --hostname 0.0.0.0" : "npm run chain", RPC_NOISE);
-  }
+  if (await chainUp()) log("chain", `reusing running node at ${RPC_URL}`);
+  else start("chain", "npm run chain", RPC_NOISE);
   await waitFor(chainUp, "Hardhat node");
+
+  if (LAN) {
+    start("rpc", `node infra/scripts/rpc-gateway.mjs --host=0.0.0.0 --port=${GATEWAY_PORT}`);
+    await waitFor(() => chainUpAt(`http://127.0.0.1:${GATEWAY_PORT}`), "RPC gateway");
+  }
 
   runStep("setup", "npm run deploy");
 
@@ -153,7 +153,8 @@ async function main() {
     });
     log("ready", `Web https://${host}:5173 (self-signed certificate; accept the browser warning once)`);
     log("ready", `MetaMask network on every machine: RPC ${walletRpc}, chain ID 31337`);
-    log("ready", "IPFS stays bound to this machine; other machines reach it through the web server.");
+    log("ready", "The Hardhat node and IPFS stay bound to this machine. Other machines get chain reads and");
+    log("ready", `signed transactions through the gateway on :${GATEWAY_PORT}, and IPFS through the web server.`);
   } else {
     start("web", "npm run web");
     log("ready", "Chain 127.0.0.1:8545 · IPFS 127.0.0.1:5001 · Web http://localhost:5173");
