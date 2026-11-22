@@ -48,7 +48,10 @@ export function screen(payload) {
       rejected.push({
         jsonrpc: "2.0",
         id: call?.id ?? null,
-        error: { code: -32601, message: `Method ${call?.method ?? "(none)"} is not available through the BDEPS gateway` },
+        error: {
+          code: -32601,
+          message: `Method ${call?.method ?? "(none)"} is not available through the BDEPS gateway`,
+        },
       });
     }
   }
@@ -82,7 +85,11 @@ export function createGateway(upstream) {
       try {
         payload = JSON.parse(Buffer.concat(chunks).toString("utf8"));
       } catch {
-        return send(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+        return send(res, 400, {
+          jsonrpc: "2.0",
+          id: null,
+          error: { code: -32700, message: "Parse error" },
+        });
       }
       const { batch, allowed, rejected } = screen(payload);
       let forwarded = [];
@@ -96,7 +103,11 @@ export function createGateway(upstream) {
           const out = await r.json();
           forwarded = Array.isArray(out) ? out : [out];
         } catch {
-          return send(res, 502, { jsonrpc: "2.0", id: null, error: { code: -32603, message: "Chain unreachable" } });
+          return send(res, 502, {
+            jsonrpc: "2.0",
+            id: null,
+            error: { code: -32603, message: "Chain unreachable" },
+          });
         }
       }
       const replies = [...forwarded, ...rejected];
@@ -106,11 +117,14 @@ export function createGateway(upstream) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? fallback;
+  const arg = (name, fallback) =>
+    process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? fallback;
   const host = arg("host", "0.0.0.0");
   const port = Number(arg("port", 8546));
   const upstream = arg("upstream", "http://127.0.0.1:8545");
   createGateway(upstream).listen(port, host, () =>
-    console.log(`RPC gateway on http://${host}:${port} -> ${upstream} (reads and signed transactions only)`),
+    console.log(
+      `RPC gateway on http://${host}:${port} -> ${upstream} (reads and signed transactions only)`,
+    ),
   );
 }

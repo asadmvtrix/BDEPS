@@ -31,7 +31,11 @@ export default function Layout() {
           <NavLink to="/status">System</NavLink>
           {account ? (
             <span className="account" title={account}>
-              {profile ? `${profile.name} · ${ROLE_LABELS[role]}` : role === undefined ? "…" : "No role"}
+              {profile
+                ? `${profile.name} · ${ROLE_LABELS[role]}`
+                : role === undefined
+                  ? "…"
+                  : "No role"}
               <span className="mono"> {shortHex(account, 4)}</span>
             </span>
           ) : (

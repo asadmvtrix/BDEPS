@@ -11,7 +11,11 @@ import { listUsers } from "../services/users";
 import { formatBytes, formatTime, shortHex, STATUS } from "../utils/format";
 
 async function load(id) {
-  const [record, users, timeline] = await Promise.all([getEvidence(id), listUsers(), getTimeline(id)]);
+  const [record, users, timeline] = await Promise.all([
+    getEvidence(id),
+    listUsers(),
+    getTimeline(id),
+  ]);
   let metadata = null;
   let metadataError = null;
   try {
@@ -35,8 +39,7 @@ export default function EvidenceDetail() {
   const person = (addr) => `${names[addr.toLowerCase()] ?? "Unknown"} (${shortHex(addr, 4)})`;
   const verifications = timeline.filter((e) => e.type === "VerificationRecorded");
   const failed = verifications.filter((e) => !e.matched).length;
-  const metadataMismatch =
-    m && (!hashesEqual(m.file?.sha256, r.fileHash) || m.file?.cid !== r.cid);
+  const metadataMismatch = m && (!hashesEqual(m.file?.sha256, r.fileHash) || m.file?.cid !== r.cid);
 
   return (
     <section>
@@ -52,13 +55,19 @@ export default function EvidenceDetail() {
           <strong>
             {failed} of {verifications.length} recorded verifications reported Tampering Detected
           </strong>
-          <span>The status shows only the latest result. Review the verification entries in the custody timeline.</span>
+          <span>
+            The status shows only the latest result. Review the verification entries in the custody
+            timeline.
+          </span>
         </div>
       )}
       {metadataMismatch && (
         <div className="banner fail" role="alert">
           <strong>Metadata does not match the on-chain record</strong>
-          <span>The SHA-256 or CID inside the metadata JSON differs from the blockchain. The on-chain values are authoritative.</span>
+          <span>
+            The SHA-256 or CID inside the metadata JSON differs from the blockchain. The on-chain
+            values are authoritative.
+          </span>
         </div>
       )}
 

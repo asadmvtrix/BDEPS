@@ -1,6 +1,8 @@
 export function shortHex(value, chars = 6) {
   if (!value) return "";
-  return value.length <= chars * 2 + 2 ? value : `${value.slice(0, chars + 2)}…${value.slice(-chars)}`;
+  return value.length <= chars * 2 + 2
+    ? value
+    : `${value.slice(0, chars + 2)}…${value.slice(-chars)}`;
 }
 
 export function formatBytes(bytes) {
@@ -14,7 +16,13 @@ export function formatTime(unixSeconds) {
 }
 
 /** Mirrors the contract's Status enum. */
-export const STATUS = Object.freeze({ Registered: 0, UnderAnalysis: 1, Verified: 2, Flagged: 3, Archived: 4 });
+export const STATUS = Object.freeze({
+  Registered: 0,
+  UnderAnalysis: 1,
+  Verified: 2,
+  Flagged: 3,
+  Archived: 4,
+});
 export const STATUS_LABELS = ["Registered", "Under Analysis", "Verified", "Flagged", "Archived"];
 
 export const verdictLabel = (matched) => (matched ? "Integrity Confirmed" : "Tampering Detected");

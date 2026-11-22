@@ -13,13 +13,13 @@ npm run evaluate   # needs `npm run dev` running; writes docs/evaluation/TAMPER_
 
 The generated files are not committed (they are rebuilt deterministically by `tools/generate-samples.mjs`). `samples/manifest.json` is committed and lists every file and variant with its size and SHA-256.
 
-| Category (proposal §1.5 inputs) | Files |
-|---|---|
-| Images | PNG ×2, BMP, TIFF (300 dpi greyscale scan), SVG |
-| Videos | Uncompressed AVI ×3 (2.7 MB, 13.2 MB, 46.2 MB — the last one close to the 50 MB limit) |
-| PDF documents | 1, 2, 5 and 12 pages |
-| Office files | DOCX ×2, XLSX (500-row call record sheet), ODT |
-| Compressed archives | ZIP (deflate), ZIP (stored), TAR, TAR.GZ |
+| Category (proposal §1.5 inputs) | Files                                                                                  |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| Images                          | PNG ×2, BMP, TIFF (300 dpi greyscale scan), SVG                                        |
+| Videos                          | Uncompressed AVI ×3 (2.7 MB, 13.2 MB, 46.2 MB — the last one close to the 50 MB limit) |
+| PDF documents                   | 1, 2, 5 and 12 pages                                                                   |
+| Office files                    | DOCX ×2, XLSX (500-row call record sheet), ODT                                         |
+| Compressed archives             | ZIP (deflate), ZIP (stored), TAR, TAR.GZ                                               |
 
 Variants per original: one byte flipped (middle byte XOR 0xFF), one byte appended (`0x00`), one byte removed (last byte).
 

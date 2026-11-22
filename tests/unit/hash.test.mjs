@@ -33,9 +33,15 @@ describe("validateSubmission [O2]", function () {
 
   it("requires file, case reference and title", function () {
     expect(validateSubmission({ caseRef: "C", title: "T" })).to.equal("Choose an evidence file.");
-    expect(validateSubmission({ file: file(0), caseRef: "C", title: "T" })).to.equal("The selected file is empty.");
-    expect(validateSubmission({ file: file(1), caseRef: " ", title: "T" })).to.equal("Enter a case reference.");
-    expect(validateSubmission({ file: file(1), caseRef: "C", title: "" })).to.equal("Enter an evidence title.");
+    expect(validateSubmission({ file: file(0), caseRef: "C", title: "T" })).to.equal(
+      "The selected file is empty.",
+    );
+    expect(validateSubmission({ file: file(1), caseRef: " ", title: "T" })).to.equal(
+      "Enter a case reference.",
+    );
+    expect(validateSubmission({ file: file(1), caseRef: "C", title: "" })).to.equal(
+      "Enter an evidence title.",
+    );
     expect(validateSubmission({ file: file(1), caseRef: "C", title: "T" })).to.equal(null);
   });
 

@@ -47,7 +47,10 @@ async function lanAddress() {
   const routed = await defaultRouteAddress();
   if (routed && candidates.includes(routed)) return routed;
   if (!candidates.length) throw new Error("No LAN IPv4 address found. Pass -- --host=<ip>.");
-  log("lan", `No default route; using ${candidates[0]} (others: ${candidates.slice(1).join(", ") || "none"})`);
+  log(
+    "lan",
+    `No default route; using ${candidates[0]} (others: ${candidates.slice(1).join(", ") || "none"})`,
+  );
   return candidates[0];
 }
 
@@ -151,10 +154,19 @@ async function main() {
       VITE_SAME_ORIGIN: "1",
       VITE_WALLET_RPC_URL: walletRpc,
     });
-    log("ready", `Web https://${host}:5173 (self-signed certificate; accept the browser warning once)`);
+    log(
+      "ready",
+      `Web https://${host}:5173 (self-signed certificate; accept the browser warning once)`,
+    );
     log("ready", `MetaMask network on every machine: RPC ${walletRpc}, chain ID 31337`);
-    log("ready", "The Hardhat node and IPFS stay bound to this machine. Other machines get chain reads and");
-    log("ready", `signed transactions through the gateway on :${GATEWAY_PORT}, and IPFS through the web server.`);
+    log(
+      "ready",
+      "The Hardhat node and IPFS stay bound to this machine. Other machines get chain reads and",
+    );
+    log(
+      "ready",
+      `signed transactions through the gateway on :${GATEWAY_PORT}, and IPFS through the web server.`,
+    );
   } else {
     start("web", "npm run web");
     log("ready", "Chain 127.0.0.1:8545 · IPFS 127.0.0.1:5001 · Web http://localhost:5173");

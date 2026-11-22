@@ -40,7 +40,8 @@ export async function install() {
   }
   const platform = { win32: "windows", linux: "linux", darwin: "darwin" }[process.platform];
   const arch = { x64: "amd64", arm64: "arm64" }[process.arch];
-  if (!platform || !arch) throw new Error(`Unsupported platform ${process.platform}/${process.arch}`);
+  if (!platform || !arch)
+    throw new Error(`Unsupported platform ${process.platform}/${process.arch}`);
   const ext = platform === "windows" ? "zip" : "tar.gz";
   const name = `kubo_${KUBO_VERSION}_${platform}-${arch}.${ext}`;
   const url = `https://github.com/ipfs/kubo/releases/download/${KUBO_VERSION}/${name}`;
@@ -73,7 +74,9 @@ export function setup() {
     ["--json", "API.HTTPHeaders.Access-Control-Allow-Methods", '["PUT","POST","GET"]'],
   ];
   for (const s of settings) ipfs(["config", ...s]);
-  console.log("IPFS configured: private (no bootstrap peers), API 127.0.0.1:5001, CORS for web app");
+  console.log(
+    "IPFS configured: private (no bootstrap peers), API 127.0.0.1:5001, CORS for web app",
+  );
 }
 
 export function daemon() {

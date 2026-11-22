@@ -18,7 +18,9 @@ export function filterEvidence(records, { query, status, submitter, custodian, f
   const end = dayEnd(to);
   return records.filter((r) => {
     if (q) {
-      const haystack = [`#${r.id}`, String(r.id), r.caseRef, r.fileHash, r.cid].join(" ").toLowerCase();
+      const haystack = [`#${r.id}`, String(r.id), r.caseRef, r.fileHash, r.cid]
+        .join(" ")
+        .toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     if (status !== undefined && status !== "" && r.status !== Number(status)) return false;

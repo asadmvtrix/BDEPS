@@ -3,7 +3,11 @@ import { formatTime, shortHex, STATUS_LABELS, verdictLabel } from "../utils/form
 function describe(entry, name) {
   switch (entry.type) {
     case "EvidenceRegistered":
-      return { title: `Registered by ${name(entry.actor)}`, detail: `Case ${entry.caseRef}`, tone: "info" };
+      return {
+        title: `Registered by ${name(entry.actor)}`,
+        detail: `Case ${entry.caseRef}`,
+        tone: "info",
+      };
     case "CustodyTransferred": {
       const override = entry.actor.toLowerCase() !== entry.from.toLowerCase();
       return {

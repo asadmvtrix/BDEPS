@@ -46,23 +46,35 @@ const ms = (start) => Math.round(performance.now() - start);
 
 async function loadFile(dir, name) {
   const p = path.join(SAMPLES, dir, name);
-  if (!fs.existsSync(p)) throw new Error(`Missing ${path.relative(ROOT, p)}. Run \`npm run samples\` first.`);
+  if (!fs.existsSync(p))
+    throw new Error(`Missing ${path.relative(ROOT, p)}. Run \`npm run samples\` first.`);
   const ext = name.slice(name.indexOf(".") + 1);
   return new File([fs.readFileSync(p)], name, { type: MIME[ext] ?? "application/octet-stream" });
 }
 
 async function main() {
-  const deployment = JSON.parse(fs.readFileSync(path.join(ROOT, "web", "src", "abi", "EvidenceRegistry.json"), "utf8"));
+  const deployment = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "web", "src", "abi", "EvidenceRegistry.json"), "utf8"),
+  );
   const manifest = JSON.parse(fs.readFileSync(path.join(SAMPLES, "manifest.json"), "utf8"));
   const provider = new JsonRpcProvider("http://127.0.0.1:8545");
-  const [submitter, verifier] = await Promise.all([SUBMITTER, VERIFIER].map((i) => provider.getSigner(i)));
+  const [submitter, verifier] = await Promise.all(
+    [SUBMITTER, VERIFIER].map((i) => provider.getSigner(i)),
+  );
   const asSubmitter = new Contract(deployment.address, deployment.abi, submitter);
   const asVerifier = asSubmitter.connect(verifier);
 
-  const [subRole, verRole] = await Promise.all([asSubmitter.SUBMITTER_ROLE(), asSubmitter.VERIFIER_ROLE()]);
-  if ((await asSubmitter.roleOf(await submitter.getAddress())) !== subRole ||
-      (await asSubmitter.roleOf(await verifier.getAddress())) !== verRole) {
-    throw new Error("Demo roles missing: account #1 must be a Submitter and #2 a Verifier (npm run deploy seeds them).");
+  const [subRole, verRole] = await Promise.all([
+    asSubmitter.SUBMITTER_ROLE(),
+    asSubmitter.VERIFIER_ROLE(),
+  ]);
+  if (
+    (await asSubmitter.roleOf(await submitter.getAddress())) !== subRole ||
+    (await asSubmitter.roleOf(await verifier.getAddress())) !== verRole
+  ) {
+    throw new Error(
+      "Demo roles missing: account #1 must be a Submitter and #2 a Verifier (npm run deploy seeds them).",
+    );
   }
 
   const env = {
@@ -83,7 +95,8 @@ async function main() {
     let t = performance.now();
     const fileHash = await sha256Hex(file);
     const hashMs = ms(t);
-    if (!hashesEqual(fileHash, entry.sha256)) throw new Error(`${entry.name} differs from manifest; regenerate samples.`);
+    if (!hashesEqual(fileHash, entry.sha256))
+      throw new Error(`${entry.name} differs from manifest; regenerate samples.`);
 
     let id = await asSubmitter.idByHash(fileHash);
     const timing = { hashMs, ipfsMs: null, registerMs: null };
@@ -113,7 +126,8 @@ async function main() {
 
     const checks = [];
     for (const [kind, label, expectMatch] of CHECKS) {
-      const name = kind === "original" ? entry.name : entry.variants.find((v) => v.kind === kind).file;
+      const name =
+        kind === "original" ? entry.name : entry.variants.find((v) => v.kind === kind).file;
       const presented = await loadFile(kind === "original" ? "originals" : "variants", name);
       const presentedHash = await sha256Hex(presented);
       const browserMatch = hashesEqual(presentedHash, record.fileHash);
@@ -139,7 +153,9 @@ async function main() {
     }
     files.push({ ...entry, id: Number(id), cid: record.cid, ipfsIntact, timing, checks });
     const marks = checks.map((c) => (c.pass ? "pass" : "FAIL")).join(" ");
-    console.log(`#${String(id).padEnd(3)} ${entry.name.padEnd(30)} ${marks}  ipfs-copy ${ipfsIntact ? "intact" : "MISMATCH"}`);
+    console.log(
+      `#${String(id).padEnd(3)} ${entry.name.padEnd(30)} ${marks}  ipfs-copy ${ipfsIntact ? "intact" : "MISMATCH"}`,
+    );
   }
 
   const all = files.flatMap((f) => f.checks);
@@ -154,10 +170,15 @@ async function main() {
   };
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUT_DIR, "tamper-evaluation.json"), JSON.stringify({ env, summary, files }, null, 2) + "\n");
+  fs.writeFileSync(
+    path.join(OUT_DIR, "tamper-evaluation.json"),
+    JSON.stringify({ env, summary, files }, null, 2) + "\n",
+  );
   fs.writeFileSync(path.join(OUT_DIR, "TAMPER_EVALUATION.md"), report(env, summary, files));
 
-  console.log(`\n${passed}/${all.length} checks passed · originals confirmed ${summary.originalsConfirmed}/20 · variants flagged ${summary.variantsFlagged}/60`);
+  console.log(
+    `\n${passed}/${all.length} checks passed · originals confirmed ${summary.originalsConfirmed}/20 · variants flagged ${summary.variantsFlagged}/60`,
+  );
   console.log("Report: docs/evaluation/TAMPER_EVALUATION.md");
   process.exitCode = passed === all.length && summary.ipfsIntact === files.length ? 0 : 1;
 }
@@ -169,7 +190,8 @@ function report(env, s, files) {
     return row([label, verdictLabel(expectMatch), list.length, list.filter((c) => c.pass).length]);
   });
   const short = (h) => `\`${h.slice(0, 10)}…\``;
-  const cell = (c) => (c.pass ? `${c.chainMatch ? "Confirmed" : "Flagged"} ✓` : `**${c.verdict} ✗**`);
+  const cell = (c) =>
+    c.pass ? `${c.chainMatch ? "Confirmed" : "Flagged"} ✓` : `**${c.verdict} ✗**`;
   const perFile = files.map((f, i) =>
     row([
       i + 1,
@@ -177,7 +199,9 @@ function report(env, s, files) {
       f.evidenceType,
       formatBytes(f.size),
       `#${f.id}`,
-      ...["original", "flip", "append", "remove"].map((k) => cell(f.checks.find((c) => c.kind === k))),
+      ...["original", "flip", "append", "remove"].map((k) =>
+        cell(f.checks.find((c) => c.kind === k)),
+      ),
       f.ipfsIntact ? "intact ✓" : "**mismatch ✗**",
     ]),
   );

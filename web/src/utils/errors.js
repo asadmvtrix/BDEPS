@@ -27,7 +27,9 @@ export function describeError(err) {
   const revert = decodeRevert(err);
   if (revert) {
     const describe = REVERT_MESSAGES[revert.name];
-    return describe ? describe(revert.args ?? []) : `The contract rejected the request (${revert.name}).`;
+    return describe
+      ? describe(revert.args ?? [])
+      : `The contract rejected the request (${revert.name}).`;
   }
   return err?.shortMessage ?? err?.message ?? String(err);
 }

@@ -3,7 +3,16 @@ export const METADATA_SCHEMA = 1;
 export const EVIDENCE_TYPES = ["document", "image", "video", "audio", "archive", "other"];
 
 /** Metadata JSON stored on IPFS next to the evidence file. */
-export function buildMetadata({ caseRef, title, description, evidenceType, collection, file, sha256, cid }) {
+export function buildMetadata({
+  caseRef,
+  title,
+  description,
+  evidenceType,
+  collection,
+  file,
+  sha256,
+  cid,
+}) {
   return {
     schema: METADATA_SCHEMA,
     caseRef,

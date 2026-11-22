@@ -57,8 +57,20 @@ contract EvidenceRegistry is AccessControl {
     error InvalidStatus(uint256 id, Status current);
 
     // --- events ---
-    event UserRegistered(address indexed account, string displayName, bytes32 indexed role, address indexed by, uint64 timestamp);
-    event UserRoleChanged(address indexed account, bytes32 oldRole, bytes32 newRole, address indexed by, uint64 timestamp);
+    event UserRegistered(
+        address indexed account,
+        string displayName,
+        bytes32 indexed role,
+        address indexed by,
+        uint64 timestamp
+    );
+    event UserRoleChanged(
+        address indexed account,
+        bytes32 oldRole,
+        bytes32 newRole,
+        address indexed by,
+        uint64 timestamp
+    );
     event UserDeactivated(address indexed account, address indexed by, uint64 timestamp);
 
     event EvidenceRegistered(
@@ -70,11 +82,40 @@ contract EvidenceRegistry is AccessControl {
         string metadataCid,
         uint64 timestamp
     );
-    event CustodyTransferred(uint256 indexed id, address indexed from, address indexed to, address by, string remark, uint64 timestamp);
-    event EvidenceAccessed(uint256 indexed id, address indexed actor, string remark, uint64 timestamp);
-    event StatusChanged(uint256 indexed id, Status from, Status to, address indexed actor, uint64 timestamp);
-    event VerificationRecorded(uint256 indexed id, address indexed verifier, bytes32 presentedHash, bool matched, uint64 timestamp);
-    event EvidenceArchived(uint256 indexed id, address indexed actor, string remark, uint64 timestamp);
+    event CustodyTransferred(
+        uint256 indexed id,
+        address indexed from,
+        address indexed to,
+        address by,
+        string remark,
+        uint64 timestamp
+    );
+    event EvidenceAccessed(
+        uint256 indexed id,
+        address indexed actor,
+        string remark,
+        uint64 timestamp
+    );
+    event StatusChanged(
+        uint256 indexed id,
+        Status from,
+        Status to,
+        address indexed actor,
+        uint64 timestamp
+    );
+    event VerificationRecorded(
+        uint256 indexed id,
+        address indexed verifier,
+        bytes32 presentedHash,
+        bool matched,
+        uint64 timestamp
+    );
+    event EvidenceArchived(
+        uint256 indexed id,
+        address indexed actor,
+        string remark,
+        uint64 timestamp
+    );
 
     // --- storage ---
     uint256 private _evidenceCount;
@@ -96,15 +137,19 @@ contract EvidenceRegistry is AccessControl {
     // =========================================================================
 
     /// @notice Registers (or re-activates) a user with a display name and exactly one role.
-    function registerUser(address account, string calldata displayName, bytes32 role)
-        external
-        onlyRole(DEFAULT_ADMIN_ROLE)
-    {
+    function registerUser(
+        address account,
+        string calldata displayName,
+        bytes32 role
+    ) external onlyRole(DEFAULT_ADMIN_ROLE) {
         _addUser(account, displayName, role, msg.sender);
     }
 
     /// @notice Replaces an active user's role.
-    function changeUserRole(address account, bytes32 newRole) external onlyRole(DEFAULT_ADMIN_ROLE) {
+    function changeUserRole(
+        address account,
+        bytes32 newRole
+    ) external onlyRole(DEFAULT_ADMIN_ROLE) {
         _requireValidRole(newRole);
         User storage u = _users[account];
         if (!u.active) revert UserNotActive(account);
@@ -217,11 +262,10 @@ contract EvidenceRegistry is AccessControl {
     /// @notice Records a verification result on-chain (Verifier). The contract itself compares the
     ///         presented hash with the registered one, so the result cannot be misreported.
     ///         Status becomes Verified or Flagged; archived evidence keeps its status.
-    function recordVerification(uint256 id, bytes32 presentedHash)
-        external
-        onlyRole(VERIFIER_ROLE)
-        returns (bool matched)
-    {
+    function recordVerification(
+        uint256 id,
+        bytes32 presentedHash
+    ) external onlyRole(VERIFIER_ROLE) returns (bool matched) {
         Evidence storage e = _get(id);
         if (presentedHash == bytes32(0)) revert EmptyHash();
         matched = presentedHash == e.fileHash;
@@ -236,9 +280,11 @@ contract EvidenceRegistry is AccessControl {
     function archiveEvidence(uint256 id, string calldata remark) external {
         Evidence storage e = _get(id);
         if (!hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) {
-            if (msg.sender != e.custodian || !_users[msg.sender].active) revert NotCustodian(id, msg.sender);
+            if (msg.sender != e.custodian || !_users[msg.sender].active)
+                revert NotCustodian(id, msg.sender);
         }
-        if (e.status != Status.Verified && e.status != Status.Flagged) revert InvalidStatus(id, e.status);
+        if (e.status != Status.Verified && e.status != Status.Flagged)
+            revert InvalidStatus(id, e.status);
         _setStatus(id, e, Status.Archived);
         emit EvidenceArchived(id, msg.sender, remark, _now());
     }
@@ -277,7 +323,12 @@ contract EvidenceRegistry is AccessControl {
     // Internal
     // =========================================================================
 
-    function _addUser(address account, string memory displayName, bytes32 role, address by) private {
+    function _addUser(
+        address account,
+        string memory displayName,
+        bytes32 role,
+        address by
+    ) private {
         _requireValidRole(role);
         if (account == address(0)) revert InvalidRecipient(account);
         if (bytes(displayName).length == 0) revert EmptyName();

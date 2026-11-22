@@ -11,7 +11,11 @@ import { formatTime, shortHex, STATUS, STATUS_LABELS, verdictLabel } from "../ut
 import { ROLE_LABELS } from "../utils/roles";
 
 async function load() {
-  const [records, users, verifications] = await Promise.all([listEvidence(), listUsers(), recentVerifications(8)]);
+  const [records, users, verifications] = await Promise.all([
+    listEvidence(),
+    listUsers(),
+    recentVerifications(8),
+  ]);
   const names = Object.fromEntries(users.map((u) => [u.address.toLowerCase(), u.name]));
   return { records, users, verifications, names };
 }
@@ -35,9 +39,7 @@ function VerificationTable({ entries, names }) {
             <td>
               <Link to={`/evidence/${v.evidenceId}`}>#{v.evidenceId.toString()}</Link>
             </td>
-            <td className={v.matched ? "text-ok" : "text-fail"}>
-              {verdictLabel(v.matched)}
-            </td>
+            <td className={v.matched ? "text-ok" : "text-fail"}>{verdictLabel(v.matched)}</td>
             <td>{name(v.actor)}</td>
             <td>{formatTime(v.timestamp)}</td>
           </tr>
@@ -66,7 +68,10 @@ function AdminView({ records, users, verifications, names }) {
       <StatTiles
         tiles={[
           { label: "Active users", value: active.length },
-          ...Object.keys(ROLE_LABELS).map((r) => ({ label: `${ROLE_LABELS[r]}s`, value: roleCount(r) })),
+          ...Object.keys(ROLE_LABELS).map((r) => ({
+            label: `${ROLE_LABELS[r]}s`,
+            value: roleCount(r),
+          })),
           { label: "Deactivated", value: users.length - active.length },
         ]}
       />
@@ -79,7 +84,11 @@ function AdminView({ records, users, verifications, names }) {
       </div>
       <div className="card">
         <h2>Latest evidence</h2>
-        <EvidenceTable records={records.slice(0, 5)} names={names} empty="No evidence registered yet." />
+        <EvidenceTable
+          records={records.slice(0, 5)}
+          names={names}
+          empty="No evidence registered yet."
+        />
       </div>
     </>
   );
@@ -87,15 +96,25 @@ function AdminView({ records, users, verifications, names }) {
 
 function SubmitterView({ me, records, names }) {
   const mine = records.filter((r) => r.submitter.toLowerCase() === me);
-  const custody = records.filter((r) => r.custodian.toLowerCase() === me && r.status !== STATUS.Archived);
+  const custody = records.filter(
+    (r) => r.custodian.toLowerCase() === me && r.status !== STATUS.Archived,
+  );
   return (
     <>
       <StatTiles
         tiles={[
           { label: "My submissions", value: mine.length },
           { label: "In my custody", value: custody.length },
-          { label: "Verified", value: mine.filter((r) => r.status === STATUS.Verified).length, tone: "ok" },
-          { label: "Flagged", value: mine.filter((r) => r.status === STATUS.Flagged).length, tone: "fail" },
+          {
+            label: "Verified",
+            value: mine.filter((r) => r.status === STATUS.Verified).length,
+            tone: "ok",
+          },
+          {
+            label: "Flagged",
+            value: mine.filter((r) => r.status === STATUS.Flagged).length,
+            tone: "fail",
+          },
         ]}
       />
       <div className="card">
@@ -107,7 +126,11 @@ function SubmitterView({ me, records, names }) {
       </div>
       <div className="card">
         <h2>My recent submissions</h2>
-        <EvidenceTable records={mine.slice(0, 5)} names={names} empty="You have not submitted evidence yet." />
+        <EvidenceTable
+          records={mine.slice(0, 5)}
+          names={names}
+          empty="You have not submitted evidence yet."
+        />
       </div>
     </>
   );
@@ -124,7 +147,10 @@ function VerifierView({ me, records, verifications, names }) {
         tiles={[
           { label: "Awaiting analysis", value: awaiting.length },
           { label: "Under analysis", value: analysing.length },
-          { label: "In my custody", value: custody.filter((r) => r.status !== STATUS.Archived).length },
+          {
+            label: "In my custody",
+            value: custody.filter((r) => r.status !== STATUS.Archived).length,
+          },
           { label: "My recent verifications", value: mine.length },
         ]}
       />

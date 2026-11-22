@@ -8,15 +8,15 @@ A web-based decentralized application that preserves the integrity and chain of 
 
 ## Status
 
-| Phase | State |
-|---|---|
-| P0 Foundation | done (`p0-foundation`) |
-| P1 Prototype vertical slice (M2, 03-12-2026) | done (`v0.1-prototype`) — `npm run test:e2e` 6/6 |
-| P2 On-chain core | done (`v0.2-onchain-core`) — 50 contract tests, 100 % coverage, ABI v1 frozen |
-| P3 Application integration (M3, 31-01-2027) | done (`v0.3-integrated`) — role-guarded UI, user management, evidence list/detail, 50 MB test |
-| P4 Custody, verification, audit | done (`v0.9-feature-complete`) — timeline, custody/access/archive actions, on-chain verification, case search, role dashboards, live updates |
-| P5 Hardening and evaluation | not started |
-| P6 Continuous improvement | not started |
+| Phase                                        | State                                                                                                                                        |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0 Foundation                                | done (`p0-foundation`)                                                                                                                       |
+| P1 Prototype vertical slice (M2, 03-12-2026) | done (`v0.1-prototype`) — `npm run test:e2e` 6/6                                                                                             |
+| P2 On-chain core                             | done (`v0.2-onchain-core`) — 50 contract tests, 100 % coverage, ABI v1 frozen                                                                |
+| P3 Application integration (M3, 31-01-2027)  | done (`v0.3-integrated`) — role-guarded UI, user management, evidence list/detail, 50 MB test                                                |
+| P4 Custody, verification, audit              | done (`v0.9-feature-complete`) — timeline, custody/access/archive actions, on-chain verification, case search, role dashboards, live updates |
+| P5 Hardening and evaluation                  | not started                                                                                                                                  |
+| P6 Continuous improvement                    | not started                                                                                                                                  |
 
 Full plan: [`docs/plan/DEVELOPMENT_PLAN.md`](docs/plan/DEVELOPMENT_PLAN.md) · Traceability to the proposal: [`docs/plan/TRACEABILITY_MATRIX.md`](docs/plan/TRACEABILITY_MATRIX.md)
 
@@ -54,11 +54,11 @@ npm run dev            # starts chain, deploys, starts IPFS and the web app
 
 Open http://localhost:5173. Stop everything with `Ctrl+C`.
 
-| Service | Address |
-|---|---|
-| Hardhat node | `http://127.0.0.1:8545`, chain ID `31337` |
+| Service            | Address                                                                   |
+| ------------------ | ------------------------------------------------------------------------- |
+| Hardhat node       | `http://127.0.0.1:8545`, chain ID `31337`                                 |
 | IPFS API / gateway | `http://127.0.0.1:5001` / `http://127.0.0.1:8080` (private, offline node) |
-| Web app | `http://localhost:5173` |
+| Web app            | `http://localhost:5173`                                                   |
 
 Individual services: `npm run chain`, `npm run deploy`, `npm run ipfs`, `npm run web`. Checks: `npm test`, `npm run lint`, `npm run build`.
 
@@ -67,7 +67,7 @@ Individual services: `npm run chain`, `npm run deploy`, `npm run ipfs`, `npm run
 1. The app offers to add the network automatically on "Connect". Manual values: RPC `http://127.0.0.1:8545`, chain ID `31337`, symbol `ETH`.
 2. Import Hardhat's public test accounts (printed by `npm run chain`) with "Import account → private key". Account #0 is the deployer (Administrator).
 3. These keys are publicly known. **Never** send real funds to them or use them on any real network.
-4. The local chain resets on every restart. If MetaMask then reports a nonce error, use *Settings → Advanced → Clear activity tab data*.
+4. The local chain resets on every restart. If MetaMask then reports a nonce error, use _Settings → Advanced → Clear activity tab data_.
 
 ## Working on the project
 

@@ -5,9 +5,11 @@
 - **Trace IDs:** all (see TRACEABILITY_MATRIX §H)
 
 ## Context
+
 The proposal evaluated by the supervisor names a specific stack. Changing tools mid-project would create a mismatch between the document and the product.
 
 ## Decision
+
 Use exactly the proposal's stack:
 
 - Frontend: React 18, Vite, React Router
@@ -22,5 +24,6 @@ Use exactly the proposal's stack:
 Support tooling that does not change the architecture (ESLint, Prettier, Solhint, GitHub Actions, solidity-coverage) is allowed without a new ADR.
 
 ## Consequences
+
 - Any other framework, database, or test tool requires a new ADR and a Deviation Log entry.
 - Hardhat Network state is in-memory; scripts must be able to re-deploy and re-seed (risk R2). A persistent Geth network is the optional unit OF7.

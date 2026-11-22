@@ -26,7 +26,8 @@
     "evaluate": "node tools/evaluate.mjs",
     "build": "npm run build -w web",
     "lint": "npm run lint -w contracts && npm run lint -w web",
-    "format": "prettier --write \"**/*.{js,jsx,mjs,json,md,sol}\""
+    "format": "prettier --write \"**/*.{js,jsx,mjs,json,md,sol,css}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,mjs,json,md,sol,css}\""
   },
   "devDependencies": {
     "chai": "^4.5.0",

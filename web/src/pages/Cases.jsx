@@ -24,7 +24,11 @@ export default function Cases() {
       <div className="card filters">
         <label className="wide">
           Search cases
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Case reference" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Case reference"
+          />
         </label>
       </div>
 
@@ -33,7 +37,9 @@ export default function Cases() {
       {records && (
         <div className="card">
           {cases.length === 0 ? (
-            <p className="muted">{records.length ? "No case matches." : "No evidence registered yet."}</p>
+            <p className="muted">
+              {records.length ? "No case matches." : "No evidence registered yet."}
+            </p>
           ) : (
             <table className="table">
               <thead>
@@ -50,7 +56,9 @@ export default function Cases() {
                 {cases.map((c) => (
                   <tr key={c.caseRef}>
                     <td>
-                      <Link to={`/evidence?case=${encodeURIComponent(c.caseRef)}`}>{c.caseRef}</Link>
+                      <Link to={`/evidence?case=${encodeURIComponent(c.caseRef)}`}>
+                        {c.caseRef}
+                      </Link>
                     </td>
                     <td>{c.count}</td>
                     <td className="badges">

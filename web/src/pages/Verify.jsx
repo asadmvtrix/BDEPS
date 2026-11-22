@@ -52,7 +52,8 @@ export default function Verify() {
       <h1>Verify integrity</h1>
       <div className="card form">
         <p className="muted small">
-          The file is hashed in your browser and compared with the SHA-256 recorded on the blockchain.
+          The file is hashed in your browser and compared with the SHA-256 recorded on the
+          blockchain.
           {isVerifier
             ? " As a Verifier you can then record the result on-chain."
             : " Only Verifiers can record results on-chain; this check is read-only."}

@@ -41,5 +41,6 @@ If you change anything the proposal fixes (stack, scope, contract interface afte
 ## Syncthing and Git
 
 Git is the source of truth for code. The folder is also shared through Syncthing, so:
+
 - Never sync `node_modules`, `artifacts`, `cache`, `dist`, IPFS repo data (see `.stignore`).
 - Initialize the Git repository **once**, on one machine, then clone it elsewhere. Avoid having `.git` replicated by Syncthing between machines.

@@ -74,7 +74,8 @@ export function png(width, height, pixel) {
   ihdr.set([8, 2, 0, 0, 0], 8); // 8-bit RGB, deflate, no filter method extras, no interlace
   const pixels = rgbRows(width, height, pixel);
   const raw = Buffer.alloc((width * 3 + 1) * height);
-  for (let y = 0; y < height; y++) pixels.copy(raw, y * (width * 3 + 1) + 1, y * width * 3, (y + 1) * width * 3);
+  for (let y = 0; y < height; y++)
+    pixels.copy(raw, y * (width * 3 + 1) + 1, y * width * 3, (y + 1) * width * 3);
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk("IHDR", ihdr),
@@ -108,7 +109,8 @@ export function bmp(width, height, pixel) {
 /** Uncompressed 8-bit greyscale baseline TIFF (little-endian). */
 export function tiffGray(width, height, value) {
   const data = Buffer.alloc(width * height);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data[y * width + x] = value(x, y);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) data[y * width + x] = value(x, y);
   const ifdOffset = 8 + data.length + (data.length % 2);
   const entries = [
     [256, 4, 1, width],
@@ -170,7 +172,9 @@ export function pdf(pages, title) {
   for (const lines of pages) {
     const text = lines.map((l) => `(${esc(l)}) '`).join("\n");
     const stream = `BT /F1 10 Tf 14 TL 60 780 Td\n${text}\nET`;
-    const content = add(`<< /Length ${Buffer.byteLength(stream, "latin1")} >>\nstream\n${stream}\nendstream`);
+    const content = add(
+      `<< /Length ${Buffer.byteLength(stream, "latin1")} >>\nstream\n${stream}\nendstream`,
+    );
     kids.push(
       add(
         `<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${font} 0 R >> >> /Contents ${content} 0 R >>`,
@@ -178,7 +182,8 @@ export function pdf(pages, title) {
     );
   }
   objects[catalog - 1] = `<< /Type /Catalog /Pages ${pagesObj} 0 R >>`;
-  objects[pagesObj - 1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(" ")}] /Count ${kids.length} >>`;
+  objects[pagesObj - 1] =
+    `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(" ")}] /Count ${kids.length} >>`;
 
   let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";
   const offsets = [];
@@ -222,7 +227,17 @@ export function zip(entries) {
     ]);
     const local = Buffer.concat([u32(0x04034b50), common, nameBuf, content]);
     centrals.push(
-      Buffer.concat([u32(0x02014b50), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(offset), nameBuf]),
+      Buffer.concat([
+        u32(0x02014b50),
+        u16(20),
+        common,
+        u16(0),
+        u16(0),
+        u16(0),
+        u32(0),
+        u32(offset),
+        nameBuf,
+      ]),
     );
     locals.push(local);
     offset += local.length;
@@ -275,11 +290,14 @@ export const gzip = (data) => zlib.gzipSync(data, { level: 9 });
 
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const RELS_NS = "http://schemas.openxmlformats.org/package/2006/relationships";
-const OFFICE_DOC_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
+const OFFICE_DOC_REL =
+  "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
 
 /** Word document; paragraphs is an array of strings. */
 export function docx(paragraphs) {
-  const body = paragraphs.map((p) => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(p)}</w:t></w:r></w:p>`).join("");
+  const body = paragraphs
+    .map((p) => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(p)}</w:t></w:r></w:p>`)
+    .join("");
   return zip([
     {
       name: "[Content_Types].xml",
@@ -340,7 +358,9 @@ export function xlsx(sheetName, rows) {
     },
     {
       name: "xl/worksheets/sheet1.xml",
-      data: Buffer.from(`${XML}<worksheet xmlns="${SHEET_NS}"><sheetData>${sheetData}</sheetData></worksheet>`),
+      data: Buffer.from(
+        `${XML}<worksheet xmlns="${SHEET_NS}"><sheetData>${sheetData}</sheetData></worksheet>`,
+      ),
     },
   ]);
 }
@@ -372,7 +392,8 @@ export function odt(paragraphs) {
 export function avi({ width, height, fps, frames, frame }) {
   const frameSize = Math.ceil((width * 3) / 4) * 4 * height;
   const fourcc = (s) => Buffer.from(s, "latin1");
-  const chunk = (id, data) => Buffer.concat([fourcc(id), u32(data.length), data, Buffer.alloc(data.length % 2)]);
+  const chunk = (id, data) =>
+    Buffer.concat([fourcc(id), u32(data.length), data, Buffer.alloc(data.length % 2)]);
   const list = (type, parts) => {
     const body = Buffer.concat([fourcc(type), ...parts]);
     return Buffer.concat([fourcc("LIST"), u32(body.length), body]);
@@ -423,7 +444,10 @@ export function avi({ width, height, fps, frames, frame }) {
     u32(0),
     u32(0),
   ]);
-  const hdrl = list("hdrl", [chunk("avih", avih), list("strl", [chunk("strh", strh), chunk("strf", strf)])]);
+  const hdrl = list("hdrl", [
+    chunk("avih", avih),
+    list("strl", [chunk("strh", strh), chunk("strf", strf)]),
+  ]);
 
   const movieChunks = [];
   const index = [];

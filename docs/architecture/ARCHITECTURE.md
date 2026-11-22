@@ -99,6 +99,7 @@ getEvidence(id) · evidenceCount() · idByHash(hash) · getUser(account) · role
 ```
 
 Rules enforced on-chain:
+
 - There are **no** update or delete functions (SC6). The fingerprint, CIDs, case and submitter never change.
 - Duplicate hashes are rejected (SC5). Every restricted call checks the caller's role (SC4).
 - `recordVerification` sets status to the latest result (Verified or Flagged); all earlier results stay in the event log. On archived evidence the result is recorded but the status stays Archived.
@@ -110,6 +111,7 @@ Custom errors: `EmptyHash`, `EmptyCid`, `EmptyName`, `DuplicateHash(id)`, `Unkno
 
 `UserRegistered`, `UserRoleChanged`, `UserDeactivated`, `EvidenceRegistered`, `CustodyTransferred`, `EvidenceAccessed`, `StatusChanged`, `VerificationRecorded`, `EvidenceArchived`.
 Each carries the evidence ID (where applicable), the acting address and a `timestamp`. The custody timeline in the UI is built from these events.
+
 ## 4a. IPFS metadata JSON (schema 1)
 
 ```json
@@ -126,21 +128,21 @@ Each carries the evidence ID (where applicable), the acting address and a `times
 
 ## 5. Module map (repo location)
 
-| Concern | Location |
-|---|---|
-| Contracts, tests, deployment | `contracts/` |
-| Frontend pages / components / services | `web/src/` |
-| Generated ABI + address (from deploy script) | `web/src/abi/` |
-| IPFS node config and scripts | `infra/ipfs/` |
-| Start/reset/seed scripts | `infra/scripts/` |
-| Synthetic evidence samples (evaluation set) | `data/samples/` |
-| Scenario checklists / e2e | `tests/e2e/` |
+| Concern                                      | Location         |
+| -------------------------------------------- | ---------------- |
+| Contracts, tests, deployment                 | `contracts/`     |
+| Frontend pages / components / services       | `web/src/`       |
+| Generated ABI + address (from deploy script) | `web/src/abi/`   |
+| IPFS node config and scripts                 | `infra/ipfs/`    |
+| Start/reset/seed scripts                     | `infra/scripts/` |
+| Synthetic evidence samples (evaluation set)  | `data/samples/`  |
+| Scenario checklists / e2e                    | `tests/e2e/`     |
 
 ## 6. Local environment
 
-| Service | Address |
-|---|---|
-| Hardhat node | `http://127.0.0.1:8545`, chain ID `31337` |
-| IPFS API (Kubo) | `http://127.0.0.1:5001` |
-| IPFS gateway | `http://127.0.0.1:8080` |
-| Web app (Vite) | `http://localhost:5173` |
+| Service         | Address                                   |
+| --------------- | ----------------------------------------- |
+| Hardhat node    | `http://127.0.0.1:8545`, chain ID `31337` |
+| IPFS API (Kubo) | `http://127.0.0.1:5001`                   |
+| IPFS gateway    | `http://127.0.0.1:8080`                   |
+| Web app (Vite)  | `http://localhost:5173`                   |

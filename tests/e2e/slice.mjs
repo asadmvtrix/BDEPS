@@ -32,7 +32,9 @@ async function revertName(registry, promise) {
 
 async function main() {
   const provider = new JsonRpcProvider("http://127.0.0.1:8545");
-  const [submitter, verifier, outsider] = await Promise.all([1, 2, 5].map((i) => provider.getSigner(i)));
+  const [submitter, verifier, outsider] = await Promise.all(
+    [1, 2, 5].map((i) => provider.getSigner(i)),
+  );
   const asSubmitter = new Contract(deployment.address, deployment.abi, submitter);
   const asVerifier = asSubmitter.connect(verifier);
   const asOutsider = asSubmitter.connect(outsider);
@@ -46,7 +48,9 @@ async function main() {
   const metadataCid = await addJson(
     buildMetadata({ caseRef: "CASE-E2E", title: "E2E sample", file, sha256: fileHash, cid }),
   );
-  const receipt = await (await asSubmitter.registerEvidence(fileHash, cid, metadataCid, "CASE-E2E")).wait();
+  const receipt = await (
+    await asSubmitter.registerEvidence(fileHash, cid, metadataCid, "CASE-E2E")
+  ).wait();
   const id = await asSubmitter.idByHash(fileHash);
   const record = await asSubmitter.getEvidence(id);
   check(
@@ -57,41 +61,67 @@ async function main() {
       record.registeredAt > 0n,
     `evidence #${id}, block ${receipt.blockNumber}`,
   );
-  check("SC1 file retrievable from IPFS by CID", hashesEqual(await sha256Hex(await cat(cid)), fileHash), cid);
+  check(
+    "SC1 file retrievable from IPFS by CID",
+    hashesEqual(await sha256Hex(await cat(cid)), fileHash),
+    cid,
+  );
   const meta = JSON.parse(await (await cat(metadataCid)).text());
-  check("Metadata JSON on IPFS references file hash and CID", meta.file.sha256 === fileHash && meta.file.cid === cid);
+  check(
+    "Metadata JSON on IPFS references file hash and CID",
+    meta.file.sha256 === fileHash && meta.file.cid === cid,
+  );
 
   // Scenario 2: custody
   await (await asSubmitter.logAccess(id, "reviewed before handover")).wait();
-  await (await asSubmitter.transferCustody(id, await verifier.getAddress(), "to forensic lab")).wait();
+  await (
+    await asSubmitter.transferCustody(id, await verifier.getAddress(), "to forensic lab")
+  ).wait();
   await (await asVerifier.beginAnalysis(id)).wait();
-  check("Custody moved to Verifier, status Under Analysis",
+  check(
+    "Custody moved to Verifier, status Under Analysis",
     (await asSubmitter.getEvidence(id)).custodian === (await verifier.getAddress()) &&
-      (await asSubmitter.getEvidence(id)).status === 1n);
+      (await asSubmitter.getEvidence(id)).status === 1n,
+  );
 
   // Scenario 3: tamper
   const tampered = new Uint8Array(bytes);
   tampered[0] ^= 0x01;
   const tamperedHash = await sha256Hex(new Blob([tampered]));
   await (await asVerifier.recordVerification(id, tamperedHash)).wait();
-  check("SC2 one-byte modified file -> Tampering Detected, status Flagged",
-    !hashesEqual(tamperedHash, fileHash) && (await asSubmitter.getEvidence(id)).status === 3n);
+  check(
+    "SC2 one-byte modified file -> Tampering Detected, status Flagged",
+    !hashesEqual(tamperedHash, fileHash) && (await asSubmitter.getEvidence(id)).status === 3n,
+  );
   await (await asVerifier.recordVerification(id, await sha256Hex(file))).wait();
-  check("SC2 original file -> Integrity Confirmed, status Verified", (await asSubmitter.getEvidence(id)).status === 2n);
+  check(
+    "SC2 original file -> Integrity Confirmed, status Verified",
+    (await asSubmitter.getEvidence(id)).status === 2n,
+  );
 
   // Scenario 4: unauthorized
   const other = await sha256Hex(new Blob([`other ${Date.now()}`]));
-  check("SC4 account without role cannot submit",
+  check(
+    "SC4 account without role cannot submit",
     (await revertName(asSubmitter, asOutsider.registerEvidence(other, cid, metadataCid, "X"))) ===
-      "AccessControlUnauthorizedAccount");
-  check("SC4 Submitter cannot record a verification",
+      "AccessControlUnauthorizedAccount",
+  );
+  check(
+    "SC4 Submitter cannot record a verification",
     (await revertName(asSubmitter, asSubmitter.recordVerification(id, fileHash))) ===
-      "AccessControlUnauthorizedAccount");
-  check("SC4 account without role cannot log access",
-    (await revertName(asSubmitter, asOutsider.logAccess(id, "x"))) === "UserNotActive");
-  check("SC5 duplicate hash rejected by contract",
-    (await revertName(asSubmitter, asSubmitter.registerEvidence(fileHash, cid, metadataCid, "DUP"))) ===
-      "DuplicateHash");
+      "AccessControlUnauthorizedAccount",
+  );
+  check(
+    "SC4 account without role cannot log access",
+    (await revertName(asSubmitter, asOutsider.logAccess(id, "x"))) === "UserNotActive",
+  );
+  check(
+    "SC5 duplicate hash rejected by contract",
+    (await revertName(
+      asSubmitter,
+      asSubmitter.registerEvidence(fileHash, cid, metadataCid, "DUP"),
+    )) === "DuplicateHash",
+  );
 
   // Timeline (same builder the web app uses)
   const timeline = await fetchTimeline(asSubmitter, id, deployment.deployBlock ?? 0);
@@ -115,7 +145,10 @@ async function main() {
     timeline.every((e) => /^0x[0-9a-fA-F]{40}$/.test(e.actor) && e.timestamp > 0),
   );
   const verifs = timeline.filter((e) => e.type === "VerificationRecorded").map((e) => e.matched);
-  check("Timeline keeps both verification results (tampered, then original)", JSON.stringify(verifs) === "[false,true]");
+  check(
+    "Timeline keeps both verification results (tampered, then original)",
+    JSON.stringify(verifs) === "[false,true]",
+  );
 
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} checks passed`);

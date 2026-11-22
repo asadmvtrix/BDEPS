@@ -7,9 +7,36 @@ const ts = (iso) => Math.floor(new Date(iso).getTime() / 1000);
 const ids = (list) => list.map((r) => r.id);
 
 const records = [
-  { id: 1n, caseRef: "CASE-001", status: 0, submitter: A, custodian: A, registeredAt: ts("2026-11-01T10:00:00"), fileHash: "0xabc111", cid: "bafyone" },
-  { id: 2n, caseRef: "CASE-001", status: 2, submitter: B, custodian: A, registeredAt: ts("2026-11-05T10:00:00"), fileHash: "0xdef222", cid: "bafytwo" },
-  { id: 3n, caseRef: "CASE-002", status: 3, submitter: A, custodian: B, registeredAt: ts("2026-11-10T10:00:00"), fileHash: "0x999333", cid: "bafythree" },
+  {
+    id: 1n,
+    caseRef: "CASE-001",
+    status: 0,
+    submitter: A,
+    custodian: A,
+    registeredAt: ts("2026-11-01T10:00:00"),
+    fileHash: "0xabc111",
+    cid: "bafyone",
+  },
+  {
+    id: 2n,
+    caseRef: "CASE-001",
+    status: 2,
+    submitter: B,
+    custodian: A,
+    registeredAt: ts("2026-11-05T10:00:00"),
+    fileHash: "0xdef222",
+    cid: "bafytwo",
+  },
+  {
+    id: 3n,
+    caseRef: "CASE-002",
+    status: 3,
+    submitter: A,
+    custodian: B,
+    registeredAt: ts("2026-11-10T10:00:00"),
+    fileHash: "0x999333",
+    cid: "bafythree",
+  },
 ];
 
 describe("filterEvidence [O7][C8]", function () {
@@ -30,14 +57,18 @@ describe("filterEvidence [O7][C8]", function () {
   });
 
   it("filters by submitter and custodian regardless of address case", function () {
-    expect(ids(filterEvidence(records, { submitter: "0x00000000000000000000000000000000000000AA" }))).to.deep.equal([1n, 3n]);
+    expect(
+      ids(filterEvidence(records, { submitter: "0x00000000000000000000000000000000000000AA" })),
+    ).to.deep.equal([1n, 3n]);
     expect(ids(filterEvidence(records, { custodian: B }))).to.deep.equal([3n]);
   });
 
   it("filters by an inclusive registration date range", function () {
     expect(ids(filterEvidence(records, { from: "2026-11-05" }))).to.deep.equal([2n, 3n]);
     expect(ids(filterEvidence(records, { to: "2026-11-05" }))).to.deep.equal([1n, 2n]);
-    expect(ids(filterEvidence(records, { from: "2026-11-02", to: "2026-11-09" }))).to.deep.equal([2n]);
+    expect(ids(filterEvidence(records, { from: "2026-11-02", to: "2026-11-09" }))).to.deep.equal([
+      2n,
+    ]);
   });
 
   it("combines filters", function () {

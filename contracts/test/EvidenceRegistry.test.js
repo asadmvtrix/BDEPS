@@ -98,10 +98,9 @@ describe("EvidenceRegistry", function () {
       await expect(registry.registerUser(outsider.address, "X", bogus))
         .to.be.revertedWithCustomError(registry, "InvalidRole")
         .withArgs(bogus);
-      await expect(registry.registerUser(outsider.address, "", SUBMITTER)).to.be.revertedWithCustomError(
-        registry,
-        "EmptyName",
-      );
+      await expect(
+        registry.registerUser(outsider.address, "", SUBMITTER),
+      ).to.be.revertedWithCustomError(registry, "EmptyName");
       await expect(registry.registerUser(ethers.ZeroAddress, "X", SUBMITTER))
         .to.be.revertedWithCustomError(registry, "InvalidRecipient")
         .withArgs(ethers.ZeroAddress);
@@ -142,10 +141,9 @@ describe("EvidenceRegistry", function () {
       await expect(registry.changeUserRole(outsider.address, VERIFIER))
         .to.be.revertedWithCustomError(registry, "UserNotActive")
         .withArgs(outsider.address);
-      await expect(registry.changeUserRole(officer.address, ethers.id("X"))).to.be.revertedWithCustomError(
-        registry,
-        "InvalidRole",
-      );
+      await expect(
+        registry.changeUserRole(officer.address, ethers.id("X")),
+      ).to.be.revertedWithCustomError(registry, "InvalidRole");
       await unauthorized(
         registry,
         registry.connect(officer).changeUserRole(officer.address, ADMIN),
@@ -169,10 +167,9 @@ describe("EvidenceRegistry", function () {
       expect(await registry.activeAdministrators()).to.equal(2n);
       await registry.connect(admin2).changeUserRole(admin.address, VERIFIER);
       expect(await registry.activeAdministrators()).to.equal(1n);
-      await expect(registry.connect(admin2).deactivateUser(admin2.address)).to.be.revertedWithCustomError(
-        registry,
-        "LastAdministrator",
-      );
+      await expect(
+        registry.connect(admin2).deactivateUser(admin2.address),
+      ).to.be.revertedWithCustomError(registry, "LastAdministrator");
     });
 
     it("promoting a user to Administrator increases the admin count", async function () {
@@ -206,7 +203,12 @@ describe("EvidenceRegistry", function () {
         registry,
         "UserNotActive",
       );
-      await unauthorized(registry, registry.connect(officer).deactivateUser(officer.address), officer, ADMIN);
+      await unauthorized(
+        registry,
+        registry.connect(officer).deactivateUser(officer.address),
+        officer,
+        ADMIN,
+      );
     });
 
     it("blocks direct grantRole / revokeRole / renounceRole, even for the Administrator", async function () {
@@ -273,10 +275,9 @@ describe("EvidenceRegistry", function () {
       await expect(
         registry.connect(officer).registerEvidence(ethers.ZeroHash, CID, META, "C"),
       ).to.be.revertedWithCustomError(registry, "EmptyHash");
-      await expect(registry.connect(officer).registerEvidence(HASH, "", META, "C")).to.be.revertedWithCustomError(
-        registry,
-        "EmptyCid",
-      );
+      await expect(
+        registry.connect(officer).registerEvidence(HASH, "", META, "C"),
+      ).to.be.revertedWithCustomError(registry, "EmptyCid");
     });
 
     it("rejects accounts without the Submitter role, including deactivated submitters [SC4]", async function () {
@@ -315,10 +316,9 @@ describe("EvidenceRegistry", function () {
     it("lets an Administrator reassign custody, e.g. after a custodian is deactivated", async function () {
       const { registry, admin, officer, officer2 } = await loadFixture(withEvidence);
       await registry.deactivateUser(officer.address);
-      await expect(registry.connect(officer).transferCustody(1, officer2.address, "x")).to.be.revertedWithCustomError(
-        registry,
-        "NotCustodian",
-      );
+      await expect(
+        registry.connect(officer).transferCustody(1, officer2.address, "x"),
+      ).to.be.revertedWithCustomError(registry, "NotCustodian");
       await expect(registry.connect(admin).transferCustody(1, officer2.address, "reassigned"))
         .to.emit(registry, "CustodyTransferred")
         .withArgs(1n, officer.address, officer2.address, admin.address, "reassigned", anyValue);
@@ -329,15 +329,13 @@ describe("EvidenceRegistry", function () {
       await expect(registry.connect(officer).transferCustody(1, outsider.address, "x"))
         .to.be.revertedWithCustomError(registry, "InvalidRecipient")
         .withArgs(outsider.address);
-      await expect(registry.connect(officer).transferCustody(1, officer.address, "x")).to.be.revertedWithCustomError(
-        registry,
-        "InvalidRecipient",
-      );
+      await expect(
+        registry.connect(officer).transferCustody(1, officer.address, "x"),
+      ).to.be.revertedWithCustomError(registry, "InvalidRecipient");
       await registry.deactivateUser(analyst.address);
-      await expect(registry.connect(officer).transferCustody(1, analyst.address, "x")).to.be.revertedWithCustomError(
-        registry,
-        "InvalidRecipient",
-      );
+      await expect(
+        registry.connect(officer).transferCustody(1, analyst.address, "x"),
+      ).to.be.revertedWithCustomError(registry, "InvalidRecipient");
     });
 
     it("rejects transfer of archived evidence and unknown IDs", async function () {
@@ -376,7 +374,10 @@ describe("EvidenceRegistry", function () {
     it("works on archived evidence and rejects unknown IDs", async function () {
       const { registry, analyst } = await loadFixture(withVerified);
       await registry.connect(analyst).archiveEvidence(1, "closed");
-      await expect(registry.connect(analyst).logAccess(1, "review")).to.emit(registry, "EvidenceAccessed");
+      await expect(registry.connect(analyst).logAccess(1, "review")).to.emit(
+        registry,
+        "EvidenceAccessed",
+      );
       await expect(registry.connect(analyst).logAccess(0, "x")).to.be.revertedWithCustomError(
         registry,
         "UnknownEvidence",
@@ -436,7 +437,9 @@ describe("EvidenceRegistry", function () {
     it("different hash: records the result and sets Flagged [SC2]", async function () {
       const { registry, analyst } = await loadFixture(withAnalystCustody);
       const tampered = sha("evidence-1 (edited)");
-      expect(await registry.connect(analyst).recordVerification.staticCall(1, tampered)).to.equal(false);
+      expect(await registry.connect(analyst).recordVerification.staticCall(1, tampered)).to.equal(
+        false,
+      );
       await expect(registry.connect(analyst).recordVerification(1, tampered))
         .to.emit(registry, "VerificationRecorded")
         .withArgs(1n, analyst.address, tampered, false, anyValue);
@@ -454,7 +457,10 @@ describe("EvidenceRegistry", function () {
 
     it("repeating the same result does not emit a status change", async function () {
       const { registry, analyst } = await loadFixture(withVerified);
-      await expect(registry.connect(analyst).recordVerification(1, HASH)).not.to.emit(registry, "StatusChanged");
+      await expect(registry.connect(analyst).recordVerification(1, HASH)).not.to.emit(
+        registry,
+        "StatusChanged",
+      );
     });
 
     it("on archived evidence: records the result but keeps Archived", async function () {
@@ -469,22 +475,28 @@ describe("EvidenceRegistry", function () {
     it("does not require custody: any Verifier can verify", async function () {
       const { registry, outsider } = await loadFixture(withEvidence);
       await registry.registerUser(outsider.address, "Analyst E", VERIFIER);
-      await expect(registry.connect(outsider).recordVerification(1, HASH)).to.emit(registry, "VerificationRecorded");
+      await expect(registry.connect(outsider).recordVerification(1, HASH)).to.emit(
+        registry,
+        "VerificationRecorded",
+      );
     });
 
     it("rejects non-Verifiers [SC4], an empty hash and unknown IDs", async function () {
       const { registry, admin, officer, outsider, analyst } = await loadFixture(withEvidence);
       for (const caller of [admin, officer, outsider]) {
-        await unauthorized(registry, registry.connect(caller).recordVerification(1, HASH), caller, VERIFIER);
+        await unauthorized(
+          registry,
+          registry.connect(caller).recordVerification(1, HASH),
+          caller,
+          VERIFIER,
+        );
       }
-      await expect(registry.connect(analyst).recordVerification(1, ethers.ZeroHash)).to.be.revertedWithCustomError(
-        registry,
-        "EmptyHash",
-      );
-      await expect(registry.connect(analyst).recordVerification(5, HASH)).to.be.revertedWithCustomError(
-        registry,
-        "UnknownEvidence",
-      );
+      await expect(
+        registry.connect(analyst).recordVerification(1, ethers.ZeroHash),
+      ).to.be.revertedWithCustomError(registry, "EmptyHash");
+      await expect(
+        registry.connect(analyst).recordVerification(5, HASH),
+      ).to.be.revertedWithCustomError(registry, "UnknownEvidence");
     });
   });
 
@@ -496,7 +508,9 @@ describe("EvidenceRegistry", function () {
       await expect(tx)
         .to.emit(registry, "StatusChanged")
         .withArgs(1n, Status.Verified, Status.Archived, analyst.address, anyValue);
-      await expect(tx).to.emit(registry, "EvidenceArchived").withArgs(1n, analyst.address, "case closed", anyValue);
+      await expect(tx)
+        .to.emit(registry, "EvidenceArchived")
+        .withArgs(1n, analyst.address, "case closed", anyValue);
     });
 
     it("Administrator can archive flagged evidence", async function () {
@@ -546,8 +560,12 @@ describe("EvidenceRegistry", function () {
   describe("views", function () {
     it("getEvidence reverts for ID 0 and unknown IDs", async function () {
       const { registry } = await loadFixture(deploy);
-      await expect(registry.getEvidence(0)).to.be.revertedWithCustomError(registry, "UnknownEvidence").withArgs(0n);
-      await expect(registry.getEvidence(1)).to.be.revertedWithCustomError(registry, "UnknownEvidence").withArgs(1n);
+      await expect(registry.getEvidence(0))
+        .to.be.revertedWithCustomError(registry, "UnknownEvidence")
+        .withArgs(0n);
+      await expect(registry.getEvidence(1))
+        .to.be.revertedWithCustomError(registry, "UnknownEvidence")
+        .withArgs(1n);
     });
 
     it("roleOf returns zero for unknown accounts; userAddresses lists all registered users", async function () {
@@ -619,7 +637,8 @@ describe("EvidenceRegistry", function () {
         "EvidenceArchived",
       ];
       const logs = [];
-      for (const name of names) logs.push(...(await registry.queryFilter(registry.filters[name](1))));
+      for (const name of names)
+        logs.push(...(await registry.queryFilter(registry.filters[name](1))));
       logs.sort((a, b) => a.blockNumber - b.blockNumber || a.index - b.index);
       expect(logs.map((l) => l.fragment.name)).to.deep.equal([
         "EvidenceRegistered",

@@ -9,7 +9,11 @@ export default function RequireRole({ roles, children }) {
     return (
       <section>
         <p className="muted">Connect your wallet to continue.</p>
-        {hasMetaMask ? <button onClick={connect}>Connect MetaMask</button> : <p>Install MetaMask first.</p>}
+        {hasMetaMask ? (
+          <button onClick={connect}>Connect MetaMask</button>
+        ) : (
+          <p>Install MetaMask first.</p>
+        )}
       </section>
     );
   }
@@ -21,7 +25,8 @@ export default function RequireRole({ roles, children }) {
         <strong>Access denied</strong>
         <span>
           This page requires the {needed} role. Your account{" "}
-          {role ? `is registered as ${ROLE_LABELS[role]}` : "has no active role"}. Ask an Administrator.
+          {role ? `is registered as ${ROLE_LABELS[role]}` : "has no active role"}. Ask an
+          Administrator.
         </span>
       </div>
     );

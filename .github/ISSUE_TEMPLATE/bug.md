@@ -8,6 +8,7 @@ labels: bug
 **Trace IDs affected:**
 
 ## Steps to reproduce
+
 1.
 
 ## Expected
@@ -15,4 +16,5 @@ labels: bug
 ## Actual
 
 ## Environment
+
 Node version, browser, OS, commit hash.

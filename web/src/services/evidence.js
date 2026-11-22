@@ -42,13 +42,21 @@ export async function submitEvidence(form, onStep = () => {}) {
 
   onStep("check");
   const existing = await readContract().idByHash(fileHash);
-  if (existing !== 0n) throw new Error(`This exact file is already registered as evidence #${existing}.`);
+  if (existing !== 0n)
+    throw new Error(`This exact file is already registered as evidence #${existing}.`);
 
   onStep("ipfs-file");
   const cid = await addFile(file, file.name);
 
   onStep("ipfs-meta");
-  const metadata = buildMetadata({ ...form, caseRef, title: form.title.trim(), file, sha256: fileHash, cid });
+  const metadata = buildMetadata({
+    ...form,
+    caseRef,
+    title: form.title.trim(),
+    file,
+    sha256: fileHash,
+    cid,
+  });
   const metadataCid = await addJson(metadata);
 
   onStep("sign");
@@ -124,7 +132,10 @@ export async function beginAnalysis(id) {
 export async function recordVerification(id, presentedHash) {
   const c = await writeContract();
   const receipt = await (await c.recordVerification(id, presentedHash)).wait();
-  return { matched: findEvent(c, receipt, "VerificationRecorded").args.matched, txHash: receipt.hash };
+  return {
+    matched: findEvent(c, receipt, "VerificationRecorded").args.matched,
+    txHash: receipt.hash,
+  };
 }
 
 export async function archiveEvidence(id, remark) {

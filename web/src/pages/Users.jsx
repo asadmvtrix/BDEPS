@@ -94,7 +94,9 @@ export default function Users() {
                 <tr key={u.address} className={u.active ? undefined : "inactive"}>
                   <td>
                     {u.name}
-                    {u.address.toLowerCase() === account?.toLowerCase() && <span className="tag">you</span>}
+                    {u.address.toLowerCase() === account?.toLowerCase() && (
+                      <span className="tag">you</span>
+                    )}
                   </td>
                   <td className="mono" title={u.address}>
                     {shortHex(u.address, 4)}
@@ -105,7 +107,9 @@ export default function Users() {
                         value={u.role}
                         disabled={tx.busy}
                         onChange={(e) =>
-                          act(`Change role of ${u.name}`, () => changeUserRole(u.address, e.target.value))
+                          act(`Change role of ${u.name}`, () =>
+                            changeUserRole(u.address, e.target.value),
+                          )
                         }
                       >
                         {ROLES.map((r) => (

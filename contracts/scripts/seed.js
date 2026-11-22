@@ -23,14 +23,19 @@ async function main() {
     const account = signers[u.index].address;
     const current = await registry.getUser(account);
     if (current.active) continue;
-    const role = u.role === "SUBMITTER_ROLE" ? await registry.SUBMITTER_ROLE() : await registry.VERIFIER_ROLE();
+    const role =
+      u.role === "SUBMITTER_ROLE"
+        ? await registry.SUBMITTER_ROLE()
+        : await registry.VERIFIER_ROLE();
     await (await registry.registerUser(account, u.name, role)).wait();
   }
 
   console.log("Demo accounts (import into MetaMask by private key from `npm run chain` output):");
   console.log(`  #0 ${signers[0].address}  System Administrator`);
   for (const u of DEMO_USERS) console.log(`  #${u.index} ${signers[u.index].address}  ${u.name}`);
-  console.log(`  #${NO_ROLE_INDEX} ${signers[NO_ROLE_INDEX].address}  (no role: use to test unauthorized access)`);
+  console.log(
+    `  #${NO_ROLE_INDEX} ${signers[NO_ROLE_INDEX].address}  (no role: use to test unauthorized access)`,
+  );
 }
 
 main().catch((err) => {

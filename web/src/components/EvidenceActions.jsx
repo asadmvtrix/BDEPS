@@ -2,7 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTx } from "../hooks/useTx";
 import { useWallet } from "../hooks/useWallet";
-import { archiveEvidence, beginAnalysis, openEvidenceFile, transferCustody } from "../services/evidence";
+import {
+  archiveEvidence,
+  beginAnalysis,
+  openEvidenceFile,
+  transferCustody,
+} from "../services/evidence";
 import { STATUS as Status } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 import TxStatus from "./TxStatus";
@@ -21,10 +26,14 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
   const isAdmin = role === "admin";
   const archived = record.status === Status.Archived;
   const canTransfer = !archived && (isCustodian || isAdmin);
-  const canBeginAnalysis = role === "verifier" && isCustodian && record.status === Status.Registered;
+  const canBeginAnalysis =
+    role === "verifier" && isCustodian && record.status === Status.Registered;
   const canArchive =
-    (isCustodian || isAdmin) && (record.status === Status.Verified || record.status === Status.Flagged);
-  const recipients = users.filter((u) => u.active && u.address.toLowerCase() !== record.custodian.toLowerCase());
+    (isCustodian || isAdmin) &&
+    (record.status === Status.Verified || record.status === Status.Flagged);
+  const recipients = users.filter(
+    (u) => u.active && u.address.toLowerCase() !== record.custodian.toLowerCase(),
+  );
 
   async function act(label, action) {
     const done = await tx.run(label, action);
@@ -49,9 +58,9 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
           <button
             disabled={tx.busy}
             onClick={() =>
-              act("Log access and download", () => openEvidenceFile(record, accessRemark, fileName)).then(
-                (ok) => ok !== undefined && setAccessRemark(""),
-              )
+              act("Log access and download", () =>
+                openEvidenceFile(record, accessRemark, fileName),
+              ).then((ok) => ok !== undefined && setAccessRemark(""))
             }
           >
             Log access &amp; download
@@ -61,14 +70,18 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
 
       <div className="action">
         <h3>Verify integrity</h3>
-        <Link to={`/verify?id=${record.id}`}>Open the verification module for #{record.id.toString()}</Link>
+        <Link to={`/verify?id=${record.id}`}>
+          Open the verification module for #{record.id.toString()}
+        </Link>
       </div>
 
       {canTransfer && (
         <div className="action">
           <h3>Transfer custody</h3>
           {isAdmin && !isCustodian && (
-            <p className="muted small">You are not the custodian; this transfer is an Administrator reassignment.</p>
+            <p className="muted small">
+              You are not the custodian; this transfer is an Administrator reassignment.
+            </p>
           )}
           <div className="row">
             <select value={recipient} onChange={(e) => setRecipient(e.target.value)}>
@@ -87,7 +100,9 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
             <button
               disabled={tx.busy || !recipient}
               onClick={() =>
-                act("Transfer custody", () => transferCustody(record.id, recipient, transferRemark)).then((ok) => {
+                act("Transfer custody", () =>
+                  transferCustody(record.id, recipient, transferRemark),
+                ).then((ok) => {
                   if (ok !== undefined) {
                     setRecipient("");
                     setTransferRemark("");
@@ -104,7 +119,10 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
       {canBeginAnalysis && (
         <div className="action">
           <h3>Begin analysis</h3>
-          <button disabled={tx.busy} onClick={() => act("Begin analysis", () => beginAnalysis(record.id))}>
+          <button
+            disabled={tx.busy}
+            onClick={() => act("Begin analysis", () => beginAnalysis(record.id))}
+          >
             Mark as Under Analysis
           </button>
         </div>
@@ -122,7 +140,9 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
             <button
               className="secondary"
               disabled={tx.busy}
-              onClick={() => act("Archive evidence", () => archiveEvidence(record.id, archiveRemark))}
+              onClick={() =>
+                act("Archive evidence", () => archiveEvidence(record.id, archiveRemark))
+              }
             >
               Archive
             </button>

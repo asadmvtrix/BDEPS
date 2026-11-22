@@ -23,7 +23,10 @@ export default function EvidenceList() {
   useChainRefresh(refresh);
 
   const set = (key) => (e) => setFilters({ ...filters, [key]: e.target.value });
-  const visible = useMemo(() => (data ? filterEvidence(data.records, filters) : []), [data, filters]);
+  const visible = useMemo(
+    () => (data ? filterEvidence(data.records, filters) : []),
+    [data, filters],
+  );
 
   function clear() {
     setFilters(EMPTY);
@@ -101,7 +104,11 @@ export default function EvidenceList() {
           <EvidenceTable
             records={visible}
             names={data.names}
-            empty={data.records.length ? "No evidence matches these filters." : "No evidence registered yet."}
+            empty={
+              data.records.length
+                ? "No evidence matches these filters."
+                : "No evidence registered yet."
+            }
           />
         </div>
       )}
