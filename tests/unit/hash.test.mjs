@@ -46,7 +46,9 @@ describe("validateSubmission [O2]", function () {
   });
 
   it("limits the length of text stored on-chain", function () {
-    expect(validateSubmission({ file: file(1), caseRef: "C".repeat(64), title: "T" })).to.equal(null);
+    expect(validateSubmission({ file: file(1), caseRef: "C".repeat(64), title: "T" })).to.equal(
+      null,
+    );
     expect(validateSubmission({ file: file(1), caseRef: "C".repeat(65), title: "T" })).to.equal(
       "Case reference is limited to 64 characters.",
     );
