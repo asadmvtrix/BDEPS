@@ -14,3 +14,5 @@ export function formatTime(unixSeconds) {
 }
 
 export const STATUS_LABELS = ["Registered", "Under Analysis", "Verified", "Flagged", "Archived"];
+
+export const verdictLabel = (matched) => (matched ? "Integrity Confirmed" : "Tampering Detected");

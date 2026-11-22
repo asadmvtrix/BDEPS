@@ -26,6 +26,10 @@ infra/ipfs/bin/
 infra/ipfs/repo/
 infra/ipfs/data/
 
+# Evaluation set (rebuilt by tools/generate-samples.mjs; manifest.json is committed)
+data/samples/originals/
+data/samples/variants/
+
 # Logs
 *.log
 npm-debug.log*

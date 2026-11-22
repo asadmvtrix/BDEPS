@@ -1,0 +1,1843 @@
+{
+  "env": {
+    "date": "2026-11-22T11:17:18.834Z",
+    "node": "v24.15.0",
+    "os": "Windows_NT 10.0.26100 (x64)",
+    "cpu": "Intel(R) Core(TM) i7-5600U CPU @ 2.60GHz",
+    "ipfs": "kubo/0.43.1",
+    "chainId": 31337,
+    "contract": "EvidenceRegistry 1.0.0-p2 at 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "submitter": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "verifier": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  },
+  "summary": {
+    "checks": 80,
+    "passed": 80,
+    "originalsConfirmed": 20,
+    "variantsFlagged": 60,
+    "browserChainAgree": 80,
+    "ipfsIntact": 20
+  },
+  "files": [
+    {
+      "name": "scene-photo-01.png",
+      "evidenceType": "image",
+      "size": 2354153,
+      "sha256": "0x861d7df7f81ed4c4dbfb384907cf35b91d0dd2bdec9e46cdecb919e5ed8a0eb1",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "scene-photo-01.flip.png",
+          "detail": "byte 1177076 XOR 0xFF",
+          "size": 2354153,
+          "sha256": "0x8a60bc606864fee4f98d7705768e90ab499626fc8c57b12a0a4e0a44eafe9c4b"
+        },
+        {
+          "kind": "append",
+          "file": "scene-photo-01.append.png",
+          "detail": "0x00 appended",
+          "size": 2354154,
+          "sha256": "0x69e5bc176d86c78785767a256bd9a329e4516e45778b0e26b92e1735f8fe781b"
+        },
+        {
+          "kind": "remove",
+          "file": "scene-photo-01.remove.png",
+          "detail": "last byte (offset 2354152) removed",
+          "size": 2354152,
+          "sha256": "0x07d266925e6835a42946e3c661813dea287ba5eeab0cba2d2c4957c10b463eb1"
+        }
+      ],
+      "id": 1,
+      "cid": "bafybeihnss2zrkf6ttuzftywhdzt3c75mkm6todsmy7llhviqt2lxqn7ju",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 21,
+        "ipfsMs": 89,
+        "registerMs": 115
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "scene-photo-01.flip.png",
+          "presentedHash": "0x8a60bc606864fee4f98d7705768e90ab499626fc8c57b12a0a4e0a44eafe9c4b",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xf56fec1c0f9b35ae879c87427899399fbe04c417ec946f245ea10052bf1bd9bf",
+          "block": 7
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "scene-photo-01.append.png",
+          "presentedHash": "0x69e5bc176d86c78785767a256bd9a329e4516e45778b0e26b92e1735f8fe781b",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x217787920849648ff37cbb4ebd7eb04bec76a1878829a84980afe5e3e41d9587",
+          "block": 8
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "scene-photo-01.remove.png",
+          "presentedHash": "0x07d266925e6835a42946e3c661813dea287ba5eeab0cba2d2c4957c10b463eb1",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xf7198bb0e686aebf03c6695d39e3d3f005eceaf7a3cf65f69e63f1bb3f0bdd15",
+          "block": 9
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "scene-photo-01.png",
+          "presentedHash": "0x861d7df7f81ed4c4dbfb384907cf35b91d0dd2bdec9e46cdecb919e5ed8a0eb1",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x6df998a79d82c54efac61905a6da2cdb9ec3e307d3ea1aebf311d5c113868f8d",
+          "block": 10
+        }
+      ]
+    },
+    {
+      "name": "cctv-still-02.png",
+      "evidenceType": "image",
+      "size": 771361,
+      "sha256": "0x1b8de14e6e97c497ab0e2719f89d47920fe52137ba26be9f7c4c6e997dc54409",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "cctv-still-02.flip.png",
+          "detail": "byte 385680 XOR 0xFF",
+          "size": 771361,
+          "sha256": "0xdba36b86f6167e623260f50f45eacbc6d16c1d7b369e5947291666d620b7fe2a"
+        },
+        {
+          "kind": "append",
+          "file": "cctv-still-02.append.png",
+          "detail": "0x00 appended",
+          "size": 771362,
+          "sha256": "0xd9063a4d96e8e04813233404d5d4a2d902751617391fad17d5906f914a173b47"
+        },
+        {
+          "kind": "remove",
+          "file": "cctv-still-02.remove.png",
+          "detail": "last byte (offset 771360) removed",
+          "size": 771360,
+          "sha256": "0x20ff46b97e5153a289d3209f64c258302da87cfcb4db2084607b2915925a616d"
+        }
+      ],
+      "id": 2,
+      "cid": "bafybeibwod5ptfauuptztscfi4rcfwjgxxx2ehzz6aotjrpcdowttf4go4",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 3,
+        "ipfsMs": 48,
+        "registerMs": 70
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "cctv-still-02.flip.png",
+          "presentedHash": "0xdba36b86f6167e623260f50f45eacbc6d16c1d7b369e5947291666d620b7fe2a",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x4221fc81c86a79ebab71d7c02bae451fdf0a506d6594832bc10e08d36dd94e3f",
+          "block": 12
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "cctv-still-02.append.png",
+          "presentedHash": "0xd9063a4d96e8e04813233404d5d4a2d902751617391fad17d5906f914a173b47",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x3ee41c59c9f3bd7ee5210678dba16c53306e277c89421f2e2b32285854cbff5c",
+          "block": 13
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "cctv-still-02.remove.png",
+          "presentedHash": "0x20ff46b97e5153a289d3209f64c258302da87cfcb4db2084607b2915925a616d",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x18182e84fba21c59eb3a28408924e2b11f18cc825525535571ccf63d9f8aed3f",
+          "block": 14
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "cctv-still-02.png",
+          "presentedHash": "0x1b8de14e6e97c497ab0e2719f89d47920fe52137ba26be9f7c4c6e997dc54409",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xe57a7bbfb45d62ae740cb7e8e42cc60b95c13b0a328d0a67e0ac8e9de7b1f48f",
+          "block": 15
+        }
+      ]
+    },
+    {
+      "name": "fingerprint-scan-03.bmp",
+      "evidenceType": "image",
+      "size": 786486,
+      "sha256": "0xeeae97cd1dff0810097dd55a9e1f79d0cd78922cc57986ce92c289c994892e27",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "fingerprint-scan-03.flip.bmp",
+          "detail": "byte 393243 XOR 0xFF",
+          "size": 786486,
+          "sha256": "0x4b96361fbd3dd4e37e3f50603f63ea68b2bfeb4cebc2ff45ac44e83cf8265c05"
+        },
+        {
+          "kind": "append",
+          "file": "fingerprint-scan-03.append.bmp",
+          "detail": "0x00 appended",
+          "size": 786487,
+          "sha256": "0x7cb3117a15ae074059c62fc9c135bd5778603ff319e5bb3ce81952ff68695ba4"
+        },
+        {
+          "kind": "remove",
+          "file": "fingerprint-scan-03.remove.bmp",
+          "detail": "last byte (offset 786485) removed",
+          "size": 786485,
+          "sha256": "0x9299f85498bf062e20544d9b9bc9e6193434cb78888804ca0414fe7333f550a0"
+        }
+      ],
+      "id": 3,
+      "cid": "bafybeie5yelpolrtjw32l5msboby5szh6la4yaub472oxqix7l4l4hcpu4",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 9,
+        "ipfsMs": 48,
+        "registerMs": 71
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "fingerprint-scan-03.flip.bmp",
+          "presentedHash": "0x4b96361fbd3dd4e37e3f50603f63ea68b2bfeb4cebc2ff45ac44e83cf8265c05",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xe8d4d754dc077f8ec5dc794fd6d47edb16aabebc52ead108b388a8176c9383b1",
+          "block": 17
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "fingerprint-scan-03.append.bmp",
+          "presentedHash": "0x7cb3117a15ae074059c62fc9c135bd5778603ff319e5bb3ce81952ff68695ba4",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x6e393038065deb1c0e38a7e0997e884879500029216e50da8b340051e2cff215",
+          "block": 18
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "fingerprint-scan-03.remove.bmp",
+          "presentedHash": "0x9299f85498bf062e20544d9b9bc9e6193434cb78888804ca0414fe7333f550a0",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xc574f4a62a82bf65d372de09a631b5422c92f252e2dca0e107f8ef96cddc5b03",
+          "block": 19
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "fingerprint-scan-03.bmp",
+          "presentedHash": "0xeeae97cd1dff0810097dd55a9e1f79d0cd78922cc57986ce92c289c994892e27",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x55e4b1635f610cdc8d0c814b0d0bbb43873fbf99682a18d54544735d05c73c62",
+          "block": 20
+        }
+      ]
+    },
+    {
+      "name": "document-scan-04.tiff",
+      "evidenceType": "image",
+      "size": 2175134,
+      "sha256": "0xa2f959bd707943560e84e0c218eb9037f2f0f529495a3b4af5e93944400000db",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "document-scan-04.flip.tiff",
+          "detail": "byte 1087567 XOR 0xFF",
+          "size": 2175134,
+          "sha256": "0xe1bc3297ae8eac556acc7db059006f16b4510d3d5e9fae29066d6fe2b3567ac1"
+        },
+        {
+          "kind": "append",
+          "file": "document-scan-04.append.tiff",
+          "detail": "0x00 appended",
+          "size": 2175135,
+          "sha256": "0xa8cce4053a75222f5de60891eeb69b62f0133655fec3947d1ad57004b6fa8af0"
+        },
+        {
+          "kind": "remove",
+          "file": "document-scan-04.remove.tiff",
+          "detail": "last byte (offset 2175133) removed",
+          "size": 2175133,
+          "sha256": "0x41116d928dff250de624b4d37e920a58462b1173e179b5eb78bad901a16f2840"
+        }
+      ],
+      "id": 4,
+      "cid": "bafybeihznbopf6i5izvggpvioiyu6h3kespt56ewbluvtao4zgsbwhc5am",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 8,
+        "ipfsMs": 178,
+        "registerMs": 79
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "document-scan-04.flip.tiff",
+          "presentedHash": "0xe1bc3297ae8eac556acc7db059006f16b4510d3d5e9fae29066d6fe2b3567ac1",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x8baa805cccd569b08636e192c5d467b0fa5e3c920b4bdb84275f43754386571e",
+          "block": 22
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "document-scan-04.append.tiff",
+          "presentedHash": "0xa8cce4053a75222f5de60891eeb69b62f0133655fec3947d1ad57004b6fa8af0",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x0dca752f2dc9d6accf57642f7da7c75abfc12b4cb5c4ecfea077edc718c5b24c",
+          "block": 23
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "document-scan-04.remove.tiff",
+          "presentedHash": "0x41116d928dff250de624b4d37e920a58462b1173e179b5eb78bad901a16f2840",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xda7d9c53d1d8c6f54148cfa76b7b65c94db021d7cb50af65e381d61af8f7df48",
+          "block": 24
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "document-scan-04.tiff",
+          "presentedHash": "0xa2f959bd707943560e84e0c218eb9037f2f0f529495a3b4af5e93944400000db",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x1df0705f108c47e5c42a2b98a299a152cf3af6a0cb94cba86df1314ad5fe2871",
+          "block": 25
+        }
+      ]
+    },
+    {
+      "name": "floor-plan-05.svg",
+      "evidenceType": "image",
+      "size": 707,
+      "sha256": "0x3d4c11769d77d77445751e6b0a816dd6dd54a5301a914fc5250aa94e891f1885",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "floor-plan-05.flip.svg",
+          "detail": "byte 353 XOR 0xFF",
+          "size": 707,
+          "sha256": "0xdc7b2fb62eb12c3a6d16e73f956622bfd29a1810ffb98374ee0987698bea6477"
+        },
+        {
+          "kind": "append",
+          "file": "floor-plan-05.append.svg",
+          "detail": "0x00 appended",
+          "size": 708,
+          "sha256": "0x97bafceda27812d21db59cdb699236c97d5d7324d3b2bccdb9087bb3fbdcaf38"
+        },
+        {
+          "kind": "remove",
+          "file": "floor-plan-05.remove.svg",
+          "detail": "last byte (offset 706) removed",
+          "size": 706,
+          "sha256": "0x3ca6344c3deebae00e8b271dd82e9b30ce4befe51feb60f7a78774ad758ca946"
+        }
+      ],
+      "id": 5,
+      "cid": "bafkreib5jqixnhlx252ek5i6nmfic3ow3vkkkma2sfh4kjikvfhishyyqu",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 1,
+        "ipfsMs": 30,
+        "registerMs": 90
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "floor-plan-05.flip.svg",
+          "presentedHash": "0xdc7b2fb62eb12c3a6d16e73f956622bfd29a1810ffb98374ee0987698bea6477",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xd7576236094df3383a636bdc3008616f7657ea9426e6bc6552511f80d64627fe",
+          "block": 27
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "floor-plan-05.append.svg",
+          "presentedHash": "0x97bafceda27812d21db59cdb699236c97d5d7324d3b2bccdb9087bb3fbdcaf38",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x92b9a6d39b91e7073fbb182866eaec0c1cf05bb12f293a0f8e204608e4a24291",
+          "block": 28
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "floor-plan-05.remove.svg",
+          "presentedHash": "0x3ca6344c3deebae00e8b271dd82e9b30ce4befe51feb60f7a78774ad758ca946",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x64ea004b0dad63c7988296cffd4a98cffdec881493d610cf2a080572f6bc48f0",
+          "block": 29
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "floor-plan-05.svg",
+          "presentedHash": "0x3d4c11769d77d77445751e6b0a816dd6dd54a5301a914fc5250aa94e891f1885",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x5dda2cf179b918dcc79209c0a12ef438b0f3f2ed7f05176a6c7984ab2692f754",
+          "block": 30
+        }
+      ]
+    },
+    {
+      "name": "bodycam-clip-06.avi",
+      "evidenceType": "video",
+      "size": 2881432,
+      "sha256": "0xe4a7c7e388602311bb2f7234e516d12fe291ac9e961d69e3fd6902f91038333e",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "bodycam-clip-06.flip.avi",
+          "detail": "byte 1440716 XOR 0xFF",
+          "size": 2881432,
+          "sha256": "0xa0a07dfdc038917bc827c3b6f5a981a5f4b66690f36ffe08c76bb4fbc69c32d2"
+        },
+        {
+          "kind": "append",
+          "file": "bodycam-clip-06.append.avi",
+          "detail": "0x00 appended",
+          "size": 2881433,
+          "sha256": "0xc4104ced0ba6342d3ca18383676ee7874ae61d14ca2787cf45c3c2e6d49b2caf"
+        },
+        {
+          "kind": "remove",
+          "file": "bodycam-clip-06.remove.avi",
+          "detail": "last byte (offset 2881431) removed",
+          "size": 2881431,
+          "sha256": "0xbf72f6fffc49ba33924ce0e1c77977cef6237fc7f32b27e02087766fbeb70147"
+        }
+      ],
+      "id": 6,
+      "cid": "bafybeield2sr3swvz66epwtpntxmm52k62w3bymllg2gxedcgefuty5r64",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 13,
+        "ipfsMs": 101,
+        "registerMs": 80
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "bodycam-clip-06.flip.avi",
+          "presentedHash": "0xa0a07dfdc038917bc827c3b6f5a981a5f4b66690f36ffe08c76bb4fbc69c32d2",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x9d8c7aa4e1bd508b07ecbb6b84036f215e4799d752a32a6eb9245d72f37315ef",
+          "block": 32
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "bodycam-clip-06.append.avi",
+          "presentedHash": "0xc4104ced0ba6342d3ca18383676ee7874ae61d14ca2787cf45c3c2e6d49b2caf",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x753f803ee5e9c171a6ac5c3b0f0a61ed89c9ffb87d2880d28db6b17aee58cc18",
+          "block": 33
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "bodycam-clip-06.remove.avi",
+          "presentedHash": "0xbf72f6fffc49ba33924ce0e1c77977cef6237fc7f32b27e02087766fbeb70147",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xddd618abff559b7a0773ada35f9ac34281497a99dbe6809ab27b4f3c389d5798",
+          "block": 34
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "bodycam-clip-06.avi",
+          "presentedHash": "0xe4a7c7e388602311bb2f7234e516d12fe291ac9e961d69e3fd6902f91038333e",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xc698643580342b81ae78716c90135f6ed76c636a99cdd82559f9d79a375f0ccc",
+          "block": 35
+        }
+      ]
+    },
+    {
+      "name": "dashcam-clip-07.avi",
+      "evidenceType": "video",
+      "size": 13825672,
+      "sha256": "0x3e77b4419fa5638e0a8797cc2bf55b62946b0810bb970c693449f9acd4062531",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "dashcam-clip-07.flip.avi",
+          "detail": "byte 6912836 XOR 0xFF",
+          "size": 13825672,
+          "sha256": "0x68f1e9aa0cc70310342596937bdcc89d712ac0090e44f6550fb3a9eb847bac88"
+        },
+        {
+          "kind": "append",
+          "file": "dashcam-clip-07.append.avi",
+          "detail": "0x00 appended",
+          "size": 13825673,
+          "sha256": "0xd82e289e16c8c608dcba03be7514670b2b8b396b71b7e9119b49d039fa9f7772"
+        },
+        {
+          "kind": "remove",
+          "file": "dashcam-clip-07.remove.avi",
+          "detail": "last byte (offset 13825671) removed",
+          "size": 13825671,
+          "sha256": "0x9235d5827299b9811de3a99fd0113e61a30cca4577a3dcbb7656d89ffa2f6236"
+        }
+      ],
+      "id": 7,
+      "cid": "bafybeigv2tloeg2qw3tqx7al2qg7kkenxsldfdvnszwg2ne6gwufyowb7e",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 71,
+        "ipfsMs": 492,
+        "registerMs": 94
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "dashcam-clip-07.flip.avi",
+          "presentedHash": "0x68f1e9aa0cc70310342596937bdcc89d712ac0090e44f6550fb3a9eb847bac88",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x5039b55c1ec0e3c08228fd990198d89bd8b47cae2eaccce578465227e7c61772",
+          "block": 37
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "dashcam-clip-07.append.avi",
+          "presentedHash": "0xd82e289e16c8c608dcba03be7514670b2b8b396b71b7e9119b49d039fa9f7772",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x31ad206a9966c8a155b3abb58afcfe635c9d7371c600d128d91b52488509f6db",
+          "block": 38
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "dashcam-clip-07.remove.avi",
+          "presentedHash": "0x9235d5827299b9811de3a99fd0113e61a30cca4577a3dcbb7656d89ffa2f6236",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x15ae93b781c06d5bdcb38266ea48a0ab0e8b1b4744dd6860fc0a2889fa641a4e",
+          "block": 39
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "dashcam-clip-07.avi",
+          "presentedHash": "0x3e77b4419fa5638e0a8797cc2bf55b62946b0810bb970c693449f9acd4062531",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x94c9ce30c7e63e42bcf1c16398b25406a2cc71581d8070b077d15fb11817eff0",
+          "block": 40
+        }
+      ]
+    },
+    {
+      "name": "cctv-recording-08.avi",
+      "evidenceType": "video",
+      "size": 48389272,
+      "sha256": "0x74a33d9b84d6a050d32daf32a6e068849572decd14cf7f6ec71bebe540ab4ecd",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "cctv-recording-08.flip.avi",
+          "detail": "byte 24194636 XOR 0xFF",
+          "size": 48389272,
+          "sha256": "0x92e7ab914e42920becb429d00d065976a2e175e5099e0287f17ae8753af95e5b"
+        },
+        {
+          "kind": "append",
+          "file": "cctv-recording-08.append.avi",
+          "detail": "0x00 appended",
+          "size": 48389273,
+          "sha256": "0xc5937b07405cde3495b60d8341c3df4d18ef168a8aa948acb523362b4b2c8435"
+        },
+        {
+          "kind": "remove",
+          "file": "cctv-recording-08.remove.avi",
+          "detail": "last byte (offset 48389271) removed",
+          "size": 48389271,
+          "sha256": "0x89f98435107e83cdd834a446afe3011b5f423c085c5a16de2547fe933c017c81"
+        }
+      ],
+      "id": 8,
+      "cid": "bafybeiculct3e3dbiptejo72xzt3jxd6dqknhwb7zfrapb4ltvwa4trgge",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 293,
+        "ipfsMs": 1511,
+        "registerMs": 91
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "cctv-recording-08.flip.avi",
+          "presentedHash": "0x92e7ab914e42920becb429d00d065976a2e175e5099e0287f17ae8753af95e5b",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xf14f60d7c2d8f580196b92b89166075e6abb492cbb4bbf81a21141c8c6a28f65",
+          "block": 42
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "cctv-recording-08.append.avi",
+          "presentedHash": "0xc5937b07405cde3495b60d8341c3df4d18ef168a8aa948acb523362b4b2c8435",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x93faede4ebadadba36632d2938a2b887b15de51a22f3f46065dfd619457fae62",
+          "block": 43
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "cctv-recording-08.remove.avi",
+          "presentedHash": "0x89f98435107e83cdd834a446afe3011b5f423c085c5a16de2547fe933c017c81",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x9fac10876746b9c2790354429617576ee8d55b5ebae1e0809fe09efc0b35c659",
+          "block": 44
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "cctv-recording-08.avi",
+          "presentedHash": "0x74a33d9b84d6a050d32daf32a6e068849572decd14cf7f6ec71bebe540ab4ecd",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xf0944ae3b237fd696f9f76f9f23f48fda4f67e9f9f3ce78a16f6dda437ac190c",
+          "block": 45
+        }
+      ]
+    },
+    {
+      "name": "incident-report-09.pdf",
+      "evidenceType": "document",
+      "size": 4953,
+      "sha256": "0xd0865ef27ac9001fdfe80fc124150991ace7fb3554de495292054cf441483124",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "incident-report-09.flip.pdf",
+          "detail": "byte 2476 XOR 0xFF",
+          "size": 4953,
+          "sha256": "0x490139ccb2b54ab1133e5b909300508179beb54e65ccd5b6b442dbef392ce0b8"
+        },
+        {
+          "kind": "append",
+          "file": "incident-report-09.append.pdf",
+          "detail": "0x00 appended",
+          "size": 4954,
+          "sha256": "0x366802d1e21b581d1f0bd69c6597a08b8477faa99e89652c4badf6d4feec16ea"
+        },
+        {
+          "kind": "remove",
+          "file": "incident-report-09.remove.pdf",
+          "detail": "last byte (offset 4952) removed",
+          "size": 4952,
+          "sha256": "0x865c77e7f83bee2c916f76aadc629f6af8aaf5cd7a2a9c8f529eedbae7e68048"
+        }
+      ],
+      "id": 9,
+      "cid": "bafkreigqqzppe6wjaap572apyesbkcmrvtt7wnku3zevfeqfjt2ecsbreq",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 52,
+        "registerMs": 81
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "incident-report-09.flip.pdf",
+          "presentedHash": "0x490139ccb2b54ab1133e5b909300508179beb54e65ccd5b6b442dbef392ce0b8",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x08654cc0e5cd50ecc7991be9ef102101f2912c60b029bac0e17d59171ac27224",
+          "block": 47
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "incident-report-09.append.pdf",
+          "presentedHash": "0x366802d1e21b581d1f0bd69c6597a08b8477faa99e89652c4badf6d4feec16ea",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xe01c70636b37fcc86339afdff5dda4367496ff3a6ea9753045c2740cfa1b59f4",
+          "block": 48
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "incident-report-09.remove.pdf",
+          "presentedHash": "0x865c77e7f83bee2c916f76aadc629f6af8aaf5cd7a2a9c8f529eedbae7e68048",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xadbbd2427141c382d9ced3c09d9af6961d00a52f3bbbecfbc084cba83933a0db",
+          "block": 49
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "incident-report-09.pdf",
+          "presentedHash": "0xd0865ef27ac9001fdfe80fc124150991ace7fb3554de495292054cf441483124",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x09f09efa383e8aedc2f5ef97ae5d7ce8a4846cc10570f94a6c7ed7618761d5fa",
+          "block": 50
+        }
+      ]
+    },
+    {
+      "name": "lab-analysis-10.pdf",
+      "evidenceType": "document",
+      "size": 11388,
+      "sha256": "0xa562919e5dfacc62e5b687bfff886b14f1de7b1eac627763144aecee1ff5d340",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "lab-analysis-10.flip.pdf",
+          "detail": "byte 5694 XOR 0xFF",
+          "size": 11388,
+          "sha256": "0xb6a77ec6f852233324ec3926d33fc80f76391e3a7fe4c3dfc3ba96eeebcff444"
+        },
+        {
+          "kind": "append",
+          "file": "lab-analysis-10.append.pdf",
+          "detail": "0x00 appended",
+          "size": 11389,
+          "sha256": "0x2c2795714a548b8c6d5e857029898d54991ae68321c9a1477740a4911e849540"
+        },
+        {
+          "kind": "remove",
+          "file": "lab-analysis-10.remove.pdf",
+          "detail": "last byte (offset 11387) removed",
+          "size": 11387,
+          "sha256": "0xced85e226037364d0dd4b2c5f3a89511658b53059ee8f8f598109756b4179664"
+        }
+      ],
+      "id": 10,
+      "cid": "bafkreiffmkiz4xp2zrrolnuhx77yq2yu6hphwhvmmj3wgfck5txb75otia",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 1,
+        "ipfsMs": 53,
+        "registerMs": 84
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "lab-analysis-10.flip.pdf",
+          "presentedHash": "0xb6a77ec6f852233324ec3926d33fc80f76391e3a7fe4c3dfc3ba96eeebcff444",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xe7f2a2ecb5e3059e0cd37d4ddebee099c81644aed008407f510b63d8b9929606",
+          "block": 52
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "lab-analysis-10.append.pdf",
+          "presentedHash": "0x2c2795714a548b8c6d5e857029898d54991ae68321c9a1477740a4911e849540",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x52f102aebd63777d4b5634f1204d54df54de9edaea8bb69d5e7567fda7bb10c2",
+          "block": 53
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "lab-analysis-10.remove.pdf",
+          "presentedHash": "0xced85e226037364d0dd4b2c5f3a89511658b53059ee8f8f598109756b4179664",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x47a9b957adc41fa49d99daff3122303b94cb83f6b42cc01f7100f0a6a2869322",
+          "block": 54
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "lab-analysis-10.pdf",
+          "presentedHash": "0xa562919e5dfacc62e5b687bfff886b14f1de7b1eac627763144aecee1ff5d340",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x41a1d47edaab6906c3232adbd70029f9e9d74e79048f7acc129edaf70b53e204",
+          "block": 55
+        }
+      ]
+    },
+    {
+      "name": "witness-statement-11.pdf",
+      "evidenceType": "document",
+      "size": 2695,
+      "sha256": "0x6bd8b148ef17a6a512de6f2bdb2973280dd33439b8e8162e3fbd8f36dd2ba5b1",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "witness-statement-11.flip.pdf",
+          "detail": "byte 1347 XOR 0xFF",
+          "size": 2695,
+          "sha256": "0xf4b4e965ec714abeb886058bb5d3841249261c3e4928d86be7dcc6361bf50b76"
+        },
+        {
+          "kind": "append",
+          "file": "witness-statement-11.append.pdf",
+          "detail": "0x00 appended",
+          "size": 2696,
+          "sha256": "0x7cdadccdd17a5dbc4e1e4581d98c627e4295d88c7a2883907958d8e4a2249c81"
+        },
+        {
+          "kind": "remove",
+          "file": "witness-statement-11.remove.pdf",
+          "detail": "last byte (offset 2694) removed",
+          "size": 2694,
+          "sha256": "0xd7d86a83c9017068b97721bd3de23f57bf5ca5bc329cf2c086876197b5e88441"
+        }
+      ],
+      "id": 11,
+      "cid": "bafkreidl3cyur3yxu2srfxtpfpnss4zibxjtiony5alc4p55r43n2k5fwe",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 43,
+        "registerMs": 75
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "witness-statement-11.flip.pdf",
+          "presentedHash": "0xf4b4e965ec714abeb886058bb5d3841249261c3e4928d86be7dcc6361bf50b76",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x375f6fe297b673df626b9a453a596c1cd14cf44c6280bba2d591d05b3feda246",
+          "block": 57
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "witness-statement-11.append.pdf",
+          "presentedHash": "0x7cdadccdd17a5dbc4e1e4581d98c627e4295d88c7a2883907958d8e4a2249c81",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x8ddecfee6176ba2b9620319f220c693560c5d1fbfc28551932b23500014c0084",
+          "block": 58
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "witness-statement-11.remove.pdf",
+          "presentedHash": "0xd7d86a83c9017068b97721bd3de23f57bf5ca5bc329cf2c086876197b5e88441",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x85332e1895c83f9fc555884eb286b3a0e159c7fd3d7ff75d670f26d9a85ca8b8",
+          "block": 59
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "witness-statement-11.pdf",
+          "presentedHash": "0x6bd8b148ef17a6a512de6f2bdb2973280dd33439b8e8162e3fbd8f36dd2ba5b1",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x4d91e4912a069ad623420f8de1fb0bca9af8126a5b616bf5fd44c7ba206a8e31",
+          "block": 60
+        }
+      ]
+    },
+    {
+      "name": "case-summary-12.pdf",
+      "evidenceType": "document",
+      "size": 27005,
+      "sha256": "0x17bb35c7a00bec9c3c9b67065982d0e646e8b80fea3508ccdf029b62883a447c",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "case-summary-12.flip.pdf",
+          "detail": "byte 13502 XOR 0xFF",
+          "size": 27005,
+          "sha256": "0x3dd340805e6f9d018853ecfccff7c5fd4b8968f518121f7255a84c262e934264"
+        },
+        {
+          "kind": "append",
+          "file": "case-summary-12.append.pdf",
+          "detail": "0x00 appended",
+          "size": 27006,
+          "sha256": "0xfa5868a1cffac7b52edf67faa23bb6c50b8d16219a52f410056ef5a3ecde5985"
+        },
+        {
+          "kind": "remove",
+          "file": "case-summary-12.remove.pdf",
+          "detail": "last byte (offset 27004) removed",
+          "size": 27004,
+          "sha256": "0x7c57d323fc36e7fea48d6ab855c73be77002dd6670d2a444d23528b23a6338fb"
+        }
+      ],
+      "id": 12,
+      "cid": "bafkreiaxxm24pial5sodzg3hazmyfuhgi3ulqd7kguemzxyctnriqosepq",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 1,
+        "ipfsMs": 103,
+        "registerMs": 77
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "case-summary-12.flip.pdf",
+          "presentedHash": "0x3dd340805e6f9d018853ecfccff7c5fd4b8968f518121f7255a84c262e934264",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x61785b0e749642a340db65ce34b806a2e68564ae945849d0bcf9f8ae4c7019f2",
+          "block": 62
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "case-summary-12.append.pdf",
+          "presentedHash": "0xfa5868a1cffac7b52edf67faa23bb6c50b8d16219a52f410056ef5a3ecde5985",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x9f65ea4f45f17f431950d3b1e6b353202d5272b745c6bcd8c450fdd7e436d47c",
+          "block": 63
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "case-summary-12.remove.pdf",
+          "presentedHash": "0x7c57d323fc36e7fea48d6ab855c73be77002dd6670d2a444d23528b23a6338fb",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x6db0150bfb6af421d112b83d342dfc9c68f271c0931cd9305ff741f4d2749771",
+          "block": 64
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "case-summary-12.pdf",
+          "presentedHash": "0x17bb35c7a00bec9c3c9b67065982d0e646e8b80fea3508ccdf029b62883a447c",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x6e90de2e63db807b4dda87bc3838e51013029f91d8d3b08cd72657dc225e39f7",
+          "block": 65
+        }
+      ]
+    },
+    {
+      "name": "forensic-notes-13.docx",
+      "evidenceType": "document",
+      "size": 2096,
+      "sha256": "0x5a0cbef7486e8af8bbf7902415e9d4beb74df669ed78da97305fce94c5d29edc",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "forensic-notes-13.flip.docx",
+          "detail": "byte 1048 XOR 0xFF",
+          "size": 2096,
+          "sha256": "0x61ca05c1180a2baae1fb1ff159cd3710a71eb774bff9366b13534db03db677e4"
+        },
+        {
+          "kind": "append",
+          "file": "forensic-notes-13.append.docx",
+          "detail": "0x00 appended",
+          "size": 2097,
+          "sha256": "0x2d7e52e22624f3a45810753beeefbaf467ba0d728e87f0e330ae18385d4fe91f"
+        },
+        {
+          "kind": "remove",
+          "file": "forensic-notes-13.remove.docx",
+          "detail": "last byte (offset 2095) removed",
+          "size": 2095,
+          "sha256": "0x9fdbd63c0a3b429ce527d7f4163d448b41cf21f04c3a3bb238bda97b4724a61a"
+        }
+      ],
+      "id": 13,
+      "cid": "bafkreic2bs7posdorl4lx54qeqk6tvf6w5g7m2pnpdnjomc7z2kmluu63q",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 47,
+        "registerMs": 93
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "forensic-notes-13.flip.docx",
+          "presentedHash": "0x61ca05c1180a2baae1fb1ff159cd3710a71eb774bff9366b13534db03db677e4",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x34a437839725d6421c75805d68b7d9550ceab346d790a144fa0513605689a38f",
+          "block": 67
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "forensic-notes-13.append.docx",
+          "presentedHash": "0x2d7e52e22624f3a45810753beeefbaf467ba0d728e87f0e330ae18385d4fe91f",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xb82aeb72e4779f4beeee4103ba65933df1f91446c3dde0da0b9428eb92ca95fb",
+          "block": 68
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "forensic-notes-13.remove.docx",
+          "presentedHash": "0x9fdbd63c0a3b429ce527d7f4163d448b41cf21f04c3a3bb238bda97b4724a61a",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x7159562333bcab96a61a6f5f54e7b16aa896f755f0d0277590da014eb6566c72",
+          "block": 69
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "forensic-notes-13.docx",
+          "presentedHash": "0x5a0cbef7486e8af8bbf7902415e9d4beb74df669ed78da97305fce94c5d29edc",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xbd41a561d349fe632f4d11e878a7b256da63c5b68006743befe676887b771bdd",
+          "block": 70
+        }
+      ]
+    },
+    {
+      "name": "interview-transcript-14.docx",
+      "evidenceType": "document",
+      "size": 9174,
+      "sha256": "0x2cd09b9475ea49c5bcb3415d9dcad6a614351af4a96ed6353d438a922c36d872",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "interview-transcript-14.flip.docx",
+          "detail": "byte 4587 XOR 0xFF",
+          "size": 9174,
+          "sha256": "0x48ce790e0abab9e73f59d634ebb3542d1d4c61ac2a2a6596987c907c76e71f94"
+        },
+        {
+          "kind": "append",
+          "file": "interview-transcript-14.append.docx",
+          "detail": "0x00 appended",
+          "size": 9175,
+          "sha256": "0xd6fa4c2b9df386b4cd5703571e3f186fb0b176ef89add00588facfaf62a19584"
+        },
+        {
+          "kind": "remove",
+          "file": "interview-transcript-14.remove.docx",
+          "detail": "last byte (offset 9173) removed",
+          "size": 9173,
+          "sha256": "0xf95b85860c3526648c3ff1f0f06871f81419efb2914e324a01fa46feee496cef"
+        }
+      ],
+      "id": 14,
+      "cid": "bafkreibm2cnzi5pkjhc3zm2blwo4vvvgcq2rv5fjn3ldkpkdrkjcynwyoi",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 32,
+        "registerMs": 89
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "interview-transcript-14.flip.docx",
+          "presentedHash": "0x48ce790e0abab9e73f59d634ebb3542d1d4c61ac2a2a6596987c907c76e71f94",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x3ea66f7cca4cf0d428ef6596b776a5aeba1789a4761df8f8be9387e755523a45",
+          "block": 72
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "interview-transcript-14.append.docx",
+          "presentedHash": "0xd6fa4c2b9df386b4cd5703571e3f186fb0b176ef89add00588facfaf62a19584",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xdcbe04fdd5c145b880ffdbf28ebca1c5106ecb598fd05f17931a34575f777120",
+          "block": 73
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "interview-transcript-14.remove.docx",
+          "presentedHash": "0xf95b85860c3526648c3ff1f0f06871f81419efb2914e324a01fa46feee496cef",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x32c06127433ab12aa5f6b034098f6103737e43a5c70d611e5bad150196a5795d",
+          "block": 74
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "interview-transcript-14.docx",
+          "presentedHash": "0x2cd09b9475ea49c5bcb3415d9dcad6a614351af4a96ed6353d438a922c36d872",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x0470e31e5c7ffa909239ade086ce0ff4ae0dfc727dd90ab9f3f98c567ee1105e",
+          "block": 75
+        }
+      ]
+    },
+    {
+      "name": "call-records-15.xlsx",
+      "evidenceType": "document",
+      "size": 23233,
+      "sha256": "0x5a71322d53361220124155157e67c9bc66d7751dbf2c6e3342c7f9aecb209318",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "call-records-15.flip.xlsx",
+          "detail": "byte 11616 XOR 0xFF",
+          "size": 23233,
+          "sha256": "0x3af29fb19e8cb7f6b7f9317fdee282045c51f4c4de0df6a587c00c3f5df9c345"
+        },
+        {
+          "kind": "append",
+          "file": "call-records-15.append.xlsx",
+          "detail": "0x00 appended",
+          "size": 23234,
+          "sha256": "0x7f37b4878861fe3d231718febe6b97d476cbdd02fa0ecac3c101d7c203556d4b"
+        },
+        {
+          "kind": "remove",
+          "file": "call-records-15.remove.xlsx",
+          "detail": "last byte (offset 23232) removed",
+          "size": 23232,
+          "sha256": "0x1182ae127dbdb870011a92c5b0b42e23af0338c7d94c2072018d8a6057ebfd19"
+        }
+      ],
+      "id": 15,
+      "cid": "bafkreic2oezc2uzwciqbeqkvcv7gpsn4m3lxkhn7frxdgqwh7gxmwietda",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 38,
+        "registerMs": 81
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "call-records-15.flip.xlsx",
+          "presentedHash": "0x3af29fb19e8cb7f6b7f9317fdee282045c51f4c4de0df6a587c00c3f5df9c345",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x92f49e76610b1e7808ae04e98d968321622415c2ca8f8d7afac34a0628fe599a",
+          "block": 77
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "call-records-15.append.xlsx",
+          "presentedHash": "0x7f37b4878861fe3d231718febe6b97d476cbdd02fa0ecac3c101d7c203556d4b",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xe49c86c2f59780423e19efccfc925e338556a6ec76e3e3e6c921e3389f1868f1",
+          "block": 78
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "call-records-15.remove.xlsx",
+          "presentedHash": "0x1182ae127dbdb870011a92c5b0b42e23af0338c7d94c2072018d8a6057ebfd19",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xd327c064eebb9b7644730f7c3449c72702f7d4c1922f084b22865fe91c56c982",
+          "block": 79
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "call-records-15.xlsx",
+          "presentedHash": "0x5a71322d53361220124155157e67c9bc66d7751dbf2c6e3342c7f9aecb209318",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xa093d80aa0357671e5faae9d24d1598e7de30dc7e98e279d78b879dd1a1b71b5",
+          "block": 80
+        }
+      ]
+    },
+    {
+      "name": "exhibit-inventory-16.odt",
+      "evidenceType": "document",
+      "size": 2522,
+      "sha256": "0x2bd8913f1f6179302cc17e1bd03c1514ca8f26eda13ca62c7cbbddab581ac4bd",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "exhibit-inventory-16.flip.odt",
+          "detail": "byte 1261 XOR 0xFF",
+          "size": 2522,
+          "sha256": "0x7c19bd3fe531d0eb7f58f226e1a3ffbda8c29e3ed6aa168832693e612321096a"
+        },
+        {
+          "kind": "append",
+          "file": "exhibit-inventory-16.append.odt",
+          "detail": "0x00 appended",
+          "size": 2523,
+          "sha256": "0xb2be719639b9affc065247afbfa2bda8233dae509b3ef1ef02b098905a506ee7"
+        },
+        {
+          "kind": "remove",
+          "file": "exhibit-inventory-16.remove.odt",
+          "detail": "last byte (offset 2521) removed",
+          "size": 2521,
+          "sha256": "0xa9e4f6cb468b91ff631f71e1b6a271df42244213597f02925451cc39f34d5be9"
+        }
+      ],
+      "id": 16,
+      "cid": "bafkreibl3cit6h3bpeyczql6dpidyfiuzkhsn3nbhstcy7f33wvvqgwexu",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 35,
+        "registerMs": 84
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "exhibit-inventory-16.flip.odt",
+          "presentedHash": "0x7c19bd3fe531d0eb7f58f226e1a3ffbda8c29e3ed6aa168832693e612321096a",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x9044fa73cb0e5c207b35716005b6f1ecf75f35d9eb4d7515ee2f82a7cbe63858",
+          "block": 82
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "exhibit-inventory-16.append.odt",
+          "presentedHash": "0xb2be719639b9affc065247afbfa2bda8233dae509b3ef1ef02b098905a506ee7",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x40e12cacb175c0295df932e91e9bd1a9ea9ee340c88281b287173b179a973d0d",
+          "block": 83
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "exhibit-inventory-16.remove.odt",
+          "presentedHash": "0xa9e4f6cb468b91ff631f71e1b6a271df42244213597f02925451cc39f34d5be9",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x5a209b96f684eed21a83b6581ecdc21cbb59f0341569002adc044c76b52b094d",
+          "block": 84
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "exhibit-inventory-16.odt",
+          "presentedHash": "0x2bd8913f1f6179302cc17e1bd03c1514ca8f26eda13ca62c7cbbddab581ac4bd",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x3964aa4eb0df5b8ff38ba087e05a3e724fc92f1d6c72d7b4ca3d82eca8b67bcd",
+          "block": 85
+        }
+      ]
+    },
+    {
+      "name": "device-extraction-17.zip",
+      "evidenceType": "archive",
+      "size": 20820,
+      "sha256": "0xb7ab83e8b755122c8830f7997bba52583223b63cd25d2d6c45b62b37db1c866a",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "device-extraction-17.flip.zip",
+          "detail": "byte 10410 XOR 0xFF",
+          "size": 20820,
+          "sha256": "0x11b27107b89f9482e03076c33bfe85b9facd430e8619b0031e36f97a95d1f641"
+        },
+        {
+          "kind": "append",
+          "file": "device-extraction-17.append.zip",
+          "detail": "0x00 appended",
+          "size": 20821,
+          "sha256": "0x34a68f6a512d0ca7b563238693f2371f273a6ce738d85b4164a731c2ff544363"
+        },
+        {
+          "kind": "remove",
+          "file": "device-extraction-17.remove.zip",
+          "detail": "last byte (offset 20819) removed",
+          "size": 20819,
+          "sha256": "0x33959828a0196c2fb87f88c2ff0fe6c0ee640e8ede072149d8581269e62beb26"
+        }
+      ],
+      "id": 17,
+      "cid": "bafkreifxvob6rn2vciwiqmhxtf53uusygir3mpgsluwwyrnwfm35whegni",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 28,
+        "registerMs": 75
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "device-extraction-17.flip.zip",
+          "presentedHash": "0x11b27107b89f9482e03076c33bfe85b9facd430e8619b0031e36f97a95d1f641",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xb111e5548e15eb9067e92f63c5eeaa3f47e4784fee50e8eca0e22e5d07ab02bc",
+          "block": 87
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "device-extraction-17.append.zip",
+          "presentedHash": "0x34a68f6a512d0ca7b563238693f2371f273a6ce738d85b4164a731c2ff544363",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x6544080161e141a5a511eb4ffd2de3b23567634ef4c712254088c3337924b1f5",
+          "block": 88
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "device-extraction-17.remove.zip",
+          "presentedHash": "0x33959828a0196c2fb87f88c2ff0fe6c0ee640e8ede072149d8581269e62beb26",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x030f58e063cfddf9493df02ad7640b4ab3efe16ad2f6b26f0b69acb9ff3be495",
+          "block": 89
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "device-extraction-17.zip",
+          "presentedHash": "0xb7ab83e8b755122c8830f7997bba52583223b63cd25d2d6c45b62b37db1c866a",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x5888ea8abc494ca9f8e65a41d4a294ff86b4a05aa43549e107c8594855a7fe32",
+          "block": 90
+        }
+      ]
+    },
+    {
+      "name": "chat-export-18.zip",
+      "evidenceType": "archive",
+      "size": 14280,
+      "sha256": "0xe054edb6e57c7da317ba39efd68f7fe7d1917d85be957d1382b6cee17a33ae0a",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "chat-export-18.flip.zip",
+          "detail": "byte 7140 XOR 0xFF",
+          "size": 14280,
+          "sha256": "0xd8214c0d8b59e274a93f4fe57b6cc5130ae31f7509199b70ea9aff47324ff9bf"
+        },
+        {
+          "kind": "append",
+          "file": "chat-export-18.append.zip",
+          "detail": "0x00 appended",
+          "size": 14281,
+          "sha256": "0x9debe93d12d60491711d6662537008a0f7162ac65292ca1b084832586b5b3719"
+        },
+        {
+          "kind": "remove",
+          "file": "chat-export-18.remove.zip",
+          "detail": "last byte (offset 14279) removed",
+          "size": 14279,
+          "sha256": "0xa4dd47acc80912ec6dcef57d0ec6e8c4846223ae3c93ba0a1a64bde118e15f30"
+        }
+      ],
+      "id": 18,
+      "cid": "bafkreihaktw3nzl4pwrrporz57li677h2gix3bn6sv6rhavwz3qxum5obi",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 44,
+        "registerMs": 67
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "chat-export-18.flip.zip",
+          "presentedHash": "0xd8214c0d8b59e274a93f4fe57b6cc5130ae31f7509199b70ea9aff47324ff9bf",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xfef68d8a537e13f77b9a7a932aaa0947c04f2cc71bf12f2c57c85553838b148d",
+          "block": 92
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "chat-export-18.append.zip",
+          "presentedHash": "0x9debe93d12d60491711d6662537008a0f7162ac65292ca1b084832586b5b3719",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x27bf7458b69139c14e9cb8dfa0ad4e489780f483a97c3a9fec3cc2060501bcbe",
+          "block": 93
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "chat-export-18.remove.zip",
+          "presentedHash": "0xa4dd47acc80912ec6dcef57d0ec6e8c4846223ae3c93ba0a1a64bde118e15f30",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x4aaefcd4871f912c1e56983555468f3bfc33860e1f7cd38d6b5007c50db41961",
+          "block": 94
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "chat-export-18.zip",
+          "presentedHash": "0xe054edb6e57c7da317ba39efd68f7fe7d1917d85be957d1382b6cee17a33ae0a",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x9c837e782808f2ad54391c7b0be7e11efd743d9c820d51d438540ffcd3641c31",
+          "block": 95
+        }
+      ]
+    },
+    {
+      "name": "system-logs-19.tar",
+      "evidenceType": "archive",
+      "size": 38400,
+      "sha256": "0xd27ee464ae5206a291bedadb87d225ed084bba4f1d69c5fb7deb6057c60d9028",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "system-logs-19.flip.tar",
+          "detail": "byte 19200 XOR 0xFF",
+          "size": 38400,
+          "sha256": "0x63bd497cc881089f0921e50baca4d3ef8cd4cb011ee1cfd87e971c5228c52e8f"
+        },
+        {
+          "kind": "append",
+          "file": "system-logs-19.append.tar",
+          "detail": "0x00 appended",
+          "size": 38401,
+          "sha256": "0x7bdd72aed7cf2e1893723e3ac1c99ed6f3f7bf7dc23f778c5afadf1ae3e79a89"
+        },
+        {
+          "kind": "remove",
+          "file": "system-logs-19.remove.tar",
+          "detail": "last byte (offset 38399) removed",
+          "size": 38399,
+          "sha256": "0x5c8cb26f2cdd3be2b86b153ce4f30e914c9159ee71113371133feb44331d4a0b"
+        }
+      ],
+      "id": 19,
+      "cid": "bafkreigsp3sgjlssa2rjdpw23od5ejpnbbf3uty5nhc7w7plmbl4mdmqfa",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 32,
+        "registerMs": 68
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "system-logs-19.flip.tar",
+          "presentedHash": "0x63bd497cc881089f0921e50baca4d3ef8cd4cb011ee1cfd87e971c5228c52e8f",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x9ec07b56e7e615d3c36a85fd8fd36bbad894296d76f7a254606ed81a4ce8ec7f",
+          "block": 97
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "system-logs-19.append.tar",
+          "presentedHash": "0x7bdd72aed7cf2e1893723e3ac1c99ed6f3f7bf7dc23f778c5afadf1ae3e79a89",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x48141d8bdf202b5a90b24d48d05d8f2b4153aa878d42cf685500021e5bd5f625",
+          "block": 98
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "system-logs-19.remove.tar",
+          "presentedHash": "0x5c8cb26f2cdd3be2b86b153ce4f30e914c9159ee71113371133feb44331d4a0b",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x63affd4ea3c4bdd22c9144b9dca88400b8d15d693b6c5842acaeacb47a9444c2",
+          "block": 99
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "system-logs-19.tar",
+          "presentedHash": "0xd27ee464ae5206a291bedadb87d225ed084bba4f1d69c5fb7deb6057c60d9028",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0xea458c59d7aca114dd9a43ebfc3c768df21a5e071cbffd6e77ef2f157e817e2a",
+          "block": 100
+        }
+      ]
+    },
+    {
+      "name": "server-logs-20.tar.gz",
+      "evidenceType": "archive",
+      "size": 8909,
+      "sha256": "0x535e0c13ae7fafa61b3bb57a7139f11a1768db6bad2d8c02b16b69bfce1a9737",
+      "variants": [
+        {
+          "kind": "flip",
+          "file": "server-logs-20.flip.tar.gz",
+          "detail": "byte 4454 XOR 0xFF",
+          "size": 8909,
+          "sha256": "0x58fa616c6b4b09e6e3799837575774ba2dec9666a7688b5f933bf9c87a73d874"
+        },
+        {
+          "kind": "append",
+          "file": "server-logs-20.append.tar.gz",
+          "detail": "0x00 appended",
+          "size": 8910,
+          "sha256": "0x3b31c137966706d2b9dfaf287c4c2d1380b8bcb1dd7d42ddb47e2ed23e000745"
+        },
+        {
+          "kind": "remove",
+          "file": "server-logs-20.remove.tar.gz",
+          "detail": "last byte (offset 8908) removed",
+          "size": 8908,
+          "sha256": "0xc398eddcffebf20d8ed2e0706155ed260741deee815c2ddd46d923b1f7be8144"
+        }
+      ],
+      "id": 20,
+      "cid": "bafkreictlygbhlt7v6tbwo5vpjytt4i2c5unw25nfwgafmllng744guxg4",
+      "ipfsIntact": true,
+      "timing": {
+        "hashMs": 0,
+        "ipfsMs": 29,
+        "registerMs": 78
+      },
+      "checks": [
+        {
+          "kind": "flip",
+          "label": "One byte flipped",
+          "file": "server-logs-20.flip.tar.gz",
+          "presentedHash": "0x58fa616c6b4b09e6e3799837575774ba2dec9666a7688b5f933bf9c87a73d874",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0xa6ddc2c9854e1f6b1c4898108e9090eae92bfe8ab93cbb564ad4699c00329668",
+          "block": 102
+        },
+        {
+          "kind": "append",
+          "label": "One byte appended",
+          "file": "server-logs-20.append.tar.gz",
+          "presentedHash": "0x3b31c137966706d2b9dfaf287c4c2d1380b8bcb1dd7d42ddb47e2ed23e000745",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x62b6d49752042942384b2c8189d6643ca11baad98e47b031ace4a86f0ebc733b",
+          "block": 103
+        },
+        {
+          "kind": "remove",
+          "label": "One byte removed",
+          "file": "server-logs-20.remove.tar.gz",
+          "presentedHash": "0xc398eddcffebf20d8ed2e0706155ed260741deee815c2ddd46d923b1f7be8144",
+          "browserMatch": false,
+          "chainMatch": false,
+          "verdict": "Tampering Detected",
+          "expected": "Tampering Detected",
+          "pass": true,
+          "txHash": "0x0c670b1ca57134486071447e969693ac0b4ddb5025bbf73ba6f9175463b1f34f",
+          "block": 104
+        },
+        {
+          "kind": "original",
+          "label": "Original (unmodified)",
+          "file": "server-logs-20.tar.gz",
+          "presentedHash": "0x535e0c13ae7fafa61b3bb57a7139f11a1768db6bad2d8c02b16b69bfce1a9737",
+          "browserMatch": true,
+          "chainMatch": true,
+          "verdict": "Integrity Confirmed",
+          "expected": "Integrity Confirmed",
+          "pass": true,
+          "txHash": "0x36875d84f3c506ae2f04acd6007ae28e825c6723fa5f972e7d2790d2f89f7534",
+          "block": 105
+        }
+      ]
+    }
+  ]
+}

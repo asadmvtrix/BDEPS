@@ -7,7 +7,7 @@ import { useTx } from "../hooks/useTx";
 import { useWallet } from "../hooks/useWallet";
 import { checkIntegrity, recordVerification } from "../services/evidence";
 import { describeError } from "../utils/errors";
-import { formatTime, STATUS_LABELS } from "../utils/format";
+import { formatTime, STATUS_LABELS, verdictLabel } from "../utils/format";
 
 export default function Verify() {
   const { role } = useWallet();
@@ -110,7 +110,7 @@ export default function Verify() {
           {recorded && (
             <p className="muted small">
               The contract compared the hashes itself and recorded:{" "}
-              <strong>{recorded.matched ? "Integrity Confirmed" : "Tampering Detected"}</strong>.
+              <strong>{verdictLabel(recorded.matched)}</strong>.
             </p>
           )}
         </>

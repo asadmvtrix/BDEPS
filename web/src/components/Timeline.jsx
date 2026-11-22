@@ -1,4 +1,4 @@
-import { formatTime, shortHex, STATUS_LABELS } from "../utils/format";
+import { formatTime, shortHex, STATUS_LABELS, verdictLabel } from "../utils/format";
 
 function describe(entry, name) {
   switch (entry.type) {
@@ -24,7 +24,7 @@ function describe(entry, name) {
       };
     case "VerificationRecorded":
       return {
-        title: `${entry.matched ? "Integrity Confirmed" : "Tampering Detected"} — verified by ${name(entry.actor)}`,
+        title: `${verdictLabel(entry.matched)} — verified by ${name(entry.actor)}`,
         detail: `Presented SHA-256 ${shortHex(entry.presentedHash, 8)}`,
         tone: entry.matched ? "ok" : "fail",
       };

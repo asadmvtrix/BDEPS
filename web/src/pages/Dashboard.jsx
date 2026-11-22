@@ -7,7 +7,7 @@ import { useWallet } from "../hooks/useWallet";
 import { listEvidence, recentVerifications } from "../services/evidence";
 import { listUsers } from "../services/users";
 import { countByStatus } from "../utils/filters";
-import { formatTime, shortHex, STATUS_LABELS } from "../utils/format";
+import { formatTime, shortHex, STATUS_LABELS, verdictLabel } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 
 async function load() {
@@ -36,7 +36,7 @@ function VerificationTable({ entries, names }) {
               <Link to={`/evidence/${v.evidenceId}`}>#{v.evidenceId.toString()}</Link>
             </td>
             <td className={v.matched ? "text-ok" : "text-fail"}>
-              {v.matched ? "Integrity Confirmed" : "Tampering Detected"}
+              {verdictLabel(v.matched)}
             </td>
             <td>{name(v.actor)}</td>
             <td>{formatTime(v.timestamp)}</td>
