@@ -1,0 +1,11 @@
+{
+  "plugins": ["prettier-plugin-solidity"],
+  "printWidth": 100,
+  "singleQuote": false,
+  "overrides": [
+    {
+      "files": "*.sol",
+      "options": { "tabWidth": 4 }
+    }
+  ]
+}

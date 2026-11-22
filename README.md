@@ -1,0 +1,71 @@
+# BDEPS — Blockchain-Based Digital Evidence Preservation System
+
+A web-based decentralized application that preserves the integrity and chain of custody of digital evidence. Files are hashed with SHA-256, stored on IPFS, and their hash and custody events are recorded on a private Ethereum network (Hardhat) through Solidity smart contracts. Access is role-based (Administrator, Submitter, Verifier). A verification run reports **Integrity Confirmed** or **Tampering Detected**.
+
+- **Project ID:** CS-UEM-BS-F23M18 · BSCS (Morning), University of Education Lahore, Multan Campus
+- **Supervisor:** Dr. Ghulam Irtaza
+- **Team:** Muhammad Asadullah (leader) · Muhammad Dilshan · Abdul Haseeb
+
+## Status
+
+| Phase | State |
+|---|---|
+| P0 Foundation | not started |
+| P1 Prototype vertical slice (M2, 03-12-2026) | not started |
+| P2–P5 | not started |
+| P6 Continuous improvement | not started |
+
+Full plan: [`docs/plan/DEVELOPMENT_PLAN.md`](docs/plan/DEVELOPMENT_PLAN.md) · Traceability to the proposal: [`docs/plan/TRACEABILITY_MATRIX.md`](docs/plan/TRACEABILITY_MATRIX.md)
+
+## Repository layout
+
+```
+BDEPS/
+├─ contracts/      Hardhat project: Solidity contracts, tests, deploy scripts
+├─ web/            React 18 + Vite frontend (pages, components, services, ABI)
+├─ infra/          Local environment: IPFS (Kubo) config, start/reset/seed scripts
+├─ data/samples/   Synthetic evidence files for the evaluation set (no real data)
+├─ tests/e2e/      Scenario checklists and end-to-end tests
+├─ tools/          Small helper scripts (evaluation runner, etc.)
+├─ docs/
+│  ├─ proposal/       Frozen baseline proposal (read-only)
+│  ├─ plan/           Development plan, traceability matrix
+│  ├─ architecture/   Architecture notes and diagrams
+│  └─ decisions/      Architecture Decision Records (ADRs)
+└─ .github/        Issue and PR templates (CI is added in P0)
+```
+
+## Technology (locked by the proposal, see ADR-0001)
+
+React 18 · Vite · React Router · ethers.js v6 · MetaMask · Web Crypto SHA-256 · IPFS (Kubo) · Hardhat · Solidity 0.8.x · OpenZeppelin AccessControl · Mocha + Chai · Node.js 20+
+
+## Quick start
+
+Requirements: Node.js 20 or later, a browser with MetaMask.
+
+```bash
+npm install            # once, installs contracts + web workspaces
+npm run ipfs:install   # once, downloads Kubo (IPFS) into infra/ipfs/bin
+npm run dev            # starts chain, deploys, starts IPFS and the web app
+```
+
+Open http://localhost:5173. Stop everything with `Ctrl+C`.
+
+| Service | Address |
+|---|---|
+| Hardhat node | `http://127.0.0.1:8545`, chain ID `31337` |
+| IPFS API / gateway | `http://127.0.0.1:5001` / `http://127.0.0.1:8080` (private, offline node) |
+| Web app | `http://localhost:5173` |
+
+Individual services: `npm run chain`, `npm run deploy`, `npm run ipfs`, `npm run web`. Checks: `npm test`, `npm run lint`, `npm run build`.
+
+### MetaMask setup (local test network only)
+
+1. The app offers to add the network automatically on "Connect". Manual values: RPC `http://127.0.0.1:8545`, chain ID `31337`, symbol `ETH`.
+2. Import Hardhat's public test accounts (printed by `npm run chain`) with "Import account → private key". Account #0 is the deployer (Administrator).
+3. These keys are publicly known. **Never** send real funds to them or use them on any real network.
+4. The local chain resets on every restart. If MetaMask then reports a nonce error, use *Settings → Advanced → Clear activity tab data*.
+
+## Working on the project
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first (branching, commit format with trace IDs, PR checklist).

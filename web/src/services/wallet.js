@@ -1,0 +1,56 @@
+import { BrowserProvider } from "ethers";
+import { CHAIN_ID, RPC_URL } from "../utils/config";
+
+const CHAIN_HEX = "0x" + CHAIN_ID.toString(16);
+
+export function hasMetaMask() {
+  return typeof window !== "undefined" && Boolean(window.ethereum);
+}
+
+export async function connectWallet() {
+  if (!hasMetaMask()) throw new Error("MetaMask is not installed in this browser.");
+  const [account] = await window.ethereum.request({ method: "eth_requestAccounts" });
+  await ensureLocalNetwork();
+  return account;
+}
+
+export async function ensureLocalNetwork() {
+  const current = await window.ethereum.request({ method: "eth_chainId" });
+  if (current === CHAIN_HEX) return;
+  try {
+    await window.ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: CHAIN_HEX }],
+    });
+  } catch (err) {
+    if (err.code !== 4902) throw err;
+    await window.ethereum.request({
+      method: "wallet_addEthereumChain",
+      params: [
+        {
+          chainId: CHAIN_HEX,
+          chainName: "BDEPS Local (Hardhat)",
+          rpcUrls: [RPC_URL],
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        },
+      ],
+    });
+  }
+}
+
+export async function getSigner() {
+  if (!hasMetaMask()) throw new Error("MetaMask is not installed in this browser.");
+  return new BrowserProvider(window.ethereum).getSigner();
+}
+
+export function onWalletChange(handler) {
+  if (!hasMetaMask()) return () => {};
+  const onAccounts = (accounts) => handler({ account: accounts[0] ?? null });
+  const onChain = () => window.location.reload();
+  window.ethereum.on("accountsChanged", onAccounts);
+  window.ethereum.on("chainChanged", onChain);
+  return () => {
+    window.ethereum.removeListener("accountsChanged", onAccounts);
+    window.ethereum.removeListener("chainChanged", onChain);
+  };
+}
