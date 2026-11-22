@@ -1,50 +1,48 @@
-import assert from "node:assert/strict";
+import { expect } from "chai";
 import { createHash } from "node:crypto";
-import { describe, it } from "node:test";
 import { hashesEqual, sha256Hex } from "../../web/src/services/hash.js";
 import { validateSubmission } from "../../web/src/utils/validation.js";
 
-describe("sha256Hex (Web Crypto)", () => {
-  it("matches the published SHA-256 test vector for 'abc'", async () => {
-    assert.equal(
-      await sha256Hex(new Blob(["abc"])),
+describe("sha256Hex (Web Crypto) [C3]", function () {
+  it("matches the published SHA-256 test vector for 'abc'", async function () {
+    expect(await sha256Hex(new Blob(["abc"]))).to.equal(
       "0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
     );
   });
 
-  it("matches Node's crypto for binary content", async () => {
+  it("matches Node's crypto for binary content", async function () {
     const bytes = new Uint8Array(4096).map((_, i) => (i * 31) % 256);
     const expected = "0x" + createHash("sha256").update(bytes).digest("hex");
-    assert.equal(await sha256Hex(new Blob([bytes])), expected);
+    expect(await sha256Hex(new Blob([bytes]))).to.equal(expected);
   });
 
-  it("changes completely when one byte changes", async () => {
-    const a = new Uint8Array([1, 2, 3, 4]);
-    const b = new Uint8Array([1, 2, 3, 5]);
-    assert.notEqual(await sha256Hex(new Blob([a])), await sha256Hex(new Blob([b])));
+  it("changes completely when one byte changes", async function () {
+    const a = await sha256Hex(new Blob([new Uint8Array([1, 2, 3, 4])]));
+    const b = await sha256Hex(new Blob([new Uint8Array([1, 2, 3, 5])]));
+    expect(a).to.not.equal(b);
   });
 
-  it("compares hashes case-insensitively", () => {
-    assert.equal(hashesEqual("0xABC", "0xabc"), true);
-    assert.equal(hashesEqual("0xabc", undefined), false);
+  it("compares hashes case-insensitively", function () {
+    expect(hashesEqual("0xABC", "0xabc")).to.equal(true);
+    expect(hashesEqual("0xabc", undefined)).to.equal(false);
   });
 });
 
-describe("validateSubmission", () => {
+describe("validateSubmission [O2]", function () {
   const file = (size) => ({ size, name: "f" });
-  it("requires file, case reference and title", () => {
-    assert.equal(validateSubmission({ caseRef: "C", title: "T" }), "Choose an evidence file.");
-    assert.equal(validateSubmission({ file: file(0), caseRef: "C", title: "T" }), "The selected file is empty.");
-    assert.equal(validateSubmission({ file: file(1), caseRef: " ", title: "T" }), "Enter a case reference.");
-    assert.equal(validateSubmission({ file: file(1), caseRef: "C", title: "" }), "Enter an evidence title.");
-    assert.equal(validateSubmission({ file: file(1), caseRef: "C", title: "T" }), null);
+
+  it("requires file, case reference and title", function () {
+    expect(validateSubmission({ caseRef: "C", title: "T" })).to.equal("Choose an evidence file.");
+    expect(validateSubmission({ file: file(0), caseRef: "C", title: "T" })).to.equal("The selected file is empty.");
+    expect(validateSubmission({ file: file(1), caseRef: " ", title: "T" })).to.equal("Enter a case reference.");
+    expect(validateSubmission({ file: file(1), caseRef: "C", title: "" })).to.equal("Enter an evidence title.");
+    expect(validateSubmission({ file: file(1), caseRef: "C", title: "T" })).to.equal(null);
   });
 
-  it("enforces the 50 MB limit", () => {
+  it("enforces the 50 MB limit", function () {
     const max = 50 * 1024 * 1024;
-    assert.equal(validateSubmission({ file: file(max), caseRef: "C", title: "T" }), null);
-    assert.equal(
-      validateSubmission({ file: file(max + 1), caseRef: "C", title: "T" }),
+    expect(validateSubmission({ file: file(max), caseRef: "C", title: "T" })).to.equal(null);
+    expect(validateSubmission({ file: file(max + 1), caseRef: "C", title: "T" })).to.equal(
       "Files larger than 50 MB are not accepted.",
     );
   });

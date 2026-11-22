@@ -12,6 +12,7 @@
   },
   "scripts": {
     "dev": "node infra/scripts/dev.mjs",
+    "dev:lan": "node infra/scripts/dev.mjs --lan",
     "chain": "npm run chain -w contracts",
     "deploy": "npm run deploy:local -w contracts && npm run seed:local -w contracts",
     "ipfs:install": "node infra/scripts/ipfs.mjs install",
@@ -19,13 +20,17 @@
     "ipfs": "node infra/scripts/ipfs.mjs daemon",
     "web": "npm run dev -w web",
     "test": "npm test -w contracts && npm run test:unit",
-    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:unit": "mocha \"tests/unit/*.test.mjs\"",
     "test:e2e": "node tests/e2e/slice.mjs && node tests/e2e/large-file.mjs",
+    "samples": "node tools/generate-samples.mjs",
+    "evaluate": "node tools/evaluate.mjs",
     "build": "npm run build -w web",
     "lint": "npm run lint -w contracts && npm run lint -w web",
     "format": "prettier --write \"**/*.{js,jsx,mjs,json,md,sol}\""
   },
   "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^11.8.0",
     "prettier": "^3.6.2",
     "prettier-plugin-solidity": "^2.1.0"
   }
