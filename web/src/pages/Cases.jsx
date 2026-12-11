@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import PageHeader from "../components/PageHeader";
 import StatusBadge from "../components/StatusBadge";
+import Button from "../components/ui/Button";
 import { useAsync } from "../hooks/useAsync";
 import { useChainRefresh } from "../hooks/useChainRefresh";
 import { listEvidence } from "../services/evidence";
@@ -19,15 +21,22 @@ export default function Cases() {
   }, [records, query]);
 
   return (
-    <section>
-      <h1>Cases</h1>
+    <section className="portal-panel">
+      <PageHeader
+        title="Cases"
+        actions={
+          <Button className="secondary" onClick={refresh} busy={loading}>
+            Refresh
+          </Button>
+        }
+      />
       <div className="card filters">
         <label className="wide">
-          Search cases
+          Search
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Case reference"
+            placeholder="Case ref"
           />
         </label>
       </div>
@@ -37,19 +46,17 @@ export default function Cases() {
       {records && (
         <div className="card">
           {cases.length === 0 ? (
-            <p className="muted">
-              {records.length ? "No case matches." : "No evidence registered yet."}
-            </p>
+            <p className="muted">{records.length ? "No matches." : "No cases yet."}</p>
           ) : (
             <table className="table">
               <thead>
                 <tr>
-                  <th>Case reference</th>
+                  <th>Case</th>
                   <th>Items</th>
-                  <th>Status breakdown</th>
+                  <th>Status</th>
                   <th>Submitters</th>
-                  <th>First registered</th>
-                  <th>Last registered</th>
+                  <th>First</th>
+                  <th>Last</th>
                 </tr>
               </thead>
               <tbody>

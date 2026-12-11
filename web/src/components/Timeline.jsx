@@ -42,7 +42,7 @@ function describe(entry, name) {
 /** Chronological custody history of one evidence item (read from contract events). */
 export default function Timeline({ entries, names }) {
   const name = (addr) => names[addr.toLowerCase()] ?? shortHex(addr, 4);
-  if (!entries.length) return <p className="muted">No events recorded.</p>;
+  if (!entries.length) return <p className="muted">No events.</p>;
   return (
     <ol className="timeline">
       {entries.map((e) => {

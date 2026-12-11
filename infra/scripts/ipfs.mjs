@@ -52,9 +52,23 @@ export async function install() {
   const archive = path.join(os.tmpdir(), name);
   fs.writeFileSync(archive, Buffer.from(await res.arrayBuffer()));
   fs.mkdirSync(BIN_DIR, { recursive: true });
-  const r = spawnSync("tar", ["-xf", archive, "-C", BIN_DIR], { stdio: "inherit" });
+  // MSYS/Git Bash `tar` treats "C:\..." as a remote host; use PowerShell on Windows.
+  let r;
+  if (platform === "windows") {
+    r = spawnSync(
+      "powershell.exe",
+      [
+        "-NoProfile",
+        "-Command",
+        `Expand-Archive -LiteralPath '${archive.replace(/'/g, "''")}' -DestinationPath '${BIN_DIR.replace(/'/g, "''")}' -Force`,
+      ],
+      { stdio: "inherit" },
+    );
+  } else {
+    r = spawnSync("tar", ["-xf", archive, "-C", BIN_DIR], { stdio: "inherit" });
+  }
   fs.rmSync(archive, { force: true });
-  if (r.status !== 0) throw new Error("Extracting Kubo failed (tar).");
+  if (r.status !== 0) throw new Error(`Extracting Kubo failed (${platform === "windows" ? "Expand-Archive" : "tar"}).`);
   console.log(`Installed ${ipfs(["version"])}`);
 }
 

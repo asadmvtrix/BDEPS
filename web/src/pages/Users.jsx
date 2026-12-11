@@ -1,5 +1,9 @@
 import { useState } from "react";
+import PageHeader from "../components/PageHeader";
 import TxStatus from "../components/TxStatus";
+import Button from "../components/ui/Button";
+import ConfirmDialog from "../components/ui/ConfirmDialog";
+import Select from "../components/ui/Select";
 import { useAsync } from "../hooks/useAsync";
 import { useTx } from "../hooks/useTx";
 import { useWallet } from "../hooks/useWallet";
@@ -9,12 +13,14 @@ import { ROLE_LABELS } from "../utils/roles";
 import { LIMITS } from "../utils/validation";
 
 const ROLES = Object.keys(ROLE_LABELS);
+const ROLE_OPTIONS = ROLES.map((r) => ({ value: r, label: ROLE_LABELS[r] }));
 
 export default function Users() {
   const { account, refreshRole } = useWallet();
   const { data: users, error, loading, reload } = useAsync(listUsers, []);
   const tx = useTx();
   const [form, setForm] = useState({ address: "", name: "", role: "submitter" });
+  const [pendingDeactivate, setPendingDeactivate] = useState(null);
 
   async function act(label, action) {
     const ok = await tx.run(label, action);
@@ -31,12 +37,20 @@ export default function Users() {
     if (done !== undefined) setForm({ address: "", name: "", role: "submitter" });
   }
 
+  async function confirmDeactivate() {
+    if (!pendingDeactivate) return;
+    await act(`Deactivate ${pendingDeactivate.name}`, () =>
+      deactivateUser(pendingDeactivate.address),
+    );
+    setPendingDeactivate(null);
+  }
+
   return (
-    <section>
-      <h1>User management</h1>
+    <section className="portal-panel">
+      <PageHeader title="Users" />
 
       <form className="card form" onSubmit={onRegister}>
-        <h2>Register a user</h2>
+        <h2>Register</h2>
         <div className="grid3">
           <label>
             Wallet address
@@ -56,30 +70,26 @@ export default function Users() {
           </label>
           <label>
             Role
-            <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              {ROLES.map((r) => (
-                <option key={r} value={r}>
-                  {ROLE_LABELS[r]}
-                </option>
-              ))}
-            </select>
+            <Select
+              value={form.role}
+              onChange={(role) => setForm({ ...form, role })}
+              options={ROLE_OPTIONS}
+              aria-label="Role"
+            />
           </label>
         </div>
         <div>
-          <button type="submit" disabled={tx.busy}>
-            Register user
-          </button>
+          <Button type="submit" busy={tx.busy}>
+            Register
+          </Button>
         </div>
-        <p className="muted small">
-          Re-registering a deactivated address re-activates it with the new name and role.
-        </p>
       </form>
 
       <TxStatus state={tx.state} />
       {error && <div className="banner fail">{error}</div>}
 
       <div className="card">
-        <h2>Registered users</h2>
+        <h2>Directory</h2>
         {loading && !users ? (
           <p className="muted">Loading…</p>
         ) : (
@@ -108,21 +118,15 @@ export default function Users() {
                   </td>
                   <td>
                     {u.active ? (
-                      <select
+                      <Select
                         value={u.role}
                         disabled={tx.busy}
-                        onChange={(e) =>
-                          act(`Change role of ${u.name}`, () =>
-                            changeUserRole(u.address, e.target.value),
-                          )
+                        onChange={(role) =>
+                          act(`Change role of ${u.name}`, () => changeUserRole(u.address, role))
                         }
-                      >
-                        {ROLES.map((r) => (
-                          <option key={r} value={r}>
-                            {ROLE_LABELS[r]}
-                          </option>
-                        ))}
-                      </select>
+                        options={ROLE_OPTIONS}
+                        aria-label={`Role for ${u.name}`}
+                      />
                     ) : (
                       <span className="muted">—</span>
                     )}
@@ -131,13 +135,13 @@ export default function Users() {
                   <td>{formatTime(u.registeredAt)}</td>
                   <td>
                     {u.active && (
-                      <button
-                        className="secondary small"
-                        disabled={tx.busy}
-                        onClick={() => act(`Deactivate ${u.name}`, () => deactivateUser(u.address))}
+                      <Button
+                        className="danger small"
+                        busy={tx.busy}
+                        onClick={() => setPendingDeactivate(u)}
                       >
                         Deactivate
-                      </button>
+                      </Button>
                     )}
                   </td>
                 </tr>
@@ -146,6 +150,19 @@ export default function Users() {
           </table>
         )}
       </div>
+
+      <ConfirmDialog
+        open={Boolean(pendingDeactivate)}
+        onOpenChange={(open) => !open && setPendingDeactivate(null)}
+        title="Deactivate?"
+        description={
+          pendingDeactivate ? `${pendingDeactivate.name} loses their role. History stays on-chain.` : ""
+        }
+        confirmLabel="Deactivate"
+        danger
+        busy={tx.busy}
+        onConfirm={confirmDeactivate}
+      />
     </section>
   );
 }

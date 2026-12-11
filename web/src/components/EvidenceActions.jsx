@@ -12,15 +12,19 @@ import { STATUS as Status } from "../utils/format";
 import { ROLE_LABELS } from "../utils/roles";
 import { LIMITS } from "../utils/validation";
 import TxStatus from "./TxStatus";
+import Button from "./ui/Button";
+import ConfirmDialog from "./ui/ConfirmDialog";
+import Select from "./ui/Select";
 
 /** Custody actions available to the connected user for one evidence item. */
 export default function EvidenceActions({ record, users, fileName, onDone }) {
   const { account, role } = useWallet();
   const tx = useTx();
   const [accessRemark, setAccessRemark] = useState("");
-  const [recipient, setRecipient] = useState("");
+  const [recipient, setRecipient] = useState(null);
   const [transferRemark, setTransferRemark] = useState("");
   const [archiveRemark, setArchiveRemark] = useState("");
+  const [confirmArchive, setConfirmArchive] = useState(false);
 
   const me = account?.toLowerCase();
   const isCustodian = record.custodian.toLowerCase() === me;
@@ -35,11 +39,23 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
   const recipients = users.filter(
     (u) => u.active && u.address.toLowerCase() !== record.custodian.toLowerCase(),
   );
+  const recipientOptions = [
+    { value: null, label: "Recipient…" },
+    ...recipients.map((u) => ({
+      value: u.address,
+      label: `${u.name} · ${ROLE_LABELS[u.role]}`,
+    })),
+  ];
 
   async function act(label, action) {
     const done = await tx.run(label, action);
     if (done !== undefined) onDone?.();
     return done;
+  }
+
+  async function doArchive() {
+    await act("Archive evidence", () => archiveEvidence(record.id, archiveRemark));
+    setConfirmArchive(false);
   }
 
   return (
@@ -48,86 +64,75 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
       <TxStatus state={tx.state} />
 
       <div className="action">
-        <h3>Access file</h3>
-        <p className="muted small">The access is recorded on-chain before the file is released.</p>
+        <h3>Access</h3>
         <div className="row">
           <input
-            placeholder="Purpose of access (e.g. court preparation)"
+            placeholder="Purpose"
             maxLength={LIMITS.remark}
             value={accessRemark}
             onChange={(e) => setAccessRemark(e.target.value)}
           />
-          <button
-            disabled={tx.busy}
+          <Button
+            busy={tx.busy}
             onClick={() =>
               act("Log access and download", () =>
                 openEvidenceFile(record, accessRemark, fileName),
               ).then((ok) => ok !== undefined && setAccessRemark(""))
             }
           >
-            Log access &amp; download
-          </button>
+            Log &amp; download
+          </Button>
         </div>
       </div>
 
       <div className="action">
-        <h3>Verify integrity</h3>
-        <Link to={`/verify?id=${record.id}`}>
-          Open the verification module for #{record.id.toString()}
-        </Link>
+        <h3>Verify</h3>
+        <Link to={`/verify?id=${record.id}`}>Open verify #{record.id.toString()}</Link>
       </div>
 
       {canTransfer && (
         <div className="action">
-          <h3>Transfer custody</h3>
-          {isAdmin && !isCustodian && (
-            <p className="muted small">
-              You are not the custodian; this transfer is an Administrator reassignment.
-            </p>
-          )}
+          <h3>Transfer</h3>
           <div className="row">
-            <select value={recipient} onChange={(e) => setRecipient(e.target.value)}>
-              <option value="">Select recipient…</option>
-              {recipients.map((u) => (
-                <option key={u.address} value={u.address}>
-                  {u.name} · {ROLE_LABELS[u.role]}
-                </option>
-              ))}
-            </select>
+            <Select
+              value={recipient}
+              onChange={setRecipient}
+              options={recipientOptions}
+              placeholder="Recipient…"
+              aria-label="Transfer recipient"
+            />
             <input
-              placeholder="Remark (reason for transfer)"
+              placeholder="Remark"
               maxLength={LIMITS.remark}
               value={transferRemark}
               onChange={(e) => setTransferRemark(e.target.value)}
             />
-            <button
-              disabled={tx.busy || !recipient}
+            <Button
+              disabled={!recipient}
+              busy={tx.busy}
               onClick={() =>
                 act("Transfer custody", () =>
                   transferCustody(record.id, recipient, transferRemark),
                 ).then((ok) => {
                   if (ok !== undefined) {
-                    setRecipient("");
+                    setRecipient(null);
                     setTransferRemark("");
                   }
                 })
               }
             >
               Transfer
-            </button>
+            </Button>
           </div>
         </div>
       )}
 
       {canBeginAnalysis && (
         <div className="action">
-          <h3>Begin analysis</h3>
-          <button
-            disabled={tx.busy}
-            onClick={() => act("Begin analysis", () => beginAnalysis(record.id))}
-          >
-            Mark as Under Analysis
-          </button>
+          <h3>Analysis</h3>
+          <Button busy={tx.busy} onClick={() => act("Begin analysis", () => beginAnalysis(record.id))}>
+            Begin analysis
+          </Button>
         </div>
       )}
 
@@ -136,23 +141,28 @@ export default function EvidenceActions({ record, users, fileName, onDone }) {
           <h3>Archive</h3>
           <div className="row">
             <input
-              placeholder="Remark (e.g. case closed)"
+              placeholder="Remark"
               maxLength={LIMITS.remark}
               value={archiveRemark}
               onChange={(e) => setArchiveRemark(e.target.value)}
             />
-            <button
-              className="secondary"
-              disabled={tx.busy}
-              onClick={() =>
-                act("Archive evidence", () => archiveEvidence(record.id, archiveRemark))
-              }
-            >
+            <Button className="secondary" busy={tx.busy} onClick={() => setConfirmArchive(true)}>
               Archive
-            </button>
+            </Button>
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmArchive}
+        onOpenChange={setConfirmArchive}
+        title="Archive evidence?"
+        description="Custody transfers stop. This cannot be undone here."
+        confirmLabel="Archive"
+        danger
+        busy={tx.busy}
+        onConfirm={doArchive}
+      />
     </div>
   );
 }

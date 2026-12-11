@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Details from "../components/Details";
 import IntegrityBanner from "../components/IntegrityBanner";
+import PageHeader from "../components/PageHeader";
 import TxStatus from "../components/TxStatus";
+import Button from "../components/ui/Button";
 import { useTx } from "../hooks/useTx";
 import { useWallet } from "../hooks/useWallet";
 import { checkIntegrity, recordVerification } from "../services/evidence";
@@ -48,33 +50,26 @@ export default function Verify() {
   }
 
   return (
-    <section>
-      <h1>Verify integrity</h1>
+    <section className="portal-panel">
+      <PageHeader title="Verify" />
       <div className="card form">
-        <p className="muted small">
-          The file is hashed in your browser and compared with the SHA-256 recorded on the
-          blockchain.
-          {isVerifier
-            ? " As a Verifier you can then record the result on-chain."
-            : " Only Verifiers can record results on-chain; this check is read-only."}
-        </p>
         <div className="grid2">
           <label>
             Evidence ID
             <input type="number" min="1" value={id} onChange={(e) => setId(e.target.value)} />
           </label>
           <label>
-            File to check
+            File
             <input type="file" onChange={(e) => setFile(e.target.files[0] ?? null)} />
           </label>
         </div>
         <div className="row">
-          <button onClick={() => run(false)} disabled={busy}>
-            Verify selected file
-          </button>
-          <button className="secondary" onClick={() => run(true)} disabled={busy}>
-            Verify stored IPFS copy
-          </button>
+          <Button onClick={() => run(false)} busy={busy}>
+            Verify file
+          </Button>
+          <Button className="secondary" onClick={() => run(true)} busy={busy}>
+            Verify IPFS copy
+          </Button>
         </div>
       </div>
 
@@ -95,23 +90,22 @@ export default function Verify() {
                 ["Status", STATUS_LABELS[result.record.status]],
                 ["Registered", formatTime(result.record.registeredAt)],
                 ["Checked", result.source],
-                ["On-chain SHA-256", result.record.fileHash, { mono: true }],
-                ["Computed SHA-256", result.computedHash, { mono: true }],
+                ["On-chain hash", result.record.fileHash, { mono: true, copy: true }],
+                ["Computed hash", result.computedHash, { mono: true, copy: true }],
               ]}
             />
             {isVerifier && !recorded && (
               <div className="row top-gap">
-                <button onClick={record} disabled={tx.busy}>
-                  Record this result on-chain
-                </button>
+                <Button onClick={record} busy={tx.busy}>
+                  Record on-chain
+                </Button>
               </div>
             )}
           </div>
           <TxStatus state={tx.state} />
           {recorded && (
             <p className="muted small">
-              The contract compared the hashes itself and recorded:{" "}
-              <strong>{verdictLabel(recorded.matched)}</strong>.
+              Recorded: <strong>{verdictLabel(recorded.matched)}</strong>
             </p>
           )}
         </>

@@ -14,6 +14,19 @@ export async function connectWallet() {
   return account;
 }
 
+/** Drop site access in MetaMask and clear the dapp session. */
+export async function disconnectWallet() {
+  if (!hasMetaMask()) return;
+  try {
+    await window.ethereum.request({
+      method: "wallet_revokePermissions",
+      params: [{ eth_accounts: {} }],
+    });
+  } catch {
+    // Older MetaMask builds may not support revoke; local state is still cleared by the caller.
+  }
+}
+
 export async function ensureLocalNetwork() {
   const current = await window.ethereum.request({ method: "eth_chainId" });
   if (current === CHAIN_HEX) return;

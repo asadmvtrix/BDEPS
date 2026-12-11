@@ -26,7 +26,15 @@ export default function App() {
         <Route path="submit" element={guard(["submitter"], <Submit />)} />
         <Route path="verify" element={guard(ANY_ROLE, <Verify />)} />
         <Route path="users" element={guard(["admin"], <Users />)} />
-        <Route path="*" element={<p className="muted">Page not found.</p>} />
+        <Route
+          path="*"
+          element={
+            <div className="portal-welcome">
+              <h1>Not found</h1>
+              <p>Use the sidebar.</p>
+            </div>
+          }
+        />
       </Route>
     </Routes>
   );

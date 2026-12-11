@@ -1,32 +1,34 @@
+import Button from "./ui/Button";
 import { useWallet } from "../hooks/useWallet";
 import { ROLE_LABELS } from "../utils/roles";
 
-/** Renders children only for connected accounts holding one of `roles` (the contract enforces this too). */
+/** Renders children only for connected accounts holding one of `roles`. */
 export default function RequireRole({ roles, children }) {
-  const { account, role, connect, hasMetaMask } = useWallet();
+  const { account, role, connect, busy, hasMetaMask } = useWallet();
 
   if (!account) {
     return (
       <section>
-        <p className="muted">Connect your wallet to continue.</p>
+        <p className="muted">Connect wallet.</p>
         {hasMetaMask ? (
-          <button onClick={connect}>Connect MetaMask</button>
+          <Button onClick={connect} busy={busy}>
+            {busy ? "Connecting…" : "Connect"}
+          </Button>
         ) : (
-          <p>Install MetaMask first.</p>
+          <p className="muted">Install MetaMask.</p>
         )}
       </section>
     );
   }
-  if (role === undefined) return <p className="muted">Checking your role on the blockchain…</p>;
+  if (role === undefined) return <p className="muted">Checking role…</p>;
   if (!roles.includes(role)) {
-    const needed = roles.map((r) => ROLE_LABELS[r]).join(" or ");
+    const needed = roles.map((r) => ROLE_LABELS[r]).join(" / ");
     return (
       <div className="banner fail" role="alert">
         <strong>Access denied</strong>
         <span>
-          This page requires the {needed} role. Your account{" "}
-          {role ? `is registered as ${ROLE_LABELS[role]}` : "has no active role"}. Ask an
-          Administrator.
+          Needs {needed}
+          {role ? ` · you are ${ROLE_LABELS[role]}` : " · no role"}.
         </span>
       </div>
     );

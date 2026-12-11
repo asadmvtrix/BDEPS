@@ -24,6 +24,10 @@ export function describeError(err) {
   if (err?.code === "ACTION_REJECTED" || err?.code === 4001 || err?.info?.error?.code === 4001) {
     return "The request was rejected in MetaMask.";
   }
+  const raw = err?.shortMessage ?? err?.message ?? String(err);
+  if (/already pending/i.test(raw)) {
+    return "A MetaMask permission request is already open — finish or close it, then try again.";
+  }
   const revert = decodeRevert(err);
   if (revert) {
     const describe = REVERT_MESSAGES[revert.name];
@@ -31,5 +35,5 @@ export function describeError(err) {
       ? describe(revert.args ?? [])
       : `The contract rejected the request (${revert.name}).`;
   }
-  return err?.shortMessage ?? err?.message ?? String(err);
+  return raw;
 }

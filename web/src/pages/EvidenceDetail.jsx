@@ -1,8 +1,11 @@
 import { useParams } from "react-router-dom";
 import Details from "../components/Details";
 import EvidenceActions from "../components/EvidenceActions";
+import PageHeader from "../components/PageHeader";
 import StatusBadge from "../components/StatusBadge";
 import Timeline from "../components/Timeline";
+import Button from "../components/ui/Button";
+import CopyButton from "../components/ui/CopyButton";
 import { useAsync } from "../hooks/useAsync";
 import { useChainRefresh } from "../hooks/useChainRefresh";
 import { getEvidence, getMetadata, getTimeline } from "../services/evidence";
@@ -42,56 +45,58 @@ export default function EvidenceDetail() {
   const metadataMismatch = m && (!hashesEqual(m.file?.sha256, r.fileHash) || m.file?.cid !== r.cid);
 
   return (
-    <section>
-      <div className="row between">
-        <h1>
-          Evidence #{r.id.toString()} {m?.title && <span className="muted">· {m.title}</span>}
-        </h1>
-        <StatusBadge status={r.status} />
-      </div>
+    <section className="portal-panel">
+      <PageHeader
+        title={`#${r.id.toString()}`}
+        description={m?.title ? `${m.title} · ${r.caseRef}` : r.caseRef}
+        actions={
+          <>
+            <StatusBadge status={r.status} />
+            <CopyButton value={window.location.href} label="Copy link" />
+            <Button className="secondary" onClick={() => window.print()}>
+              Print
+            </Button>
+          </>
+        }
+      />
 
       {failed > 0 && r.status !== STATUS.Flagged && (
         <div className="banner pending" role="alert">
           <strong>
-            {failed} of {verifications.length} recorded verifications reported Tampering Detected
+            {failed}/{verifications.length} checks flagged tampering
           </strong>
-          <span>
-            The status shows only the latest result. Review the verification entries in the custody
-            timeline.
-          </span>
+          <span>See the custody timeline.</span>
         </div>
       )}
       {metadataMismatch && (
         <div className="banner fail" role="alert">
-          <strong>Metadata does not match the on-chain record</strong>
-          <span>
-            The SHA-256 or CID inside the metadata JSON differs from the blockchain. The on-chain
-            values are authoritative.
-          </span>
+          <strong>Metadata mismatch</strong>
+          <span>On-chain hash/CID wins.</span>
         </div>
       )}
 
       <div className="split">
         <div>
           <div className="card">
-            <h2>On-chain record</h2>
+            <h2>On-chain</h2>
             <Details
               rows={[
-                ["Case reference", r.caseRef],
-                ["Submitter", person(r.submitter)],
-                ["Current custodian", person(r.custodian)],
+                ["Evidence ID", `#${r.id.toString()}`, { copy: r.id.toString() }],
+                ["Case reference", r.caseRef, { copy: true }],
+                ["Submitter", person(r.submitter), { copy: r.submitter }],
+                ["Current custodian", person(r.custodian), { copy: r.custodian }],
                 ["Registered", formatTime(r.registeredAt)],
-                ["SHA-256", r.fileHash, { mono: true }],
-                ["File CID", r.cid, { mono: true }],
-                ["Metadata CID", r.metadataCid || "—", { mono: true }],
+                ["SHA-256", r.fileHash, { mono: true, copy: true }],
+                ["File CID", r.cid, { mono: true, copy: true }],
+                ["Metadata CID", r.metadataCid || "—", { mono: true, copy: r.metadataCid }],
               ]}
             />
           </div>
 
           <div className="card">
-            <h2>Metadata (IPFS)</h2>
+            <h2>Metadata</h2>
             {metadataError && <div className="banner fail">{metadataError}</div>}
-            {!m && !metadataError && <p className="muted">No metadata stored.</p>}
+            {!m && !metadataError && <p className="muted">None</p>}
             {m && (
               <Details
                 rows={[
@@ -111,7 +116,7 @@ export default function EvidenceDetail() {
         </div>
 
         <div className="card">
-          <h2>Chain of custody</h2>
+          <h2>Custody</h2>
           <Timeline entries={timeline} names={names} />
         </div>
       </div>

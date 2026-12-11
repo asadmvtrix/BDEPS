@@ -1,6 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import EvidenceTable from "../components/EvidenceTable";
+import PageHeader from "../components/PageHeader";
 import StatTiles from "../components/StatTiles";
+import Button from "../components/ui/Button";
 import { useAsync } from "../hooks/useAsync";
 import { useChainRefresh } from "../hooks/useChainRefresh";
 import { useWallet } from "../hooks/useWallet";
@@ -22,7 +24,7 @@ async function load() {
 
 function VerificationTable({ entries, names }) {
   const name = (addr) => names[addr.toLowerCase()] ?? shortHex(addr, 4);
-  if (!entries.length) return <p className="muted">No verifications recorded yet.</p>;
+  if (!entries.length) return <p className="muted">None yet.</p>;
   return (
     <table className="table">
       <thead>
@@ -77,13 +79,13 @@ function AdminView({ records, users, verifications, names }) {
       />
       <div className="card">
         <div className="row between">
-          <h2>Recent verification results</h2>
-          <Link to="/users">Manage users</Link>
+          <h2>Verifications</h2>
+          <Link to="/users">Users</Link>
         </div>
         <VerificationTable entries={verifications} names={names} />
       </div>
       <div className="card">
-        <h2>Latest evidence</h2>
+        <h2>Latest</h2>
         <EvidenceTable
           records={records.slice(0, 5)}
           names={names}
@@ -119,18 +121,14 @@ function SubmitterView({ me, records, names }) {
       />
       <div className="card">
         <div className="row between">
-          <h2>In my custody</h2>
-          <Link to="/submit">Submit new evidence</Link>
+          <h2>Custody</h2>
+          <Link to="/submit">Submit</Link>
         </div>
-        <EvidenceTable records={custody} names={names} empty="Nothing is in your custody." />
+        <EvidenceTable records={custody} names={names} empty="Nothing in custody." />
       </div>
       <div className="card">
-        <h2>My recent submissions</h2>
-        <EvidenceTable
-          records={mine.slice(0, 5)}
-          names={names}
-          empty="You have not submitted evidence yet."
-        />
+        <h2>Submissions</h2>
+        <EvidenceTable records={mine.slice(0, 5)} names={names} empty="No submissions yet." />
       </div>
     </>
   );
@@ -156,17 +154,17 @@ function VerifierView({ me, records, verifications, names }) {
       />
       <div className="card">
         <div className="row between">
-          <h2>Work queue</h2>
-          <Link to="/verify">Open verification module</Link>
+          <h2>Queue</h2>
+          <Link to="/verify">Verify</Link>
         </div>
         <EvidenceTable
           records={[...awaiting, ...analysing]}
           names={names}
-          empty="No evidence is waiting for you."
+          empty="Queue empty."
         />
       </div>
       <div className="card">
-        <h2>My recent verifications</h2>
+        <h2>Verifications</h2>
         <VerificationTable entries={mine} names={names} />
       </div>
     </>
@@ -174,16 +172,29 @@ function VerifierView({ me, records, verifications, names }) {
 }
 
 export default function Dashboard() {
+  const navigate = useNavigate();
   const { account, role, profile } = useWallet();
   const { data, error, loading, refresh } = useAsync(load, []);
   useChainRefresh(refresh);
   const me = account.toLowerCase();
 
+  const headerAction =
+    role === "submitter" ? (
+      <Button onClick={() => navigate("/submit")}>Submit</Button>
+    ) : role === "verifier" ? (
+      <Button onClick={() => navigate("/verify")}>Verify</Button>
+    ) : (
+      <Button className="secondary" onClick={() => navigate("/users")}>
+        Users
+      </Button>
+    );
+
   return (
-    <section>
-      <h1>
-        {ROLE_LABELS[role]} dashboard <span className="muted">· {profile?.name}</span>
-      </h1>
+    <section className="portal-panel">
+      <PageHeader
+        title={profile?.name ? `${profile.name}` : ROLE_LABELS[role]}
+        actions={headerAction}
+      />
       {error && <div className="banner fail">{error}</div>}
       {loading && !data && <p className="muted">Loading…</p>}
       {data && role === "admin" && <AdminView {...data} />}

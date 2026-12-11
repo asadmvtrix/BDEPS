@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Details from "../components/Details";
+import PageHeader from "../components/PageHeader";
 import StepList from "../components/StepList";
+import Button from "../components/ui/Button";
+import Select from "../components/ui/Select";
 import { SUBMIT_STEPS, submitEvidence, validateSubmission } from "../services/evidence";
 import { sha256Hex } from "../services/hash";
 import { gatewayUrl } from "../services/ipfs";
@@ -67,35 +70,36 @@ export default function Submit() {
   }
 
   return (
-    <section>
-      <h1>Submit evidence</h1>
+    <section className="portal-panel">
+      <PageHeader title="Submit" />
       <form className="card form" onSubmit={onSubmit}>
         <div className="grid2">
           <label>
-            Case reference *
+            Case *
             <input
               value={form.caseRef}
               onChange={set("caseRef")}
-              placeholder="CASE-2026-001"
+              placeholder="CASE-001"
               maxLength={LIMITS.caseRef}
             />
           </label>
           <label>
-            Evidence title *
+            Title *
             <input
               value={form.title}
               onChange={set("title")}
-              placeholder="CCTV export, gate 3"
+              placeholder="Title"
               maxLength={LIMITS.title}
             />
           </label>
           <label>
-            Evidence type
-            <select value={form.evidenceType} onChange={set("evidenceType")}>
-              {EVIDENCE_TYPES.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
+            Type
+            <Select
+              value={form.evidenceType}
+              onChange={(evidenceType) => setForm({ ...form, evidenceType })}
+              options={EVIDENCE_TYPES.map((t) => ({ value: t, label: t }))}
+              aria-label="Evidence type"
+            />
           </label>
           <label>
             Collected by
@@ -120,21 +124,21 @@ export default function Submit() {
           />
         </label>
         <label>
-          Evidence file * (max 50 MB)
+          File * (max 50 MB)
           <input type="file" onChange={onFile} />
         </label>
         {file && (
           <Details
             rows={[
               ["File", `${file.name} · ${formatBytes(file.size)}`],
-              ["SHA-256", preview ?? "computing…", { mono: true }],
+              ["SHA-256", preview ?? "computing…", { mono: true, copy: preview }],
             ]}
           />
         )}
         <div>
-          <button type="submit" disabled={busy}>
-            {busy ? "Submitting…" : "Register evidence"}
-          </button>
+          <Button type="submit" busy={busy}>
+            {busy ? "Submitting…" : "Register"}
+          </Button>
         </div>
       </form>
 
@@ -144,20 +148,20 @@ export default function Submit() {
       {result && (
         <div className="card">
           <h2>
-            Evidence <Link to={`/evidence/${result.id}`}>#{result.id.toString()}</Link> registered
+            Registered <Link to={`/evidence/${result.id}`}>#{result.id.toString()}</Link>
           </h2>
           <Details
             rows={[
-              ["SHA-256", result.fileHash, { mono: true }],
+              ["SHA-256", result.fileHash, { mono: true, copy: true }],
               [
                 "File CID",
                 <a key="cid" href={gatewayUrl(result.cid)} target="_blank" rel="noreferrer">
                   {result.cid}
                 </a>,
-                { mono: true },
+                { mono: true, copy: result.cid },
               ],
-              ["Metadata CID", result.metadataCid, { mono: true }],
-              ["Transaction", result.txHash, { mono: true }],
+              ["Metadata CID", result.metadataCid, { mono: true, copy: true }],
+              ["Transaction", result.txHash, { mono: true, copy: true }],
               ["Block", String(result.blockNumber)],
             ]}
           />
